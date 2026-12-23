@@ -203,12 +203,12 @@ function ArrowIcon({ dir = 'next' }) {
 function SliderHeader({ index, total, onPrev, onNext }) {
   return (
     <header className="flex flex-col gap-3 flex-none text-dark-blue">
-      <div className="flex items-center justify-between gap-3">
-        <span className="inline-block text-[11px] font-bold uppercase tracking-[0.18em] px-3.5 py-1.5 rounded-full border-[1.5px] border-current leading-none">
+      <div className="flex items-center justify-between gap-3 xl:max-[1439px]:gap-1.5">
+        <span className="inline-block whitespace-nowrap xl:max-[1439px]:tracking-[0.08em] xl:max-[1439px]:px-2.5 text-[11px] font-bold uppercase tracking-[0.18em] px-3.5 py-1.5 rounded-full border-[1.5px] border-current leading-none">
           WHAT WE BUILD
         </span>
-        <div className="flex items-center gap-3">
-          <span className="text-[12px] font-bold tracking-[0.08em] tabular-nums" aria-live="polite">
+        <div className="flex items-center gap-3 xl:max-[1439px]:gap-1.5">
+          <span className="whitespace-nowrap text-[12px] font-bold tracking-[0.08em] tabular-nums" aria-live="polite">
             <strong className="font-bold">{String(index + 1).padStart(2, '0')}</strong>
             <em className="not-italic font-medium opacity-45">&thinsp;/&thinsp;{String(total).padStart(2, '0')}</em>
           </span>
@@ -319,7 +319,7 @@ export default function WhatWeBuild({ className = '', autoplay = true, autoplayM
     <article
       ref={cardRef}
       tabIndex={-1}
-      className={'wwb-card relative w-full border-[2px] border-dark-blue rounded-[26px] px-6 py-6 md:px-7 md:py-7 flex flex-col gap-4 text-dark-blue overflow-hidden md:h-[600px] ' + className}
+      className={'wwb-card relative w-full border-[2px] border-dark-blue rounded-[26px] px-6 py-6 md:px-7 md:py-7 xl:max-[1439px]:px-5 flex flex-col gap-4 text-dark-blue overflow-hidden md:h-[600px] ' + className}
       style={{ background: current.bg }}
       onMouseEnter={() => setPause(true)}
       onMouseLeave={() => setPause(false)}

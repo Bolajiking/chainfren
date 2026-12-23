@@ -161,17 +161,17 @@ const MainGrid = () => {
       
       {/* Line division - aligned with white block */}
       <div 
-        className="absolute border-b-2 border-black w-[calc(100%-40px)] md:w-[323px]"
+        className="absolute border-b-2 border-black w-[calc(100%-40px)]"
         style={{ top: '192px', left: '20px' }}
       />
       
-      {/* White title block with wavy top - Mobile: responsive width, Desktop: 323x292 */}
+      {/* White title block with wavy top - fills the card, 20px in from each side */}
       <div 
-        className="absolute bg-white overflow-hidden w-[calc(100%-40px)] h-[302px] md:w-[323px] md:h-[292px] top-[200px] left-[20px]"
+        className="absolute bg-white overflow-hidden w-[calc(100%-40px)] h-[302px] md:h-[292px] top-[200px] left-[20px]"
         style={{ 
           opacity: 1,
-          maskImage: 'url(/wave.svg)',
-          WebkitMaskImage: 'url(/wave.svg)',
+          maskImage: 'url(/wave-stretch.svg)',
+          WebkitMaskImage: 'url(/wave-stretch.svg)',
           maskSize: '100% 100%',
           maskRepeat: 'no-repeat',
           maskPosition: 'top center'
@@ -291,13 +291,13 @@ const MainGrid = () => {
     };
 
     return (
-      <div className="border-[2px] border-dark-blue border-solid rounded-[26px] p-6 md:p-8 h-auto md:h-[297px] relative overflow-hidden flex flex-col md:justify-between">
+      <div className="border-[2px] border-dark-blue border-solid rounded-[26px] p-6 md:p-8 xl:max-[1439px]:p-6 h-auto md:h-[297px] relative overflow-hidden flex flex-col md:justify-between">
         <div>
           <div className="flex items-center gap-2 mb-3">
             <h3 className="text-[11px] font-bold tracking-[0.18em] uppercase text-dark-blue/55">Sabi</h3>
             <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-dark-blue/45 border border-dark-blue/20 rounded-full px-2 py-0.5">Building</span>
           </div>
-          <p className="text-dark-blue text-[24px] md:text-[26px] leading-[1.1] tracking-tight font-bold mb-3">
+          <p className="text-dark-blue text-[24px] md:text-[26px] xl:max-[1439px]:text-[22px] leading-[1.1] tracking-tight font-bold mb-3">
             Broadcasts from the African creator economy.
           </p>
           <p className="text-dark-blue/65 text-[14px] md:text-[15px] leading-[1.5] max-w-[34ch]">
@@ -371,9 +371,9 @@ const MainGrid = () => {
       </div>
 
       {/* --- DESKTOP LAYOUT (HIDDEN ON SM) --- */}
-      <div className="hidden md:grid grid-cols-1 md:grid-cols-[738px_363px_363px] gap-2 max-w-[1500px] mx-auto items-start justify-center">
+      <div className="hidden md:grid md:grid-cols-2 xl:grid-cols-[minmax(0,738fr)_minmax(0,363fr)_minmax(0,363fr)] gap-2 max-w-[1480px] mx-auto items-start">
         {/* LEFT BLOCK: Columns 1 & 2 Wrapper */}
-        <div className="flex flex-col gap-2 md:col-span-1">
+        <div className="flex flex-col gap-2 min-w-0 md:col-span-2 xl:col-span-1">
           <HeroSection />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             <div className="flex flex-col gap-2">
@@ -388,14 +388,14 @@ const MainGrid = () => {
         </div>
 
         {/* MIDDLE BLOCK: Column 3 */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 min-w-0">
           <AbstractIconSection />
           <WhatWeDoSection />
           <NewsletterSection />
         </div>
 
         {/* RIGHT BLOCK: Column 4 */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 min-w-0">
           <LogoSocialsSection />
           <ForCreatorsSection />
           <PlaybookSection />

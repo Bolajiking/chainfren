@@ -85,7 +85,7 @@ function Hero({ onDemo, onEarly }) {
         </motion.h1>
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
           style={{ fontSize: 'clamp(16px, 1.9vw, 20px)', lineHeight: 1.55, color: 'rgba(255,255,255,0.82)', maxWidth: 720, marginTop: 24 }}>
-          Owned Channels gives you a streaming channel, a storefront and a subscriber list that <strong style={{ color: '#fff' }}>belong to you</strong>. Stream live or on demand, sell directly, and get paid directly. It runs on TiVi.
+          Owned Channels gives you a streaming channel and a storefront that <strong style={{ color: '#fff' }}>belong to you</strong>. Stream live or on demand, sell directly, and get paid directly. It runs on TiVi.
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3, ease: EASE }} style={{ display: 'flex', gap: 12, marginTop: 32, flexWrap: 'wrap' }}>
           <button onClick={onEarly} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '15px 30px', borderRadius: 9999, background: ACCENT, color: CF.dark, border: `2px solid ${ACCENT}`, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Request access <ArrowRight size={16} /></button>

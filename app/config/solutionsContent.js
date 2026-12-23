@@ -74,7 +74,7 @@ export const SOLUTION_CONTENT = {
     ],
     meta: {
       title: 'Owned Channels: Your Own Streaming Channel on TiVi',
-      description: 'A streaming channel, a storefront and a subscriber list that belong to you. Self-serve or done with you.',
+      description: 'A streaming channel and a storefront that belong to you. Self-serve or done with you.',
     },
   },
 
