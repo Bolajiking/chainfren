@@ -153,31 +153,31 @@ function Hero({ onHire, heroRef, reducedMotion }) {
       />
       <div className="cf-cn-hero-grid" style={{ maxWidth: 1220, margin: '0 auto', position: 'relative', zIndex: 2, display: 'grid', gap: 32, alignItems: 'center' }}>
         <div>
-          <Reveal>
+          <div className="cf-enter">
             <span style={{ display: 'inline-flex', alignItems: 'center', height: 30, padding: '0 16px', borderRadius: 9999, border: '1.5px solid rgba(255,255,255,0.35)', color: CF.white, fontSize: 11, fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase' }}>
               Chainfren Creator Network
             </span>
-          </Reveal>
-          <Reveal delay={0.08}>
+          </div>
+          <div className="cf-enter">
             <h1 style={{ fontSize: 'clamp(2.6rem,6vw,5.5rem)', fontWeight: 500, lineHeight: 0.98, letterSpacing: '-0.03em', color: CF.white, margin: '26px 0 0' }}>
               Get paid to work with brands that <em style={{ fontStyle: 'italic' }}>fit</em> you.
             </h1>
-          </Reveal>
-          <Reveal delay={0.16}>
+          </div>
+          <div className="cf-enter" style={{ '--d': '60ms' }}>
             <p style={{ fontSize: 'clamp(1.05rem,1.6vw,1.25rem)', color: 'rgba(255,255,255,0.78)', lineHeight: 1.55, maxWidth: 640, margin: '24px 0 0' }}>
               A curated network that matches creators to paid campaigns, with deep roots in Africa and reach beyond it. We handle the contracts, and you are paid when you deliver.
             </p>
-          </Reveal>
-          <Reveal delay={0.24}>
+          </div>
+          <div className="cf-enter" style={{ '--d': '120ms' }}>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 34 }}>
               <PillBtn dark href="/creator-network/apply">Apply to join</PillBtn>
               <PillBtn light onClick={onHire}>Hire the network</PillBtn>
             </div>
-          </Reveal>
+          </div>
         </div>
-        <Reveal delay={0.2} y={0} className="cf-cn-hero-fren" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 280 }}>
+        <div className="cf-cn-hero-fren cf-enter" style={{ '--d': '120ms', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 280 }}>
           <Fren pose="handshake" colorA={CF.cyan} colorB={CF.mint} sw={20} size={320} />
-        </Reveal>
+        </div>
       </div>
     </section>
   )

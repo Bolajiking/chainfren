@@ -117,24 +117,24 @@ function Hero({ onSales, onAccess }) {
             <Eyebrow color={ACCENT}>Growth Engine</Eyebrow>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '5px 12px', borderRadius: 9999, border: `1.5px solid ${ACCENT}`, color: ACCENT, fontSize: 10.5, fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase' }}><Zap size={12} /> Early access</span>
           </div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }}
+          <h1 className="cf-enter"
             style={{ fontSize: 'clamp(2.6rem, 6vw, 5rem)', fontWeight: 500, lineHeight: 0.98, letterSpacing: '-0.03em', margin: 0, maxWidth: 900 }}>
             Go direct to your <span style={{ fontStyle: 'italic', paddingRight: '0.06em', background: `linear-gradient(110deg, #fff 30%, ${ACCENT} 55%, #fff 80%)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>audience.</span>
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
-            style={{ fontSize: 'clamp(16px, 1.9vw, 20px)', lineHeight: 1.55, color: 'rgba(255,255,255,0.82)', maxWidth: 680, marginTop: 24 }}>
+          </h1>
+          <p className="cf-enter"
+            style={{ '--d': '60ms', fontSize: 'clamp(16px, 1.9vw, 20px)', lineHeight: 1.55, color: 'rgba(255,255,255,0.82)', maxWidth: 680, marginTop: 24 }}>
             Growth Engine helps you <strong style={{ color: '#fff', fontWeight: 500 }}>distribute on your own terms</strong>. Start on the platforms you already use, amplify your work with clipping and UGC, and turn attention into contacts, customers and sales.
-          </motion.p>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3, ease: EASE }} style={{ display: 'flex', gap: 12, marginTop: 32, flexWrap: 'wrap' }}>
+          </p>
+          <div className="cf-enter" style={{ '--d': '120ms', display: 'flex', gap: 12, marginTop: 32, flexWrap: 'wrap' }}>
             <button onClick={onAccess} style={pill(ACCENT, CF.dark)}>Request access <ArrowRight size={16} /></button>
             <button onClick={onSales} style={pill('transparent', '#fff', 'rgba(255,255,255,0.4)')}>Tell us what you&apos;re building</button>
-          </motion.div>
+          </div>
           <p style={{ marginTop: 28, fontSize: 14, color: 'rgba(255,255,255,0.65)' }}><strong style={{ color: '#fff', fontWeight: 500 }}>Keep the platforms you&apos;re on.</strong> They bring people in, and the relationship comes home to you.</p>
         </div>
-        <motion.div className="cg-hero-art" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2, ease: EASE }} style={{ display: 'flex', justifyContent: 'center', position: 'relative' }}>
+        <div className="cf-enter cg-hero-art" style={{ '--d': '120ms', display: 'flex', justifyContent: 'center', position: 'relative' }}>
           <span style={{ position: 'absolute', width: '78%', aspectRatio: '1', borderRadius: '50%', background: `radial-gradient(circle, ${ACCENT}55, transparent 70%)`, filter: 'blur(12px)' }} />
           <SolutionFrenAnimated id="growth-engine" color={ACCENT} sub={CF.cyan} label="Growth Engine" style={{ width: 'min(360px, 60vw)', aspectRatio: '1', position: 'relative' }} />
-        </motion.div>
+        </div>
       </div>
     </section>
   )

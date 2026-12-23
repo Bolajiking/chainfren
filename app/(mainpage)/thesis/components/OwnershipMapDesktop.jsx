@@ -10,6 +10,15 @@ import { THESIS_MAP_GEOMETRY, THESIS_MAP_LAYOUT, THESIS_MAP_ROUTES } from '@/con
 const { canvas: CANVAS, node: NODE } = THESIS_MAP_GEOMETRY
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
+// A node fits about 27 characters a line. Longer titles break near the middle, at a space.
+const titleLines = (title) => {
+  if (title.length <= 27) return [title]
+  const middle = title.length / 2
+  const spaces = [...title.matchAll(/ /g)].map((match) => match.index)
+  const at = spaces.reduce((best, index) => (Math.abs(index - middle) < Math.abs(best - middle) ? index : best))
+  return [title.slice(0, at), title.slice(at + 1)]
+}
+
 export default function OwnershipMapDesktop() {
   const claims = THESIS_CLAIMS
   const edges = THESIS_EDGES
@@ -67,7 +76,7 @@ export default function OwnershipMapDesktop() {
                 </g>
               )
             })}
-            {claims.map((claim) => { const position = layout[claim.id]; const active = claim.id === selected; return <g key={claim.id} className={`${styles.mapNode} ${active ? styles.mapNodeActive : ''}`} transform={`translate(${position.x} ${position.y})`} tabIndex="0" role="button" aria-pressed={active} aria-label={`Select ${claim.title}`} onClick={() => select(claim.id)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(claim.id) } }}><rect width={NODE.width} height={NODE.height} rx="12" /><text x="16" y="26">{claim.title}</text><text x="16" y="45">{claim.type}</text></g> })}
+            {claims.map((claim) => { const position = layout[claim.id]; const active = claim.id === selected; const lines = titleLines(claim.title); const wrapped = lines.length > 1; return <g key={claim.id} className={`${styles.mapNode} ${active ? styles.mapNodeActive : ''}`} transform={`translate(${position.x} ${position.y})`} tabIndex="0" role="button" aria-pressed={active} aria-label={`Select ${claim.title}`} onClick={() => select(claim.id)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(claim.id) } }}><rect width={NODE.width} height={NODE.height} rx="12" /><text x="16" y={wrapped ? 19 : 26}>{lines.map((line, index) => <tspan key={line} x="16" dy={index ? 16 : 0}>{line}</tspan>)}</text><text x="16" y={wrapped ? 51 : 45}>{claim.type}</text></g> })}
           </g>
         </svg>
       </div>

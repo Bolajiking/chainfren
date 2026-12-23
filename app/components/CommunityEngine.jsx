@@ -95,27 +95,27 @@ function Hero({ onSales, onAccess }) {
               <Zap size={12} /> Early access
             </span>
           </div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }}
+          <h1 className="cf-enter"
             style={{ fontSize: 'clamp(2.6rem, 6vw, 5rem)', fontWeight: 500, lineHeight: 0.98, letterSpacing: '-0.03em', margin: 0, maxWidth: 900 }}>
             Turn your audience into <span style={{ fontStyle: 'italic', background: `linear-gradient(110deg, #fff 30%, ${ACCENT} 55%, #fff 80%)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>owners.</span>
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
-            style={{ fontSize: 'clamp(16px, 1.9vw, 20px)', lineHeight: 1.55, color: 'rgba(255,255,255,0.82)', maxWidth: 720, marginTop: 24 }}>
+          </h1>
+          <p className="cf-enter"
+            style={{ '--d': '60ms', fontSize: 'clamp(16px, 1.9vw, 20px)', lineHeight: 1.55, color: 'rgba(255,255,255,0.82)', maxWidth: 720, marginTop: 24 }}>
             Community is your <strong style={{ color: '#fff' }}>owned community layer</strong>. Membership, loyalty and fan economics turn followers into members with a real stake. It sits on top of the platforms you already use.
-          </motion.p>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3, ease: EASE }} style={{ display: 'flex', gap: 12, marginTop: 32, flexWrap: 'wrap' }}>
+          </p>
+          <div className="cf-enter" style={{ '--d': '120ms', display: 'flex', gap: 12, marginTop: 32, flexWrap: 'wrap' }}>
             <button onClick={onAccess} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '15px 30px', borderRadius: 9999, background: ACCENT, color: CF.dark, border: `2px solid ${ACCENT}`, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Request access <ArrowRight size={16} /></button>
             <button onClick={onSales} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '15px 28px', borderRadius: 9999, background: 'transparent', color: '#fff', border: '2px solid rgba(255,255,255,0.4)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 500, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Tell us what you&apos;re building</button>
-          </motion.div>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} style={{ marginTop: 28, fontSize: 14, color: 'rgba(255,255,255,0.6)' }}>
+          </div>
+          <p className="cf-enter" style={{ '--d': '180ms', marginTop: 28, fontSize: 14, color: 'rgba(255,255,255,0.6)' }}>
             <strong style={{ color: '#fff' }}>No token. No coin. No NFT drops.</strong> Ownership mechanics, not speculation. It works for any brand, crypto-native or not.
-          </motion.p>
+          </p>
         </div>
-        <motion.div className="ce-hero-art" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
-          style={{ display: 'flex', justifyContent: 'center', position: 'relative' }}>
+        <div className="cf-enter ce-hero-art"
+          style={{ '--d': '120ms', display: 'flex', justifyContent: 'center', position: 'relative' }}>
           <span style={{ position: 'absolute', width: '78%', aspectRatio: '1', borderRadius: '50%', background: `radial-gradient(circle, ${ACCENT}55, transparent 70%)`, filter: 'blur(12px)' }} />
           <SolutionFrenAnimated id="community-loyalty" color={ACCENT} sub={CF.lime} label="Community" style={{ width: 'min(360px, 60vw)', aspectRatio: '1', position: 'relative' }} />
-        </motion.div>
+        </div>
       </div>
     </section>
   )

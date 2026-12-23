@@ -160,15 +160,15 @@ export default function Contact() {
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20 sm:pt-32 sm:pb-28 relative">
-          <FadeUp>
+          <div className="cf-enter">
             <span
               className="inline-block text-[10px] font-bold tracking-[0.3em] uppercase px-4 py-1.5 rounded-full border mb-8"
               style={{ color: C.cyan, borderColor: C.cyan + '40' }}
             >
               Get in Touch
             </span>
-          </FadeUp>
-          <FadeUp delay={0.08}>
+          </div>
+          <div className="cf-enter">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black leading-[0.95] tracking-tight text-white uppercase">
               Join<br />
               <span className="relative inline-block">
@@ -183,15 +183,15 @@ export default function Contact() {
               </span>
               <span style={{ color: C.cyan }}>.</span>
             </h1>
-          </FadeUp>
-          <FadeUp delay={0.16}>
+          </div>
+          <div className="cf-enter" style={{ '--d': '60ms' }}>
             <p className="mt-6 text-base sm:text-lg max-w-lg leading-relaxed" style={{ color: C.dim }}>
               Ownership and distribution for creators and brands. Send one form and a real person will read it.
             </p>
-          </FadeUp>
+          </div>
 
           {/* Services pills */}
-          <FadeUp delay={0.24}>
+          <div className="cf-enter" style={{ '--d': '120ms' }}>
             <div className="mt-10 flex flex-wrap gap-3">
               {services.map((s) => {
                 const Icon = s.icon
@@ -209,7 +209,7 @@ export default function Contact() {
                 )
               })}
             </div>
-          </FadeUp>
+          </div>
         </div>
 
         <div className="absolute bottom-0 left-0 right-0">

@@ -109,19 +109,16 @@ function HeroSection({ data }) {
       <CalendlyWidget />
 
       {/* Background decorative elements */}
-      <div className="absolute top-0 right-0 w-[60%] h-[80%] rounded-bl-[80px] opacity-15" style={{ background: data.accentColor }} />
+      <div className="absolute top-0 right-0 w-[60%] h-[80%] rounded-bl-[80px] opacity-[0.15]" style={{ background: data.accentColor }} />
       <div className="absolute bottom-10 left-10 w-40 h-40 rounded-full opacity-10" style={{ background: C.cyan }} />
-      <div className="absolute top-[30%] left-[5%] w-20 h-20 rounded-full opacity-8" style={{ background: C.lime }} />
+      <div className="absolute top-[30%] left-[5%] w-20 h-20 rounded-full opacity-[0.08]" style={{ background: C.lime }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-8 lg:pt-28 lg:pb-16">
         <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
 
           {/* Left copy */}
           <div className="flex-1 text-center lg:text-left max-w-2xl">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            <div className="cf-enter"
             >
               <span
                 className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold tracking-wider uppercase border-2 mb-6"
@@ -130,14 +127,11 @@ function HeroSection({ data }) {
                 <Icon className="w-3.5 h-3.5" />
                 {data.badge}
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              className="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-[1.08] tracking-tight"
+            <h1
+              className="cf-enter text-[clamp(2rem,5vw,3.5rem)] font-bold leading-[1.08] tracking-tight"
               style={{ color: C.dark }}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
               {data.headline}
               <br />
@@ -147,23 +141,17 @@ function HeroSection({ data }) {
                   <path d="M2 8C60 2 180 2 298 8" stroke={data.accentColor} strokeWidth="4" strokeLinecap="round" />
                 </svg>
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              className="mt-6 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0"
-              style={{ color: C.muted }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            <p
+              className="cf-enter mt-6 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0"
+              style={{ '--d': '60ms', color: C.muted }}
             >
               {data.subheadline}
-            </motion.p>
+            </p>
 
-            <motion.div
-              className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            <div
+              className="cf-enter mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start" style={{ '--d': '120ms' }}
             >
               <BrandButton href="#get-started">
                 {data.ctaText || 'Request access'} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -174,7 +162,7 @@ function HeroSection({ data }) {
               >
                 Tell us what you&apos;re building
               </BrandButton>
-            </motion.div>
+            </div>
           </div>
 
           {/* Right image */}
@@ -182,11 +170,8 @@ function HeroSection({ data }) {
             className="flex-1 w-full max-w-xl lg:max-w-none"
             style={{ y: heroImageY, opacity: heroOpacity }}
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 40 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="relative"
+            <div
+              className="cf-enter relative" style={{ '--d': '120ms' }}
             >
               <div className="absolute -inset-2 rounded-[26px] border-2 opacity-20 translate-x-2 translate-y-2" style={{ borderColor: C.dark }} />
               <div className="absolute -inset-1 rounded-[26px] blur-2xl opacity-30" style={{ background: data.accentColor }} />
@@ -200,7 +185,7 @@ function HeroSection({ data }) {
                   priority
                 />
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>
