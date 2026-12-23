@@ -220,7 +220,8 @@ export default function GrowthEngine() {
             <h2 style={{ ...H2, fontSize: 'clamp(1.9rem, 4vw, 3rem)' }}>Reach and relationship, in {em('one', CF.indigo)} plan.</h2>
           </div></Reveal>
           <Reveal delay={0.1}>
-            <div className="cg-compare-scroll" style={{ ...cardBase, background: CF.white, overflowX: 'auto' }}>
+            <p className="cf-compare-hint">Swipe to compare <span aria-hidden="true">→</span></p>
+            <div className="cf-compare cg-compare-scroll" tabIndex={0} role="region" aria-label="Comparison table" style={{ ...cardBase, background: CF.white, overflowX: 'auto' }}>
               <div style={{ minWidth: 660 }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr repeat(4, minmax(86px, 112px))', background: ACCENT, borderBottom: `2px solid ${CF.dark}` }}>
                   {['Feature', ...COMPARE_COLS].map((p, i) => (

@@ -295,7 +295,8 @@ export default function AiAgentStudio() {
             <h2 style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)', fontWeight: 500, letterSpacing: '-0.02em', color: CF.dark, marginTop: 12 }}>An agency, a tool, or a hire?</h2>
           </div></Reveal>
           <Reveal delay={0.1}>
-            <div className="ai-compare-scroll" style={{ ...cardBase, background: CF.white, overflowX: 'auto' }}>
+            <p className="cf-compare-hint">Swipe to compare <span aria-hidden="true">→</span></p>
+            <div className="cf-compare ai-compare-scroll" tabIndex={0} role="region" aria-label="Comparison table" style={{ ...cardBase, background: CF.white, overflowX: 'auto' }}>
               <div style={{ minWidth: 640 }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr repeat(4, minmax(86px, 112px))', background: ACCENT, borderBottom: `2px solid ${CF.dark}` }}>
                   <div style={{ padding: '14px 18px', fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: CF.dark }}>Feature</div>

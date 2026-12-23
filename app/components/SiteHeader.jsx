@@ -884,7 +884,7 @@ export default function SiteHeader({
         .cf-mbar-inner {
           flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px;
           height: 60px; padding: 0 10px 0 18px;
-          background: rgba(255,255,255,0.42);
+          background: rgba(255,255,255,0.88);
           backdrop-filter: blur(30px) saturate(140%); -webkit-backdrop-filter: blur(30px) saturate(140%);
           border: 1px solid rgba(8,21,60,0.10); border-radius: 9999px;
           box-shadow: 0 10px 30px rgba(8,21,60,0.12);
@@ -904,7 +904,7 @@ export default function SiteHeader({
         /* ── Mobile overlay ── */
         .cf-overlay {
           position: fixed; inset: 0; z-index: 400;
-          background: rgba(255, 255, 255, 0.42);
+          background: rgba(255, 255, 255, 0.95);
           backdrop-filter: blur(30px) saturate(140%);
           -webkit-backdrop-filter: blur(30px) saturate(140%);
           color: ${DARK};
