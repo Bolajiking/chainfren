@@ -56,7 +56,7 @@ const MOVES = [
 
 const FEATURES = [
   { icon: Send, title: 'Direct distribution', desc: 'A publishing plan for the platforms you already use. Your ideas become posts in formats that suit each one, and every post leads back to you.', bg: CF.periwinkle },
-  { icon: Scissors, title: 'Clipping', desc: 'Your long videos and streams become short clips that creators post on their own accounts. Frenship, our clipping network, is onboarding its first creators.', bg: CF.cyan },
+  { icon: Scissors, title: 'Clipping', desc: 'Your long videos and streams become short clips that creators post on their own accounts. Frenship, our creator network, is onboarding creators now.', bg: CF.cyan },
   { icon: Video, title: 'UGC', desc: 'Creators make videos for your channels and ads. We agree where you can use them, and for how long.', bg: CF.mint },
   { icon: Megaphone, title: 'Amplification', desc: 'We put more behind the posts that already work, through creator partnerships, communities and paid boosts.', bg: CF.lime },
   { icon: UserPlus, title: 'A page and list you keep', desc: 'Your link-in-bio becomes a page you own. People can follow and join you there, and we give them a reason to, such as early access or a drop.', bg: CF.white },
