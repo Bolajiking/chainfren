@@ -83,9 +83,9 @@ function Hero({ onSales, onAccess }) {
       <div className="cg-hero" style={{ ...cardBase, background: CF.dark, color: '#fff', padding: 'clamp(32px, 5vw, 64px)', display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: 32, alignItems: 'center', backgroundImage: `radial-gradient(ellipse at 85% 12%, ${ACCENT}44, transparent 55%), radial-gradient(ellipse at 8% 100%, ${CF.cyan}2E, transparent 55%)` }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 22 }}>
-            <Eyebrow color={ACCENT}>Creator Growth OS · TVinBio</Eyebrow>
+            <Eyebrow color={ACCENT}>Creator Growth OS</Eyebrow>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '5px 12px', borderRadius: 9999, border: `1.5px solid ${ACCENT}`, color: ACCENT, fontSize: 10.5, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              <Zap size={12} /> Powered by TVinBio — live
+              <Zap size={12} /> Live
             </span>
           </div>
           <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }}
@@ -94,7 +94,7 @@ function Hero({ onSales, onAccess }) {
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
             style={{ fontSize: 'clamp(16px, 1.9vw, 20px)', lineHeight: 1.55, color: 'rgba(255,255,255,0.82)', maxWidth: 720, marginTop: 24 }}>
-            Creator Growth OS is the operating system behind your audience — capture it, sell to it, and get paid directly, with <strong style={{ color: '#fff' }}>the list, the money and the name in your hands</strong>. Runs on TVinBio.
+            Creator Growth OS is the operating system behind your audience — capture it, sell to it, and get paid directly, with <strong style={{ color: '#fff' }}>the list, the money and the name in your hands</strong>.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3, ease: EASE }} style={{ display: 'flex', gap: 12, marginTop: 32, flexWrap: 'wrap' }}>
             <button onClick={onAccess} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '15px 30px', borderRadius: 9999, background: ACCENT, color: CF.dark, border: `2px solid ${ACCENT}`, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Request access <ArrowRight size={16} /></button>
@@ -262,7 +262,7 @@ export default function CreatorGrowthOS() {
           <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
             <Reveal>
               <div style={{ ...cardBase, background: CF.white, padding: 'clamp(28px, 4vw, 40px)', height: '100%', display: 'flex', flexDirection: 'column' }}>
-                <Eyebrow color={CF.indigo}>Self-serve · TVinBio</Eyebrow>
+                <Eyebrow color={CF.indigo}>Self-serve · Creator Growth OS</Eyebrow>
                 <h3 style={{ fontSize: 24, fontWeight: 500, color: CF.dark, margin: '14px 0 12px', letterSpacing: '-0.01em' }}>Your link-in-bio, but you actually own it.</h3>
                 <p style={{ fontSize: 15, color: CF.muted, lineHeight: 1.6, marginBottom: 24 }}>Set up your hub, switch on payments, start capturing. The platform, run by you.</p>
                 <button onClick={openAccess} style={{ marginTop: 'auto', alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 26px', borderRadius: 9999, background: 'transparent', color: CF.dark, border: `2px solid ${CF.dark}`, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase' }}>Request access <ArrowRight size={14} /></button>

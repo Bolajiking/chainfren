@@ -79,10 +79,9 @@ export const PRODUCTS = [
     accentB: CF.cyan,
     pose: 'stride',
     stage: 'live-core',
-    stageDetail: 'Powered by TVinBio — live',
+    stageDetail: 'Live',
     flagship: false,
     audience: 'Creators · public figures · creator-founders · creator-led brands',
-    builtOn: { name: 'TVinBio', line: 'Your link-in-bio, but you actually own it.', href: '/products/creator-growth-os' },
     primaryCta: 'sales',
   },
   {

@@ -57,22 +57,22 @@ export const SOLUTION_CONTENT = {
   'creator-growth-os': {
     breadcrumb: 'Creator Growth OS',
     definitional:
-      'Creator Growth OS is Chainfren’s productized solution for creators, public figures, and creator-led brands to grow and own their audience and revenue. It combines owned-audience capture, direct fan payments, content monetization, creator commerce, and onchain identity into one operating system — so influence becomes a durable business the creator keeps. It runs on TVinBio.',
+      'Creator Growth OS is Chainfren’s productized solution for creators, public figures, and creator-led brands to grow and own their audience and revenue. It combines owned-audience capture, direct fan payments, content monetization, creator commerce, and onchain identity into one operating system — so influence becomes a durable business the creator keeps.',
     serviceType: 'Creator growth & audience-ownership operating system',
     faq: [
-      { q: 'What is Creator Growth OS?', a: 'Creator Growth OS is Chainfren’s productized solution for creators and creator-led brands to grow and own their audience and revenue — owned-audience capture, direct payments, monetization, commerce, and onchain identity in one operating system. It runs on TVinBio.' },
+      { q: 'What is Creator Growth OS?', a: 'Creator Growth OS is Chainfren’s productized solution for creators and creator-led brands to grow and own their audience and revenue — owned-audience capture, direct payments, monetization, commerce, and onchain identity in one operating system.' },
       { q: 'How is this different from Media Launchpad?', a: 'Media Launchpad gives you a channel — the place your programming lives. Creator Growth OS gives you the business around an audience: capture, payments, monetization, and identity. Same infrastructure underneath, two different questions. If you are asking “where do I broadcast?”, that is Media Launchpad. If you are asking “how do I turn the people watching into a business I keep?”, that is this.' },
-      { q: 'What does it run on?', a: 'TVinBio. Creator Growth OS is the done-with-you layer on top: we configure it, wire the capture and payment rails, and run the operating cadence with you until your team can.' },
+      { q: 'Can I run it myself?', a: 'Yes. Request access and set up your hub yourself. Or choose done-with-you: we configure it, wire the capture and payment rails, and run the operating cadence with you until your team can.' },
       { q: 'How do I get paid?', a: 'Directly — cards, mobile money, and stablecoins. No platform cut, no waiting on a payout cycle, and no ad rate deciding what your work is worth based on where you live.' },
       { q: 'What do I keep if I leave?', a: 'Your money, held in a wallet you can withdraw from without our cooperation. Your audience list, exportable in full. Your content and storefront. And your name, as an ENS name registered to you — that piece is rolling out now, and we say so rather than pretending it already shipped everywhere.' },
       { q: 'Do I have to leave the platforms I’m on?', a: 'No. They become the top of your funnel. Discovery still happens where the algorithms are; the OS captures that audience into channels you own, so a platform decision can never wipe out your business.' },
       { q: 'Do I need to understand crypto?', a: 'No. Crypto shows up in two places, because those are the two places it earns its place: money that settles without a middleman, and a name that travels with you. Everything else is a normal product.' },
-      { q: 'How does pricing work?', a: 'Start free. TVinBio is self-serve and live — set up your hub yourself. The done-with-you engagement is scoped on a call: setup, then the monthly operating cadence, then handover to your team. We price the outcome, never the hour.' },
+      { q: 'How does pricing work?', a: 'Start free. Request access and set up your hub yourself. The done-with-you engagement is scoped on a call: setup, then the monthly operating cadence, then handover to your team. We price the outcome, never the hour.' },
       { q: 'Where do we start?', a: 'A free 30-minute call — you leave with the one fix worth doing first whether or not we go further.' },
     ],
     meta: {
       title: 'Creator Growth OS — Own Your Audience & Revenue',
-      description: 'The operating system behind your audience. Capture it, sell to it, and keep the list, the money and the name — Chainfren’s Creator Growth OS turns influence into a business you keep. Runs on TVinBio.',
+      description: 'The operating system behind your audience. Capture it, sell to it, and keep the list, the money and the name — Chainfren’s Creator Growth OS turns influence into a business you keep.',
     },
   },
 

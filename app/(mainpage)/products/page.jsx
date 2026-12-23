@@ -22,7 +22,7 @@ import { SITE, ID, SchemaScript } from '../../config/siteSchema'
 const FAQ_ITEMS = [
   { q: 'What are Chainfren’s products?', a: 'Four ways to own what you build — Media Launchpad, Creator Growth OS, Community Engine, and AI Agent Studio. Pick the one that matches what you’re building, or start with the For Creators / For Brands stack if you’re not sure where to begin.' },
   { q: 'Do I need to understand Web3 to use them?', a: 'No. We do, and we translate where it matters. Crypto and digital assets only show up where they solve a real problem — cross-border payments, ownership that survives platform changes, identity that travels.' },
-  { q: 'Are these self-serve tools or done-with-you builds?', a: 'Both, depending on the product. TVinBio and TiVi you can launch yourself; the full products are done-with-you — Chainfren designs, builds, and launches on infrastructure you own.' },
+  { q: 'Are these self-serve tools or done-with-you builds?', a: 'Both, depending on the product. TiVi and Creator Growth OS you can launch yourself; the full builds are done-with-you — Chainfren designs, builds, and launches on infrastructure you own.' },
   { q: 'What does an engagement cost?', a: 'Scoped to your stage, audience, and goals — anything from a short diagnostic to a multi-month build. Tell us what you’re building and we’ll match you to the right product and pricing.' },
   { q: 'How do we start?', a: 'Tell us what you’re building — 60 seconds. A real human reads every submission and replies within 24 hours, usually faster.' },
 ]
