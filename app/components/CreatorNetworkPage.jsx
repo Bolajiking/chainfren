@@ -201,11 +201,8 @@ function Positioning() {
           </h2>
         </Reveal>
         <Reveal delay={0.24}>
-          <p style={{ fontSize: 'clamp(1.05rem,1.5vw,1.2rem)', color: CF.navy, lineHeight: 1.6, maxWidth: 760, margin: '28px 0 0' }}>
-            Frenship is our creator network: a collective of content creators of all kinds, matched to campaigns, projects and deals.
-          </p>
-          <p style={{ fontSize: 'clamp(1.05rem,1.5vw,1.2rem)', color: CF.muted, lineHeight: 1.6, maxWidth: 760, margin: '14px 0 0' }}>
-            The Chainfren Creator Network is a curated network of creators and partner agencies, with deep roots in Africa and reach beyond it. It finds creators paid work and helps brands reach people through culture. Vetted, not listed. Connected, not brokered.
+          <p style={{ fontSize: 'clamp(1.05rem,1.5vw,1.2rem)', color: CF.muted, lineHeight: 1.6, maxWidth: 760, margin: '28px 0 0' }}>
+            Frenship is our creator network: a collective of content creators of all kinds, matched to campaigns, projects and deals. It includes partner agencies, with deep roots in Africa and reach beyond it. It finds creators paid work and helps brands reach people through culture. Vetted, not listed. Connected, not brokered.
           </p>
         </Reveal>
         <Reveal delay={0.32}>
