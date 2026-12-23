@@ -13,7 +13,7 @@ const BASE = SITE.url
 //
 // One source of truth: the FAQ emitted here is the same array the page renders
 // (SOLUTION_CONTENT[key].faq), so the structured data can never drift from what
-// a visitor actually sees. Media Launchpad previously shipped a 4-item FAQ in
+// a visitor actually sees. Owned Channels previously shipped a 4-item FAQ in
 // its JSON-LD against a 7-item FAQ on the page — that is what this prevents.
 //
 // `opts` carries the per-Product extras that don't generalize:
@@ -63,22 +63,22 @@ export function solutionJsonLd(solutionKey, opts = {}) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// Vertical landers (/products/media-launchpad/{churches,music,…}).
+// Vertical landers (/products/owned-channels/{churches,music,…}).
 //
 // These are the site's clearest long-tail intent pages — "streaming platform
 // for churches" is a real query with real volume and almost no ownership-framed
 // answer behind it. They shipped with a title and nothing else: no canonical,
 // no schema, no breadcrumb, so they read to a crawler as orphan pages rather
-// than as children of Media Launchpad.
+// than as children of Owned Channels.
 // ─────────────────────────────────────────────────────────────────────────
 export function verticalJsonLd({ slug, name, description }) {
-  const url = `${BASE}/products/media-launchpad/${slug}`
+  const url = `${BASE}/products/owned-channels/${slug}`
   return [
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
       '@id': `${url}#service`,
-      name: `Chainfren Media Launchpad — ${name}`,
+      name: `Chainfren Owned Channels: ${name}`,
       serviceType: `Owned streaming channel for ${name.toLowerCase()}`,
       description,
       provider: { '@id': ID.org },
@@ -87,7 +87,7 @@ export function verticalJsonLd({ slug, name, description }) {
         { '@type': 'Place', name: 'Worldwide' },
       ],
       audience: { '@type': 'Audience', audienceType: name },
-      isPartOf: { '@id': `${BASE}/products/media-launchpad#service` },
+      isPartOf: { '@id': `${BASE}/products/owned-channels#service` },
       url,
     },
     {
@@ -96,7 +96,7 @@ export function verticalJsonLd({ slug, name, description }) {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
         { '@type': 'ListItem', position: 2, name: 'Products', item: `${BASE}/products` },
-        { '@type': 'ListItem', position: 3, name: 'Media Launchpad', item: `${BASE}/products/media-launchpad` },
+        { '@type': 'ListItem', position: 3, name: 'Owned Channels', item: `${BASE}/products/owned-channels` },
         { '@type': 'ListItem', position: 4, name, item: url },
       ],
     },
@@ -104,7 +104,7 @@ export function verticalJsonLd({ slug, name, description }) {
 }
 
 export function verticalMetadata({ slug, title, description }) {
-  const url = `${BASE}/products/media-launchpad/${slug}`
+  const url = `${BASE}/products/owned-channels/${slug}`
   return {
     title: { absolute: title },
     description,

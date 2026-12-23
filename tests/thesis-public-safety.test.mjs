@@ -27,7 +27,7 @@ test('strict validation passes with all nine published chapter MDX files', () =>
 
 test('release source has every manifest chapter, registry entry, short read, and valid claim chapter', () => {
   const thesisRoot = new URL('../content/chainfren-thesis/', import.meta.url)
-  assert.equal(THESIS_CONTENT_VERSION, '2026.2')
+  assert.equal(THESIS_CONTENT_VERSION, '2026.3')
   assert.equal(THESIS_MANIFEST.length, 9)
   for (const chapter of THESIS_MANIFEST) {
     assert(existsSync(new URL(`chapters/${chapter.id}-${chapter.slug}.mdx`, thesisRoot)))
@@ -79,7 +79,7 @@ test('company chapter systems keep the approved public sequences and component d
   assert.deepEqual(VALUE_PATH.map(({ id }) => id), ['attention', 'participation', 'ownership', 'value'])
   assert.equal(ROADMAP_HORIZONS.length, 4)
   assert.deepEqual(DISTRIBUTION_LOOP.find(({ id }) => id === 'tivi'), {
-    id: 'tivi', title: 'TiVi', summary: 'A media channel where participation and audience relationships can continue.', maturity: 'live', maturityId: 'media-launchpad', href: '/products/media-launchpad',
+    id: 'tivi', title: 'TiVi', summary: 'A media channel where participation and audience relationships can continue.', maturity: 'early-access', maturityId: 'media-launchpad', href: '/products/owned-channels',
   })
   assert(ROADMAP_HORIZONS.every(({ title, summary }) => !/\b(?:\d{4}|Q[1-4]|quarter|budget|targets?|metrics?|runway|signed\s+revenue|decision-rights|control\s+matrix|risk\s+register)\b/i.test(`${title} ${summary}`)))
 
@@ -275,7 +275,7 @@ test('release verification scans checksum text artifacts from custom and default
     })
     assert(customErrors.some((error) => error.includes('custom.sha256') && error.includes('excluded venture')))
 
-    const defaultChecksum = join(root, 'public/downloads/chainfren-thesis-2026.2.sha256')
+    const defaultChecksum = join(root, 'public/downloads/chainfren-thesis-2026.3.sha256')
     mkdirSync(join(root, 'public/downloads'), { recursive: true })
     writeFileSync(defaultChecksum, `PDF SHA-256: ${blocked}`)
     const defaultErrors = validateReleaseOutputs({
@@ -284,7 +284,7 @@ test('release verification scans checksum text artifacts from custom and default
       buildDirectory,
       extractPdfText: () => 'clean PDF text',
     })
-    assert(defaultErrors.some((error) => error.includes('chainfren-thesis-2026.2.sha256') && error.includes('excluded venture')))
+    assert(defaultErrors.some((error) => error.includes('chainfren-thesis-2026.3.sha256') && error.includes('excluded venture')))
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 

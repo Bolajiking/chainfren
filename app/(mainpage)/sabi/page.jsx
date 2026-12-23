@@ -1,27 +1,28 @@
 import Link from 'next/link'
 import SiteHeader, { DEFAULT_CTA } from '../../components/SiteHeader'
+import SabiSignup from '../../components/SabiSignup'
 import { SITE, ID, SchemaScript, breadcrumbSchema } from '../../config/siteSchema'
 
 // `absolute` because the string already ends in "| Chainfren" — the root
 // layout's "%s | Chainfren" template was appending a second one, shipping
-// "Sabi — … | Chainfren | Chainfren" as the live title.
+// "Sabi … | Chainfren | Chainfren" as the live title.
 export const metadata = {
-  title: { absolute: 'Sabi — Africa’s Onchain Broadcasting Network | Chainfren' },
+  title: { absolute: 'Sabi: Stories and Broadcasts from Africa’s Creator Economy | Chainfren' },
   description:
-    'Sabi is Chainfren’s media and broadcasting arm — live broadcasts, video, and writing on African creators, audience ownership, and onchain culture.',
+    'Sabi is the media channel Chainfren is building, with broadcasts, video and writing on African creators and audience ownership. Join the list for the first broadcast.',
   alternates: { canonical: `${SITE.url}/sabi` },
   openGraph: {
-    title: 'Sabi — Africa’s Onchain Broadcasting Network',
+    title: 'Sabi: Stories and Broadcasts from Africa’s Creator Economy',
     description:
-      'Chainfren’s media and broadcasting arm — live broadcasts, video, and writing on African creators, audience ownership, and onchain culture.',
+      'Sabi is the media channel Chainfren is building, with broadcasts, video and writing on African creators and audience ownership. Join the list for the first broadcast.',
     url: `${SITE.url}/sabi`,
     type: 'website',
     siteName: 'Chainfren',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sabi — Africa’s Onchain Broadcasting Network',
-    description: 'Chainfren’s media arm: broadcasts, video, and writing on the African creator economy.',
+    title: 'Sabi: Stories and Broadcasts from Africa’s Creator Economy',
+    description: 'Sabi is the media channel Chainfren is building, with broadcasts, video and writing on African creators and audience ownership. Join the list for the first broadcast.',
   },
 }
 
@@ -31,9 +32,9 @@ const sabiSchema = [
     '@type': 'WebPage',
     '@id': `${SITE.url}/sabi#webpage`,
     url: `${SITE.url}/sabi`,
-    name: 'Sabi — Africa’s Onchain Broadcasting Network',
+    name: 'Sabi: Stories and Broadcasts from Africa’s Creator Economy',
     description:
-      'Chainfren’s media and broadcasting arm — live broadcasts, video, and writing on African creators, audience ownership, and onchain culture.',
+      'Sabi is the media channel Chainfren is building, with broadcasts, video and writing on African creators and audience ownership. Join the list for the first broadcast.',
     isPartOf: { '@id': ID.website },
     about: { '@id': ID.org },
     publisher: { '@id': ID.org },
@@ -73,15 +74,14 @@ const ARTICLE_BG = [CF.cyan, CF.periwinkle, CF.mint, CF.tint]
 const LIVE = false
 
 const NEXT_BROADCAST = {
-  title: 'Africa’s onchain broadcasting network',
+  title: 'Conversations with artists about owning their audience.',
   guest: 'Sabi Sessions',
-  when: 'Launching 2026 — be first to know',
 }
 
 const SCHEDULE = [
-  { date: '2026', show: 'Sabi Sessions', topic: 'Conversations with the artists owning their audiences' },
-  { date: '2026', show: 'Friday Sabi', topic: 'The week in African culture, sized for your commute' },
-  { date: 'Soon', show: 'Sabi Live · Lagos', topic: 'In person. By invitation.' },
+  { date: 'Planned', show: 'Sabi Sessions', topic: 'Conversations with artists about owning their audience' },
+  { date: 'Planned', show: 'Friday Sabi', topic: 'The week in African culture, sized for your commute' },
+  { date: 'Planned', show: 'Sabi Live · Lagos', topic: 'In person. By invitation.' },
 ]
 
 function Eyebrow({ children, color = CF.dark }) {
@@ -212,7 +212,7 @@ function HeroPlayer() {
               margin: 0,
             }}
           >
-            {NEXT_BROADCAST.title} — {NEXT_BROADCAST.guest}
+            {NEXT_BROADCAST.guest}: {NEXT_BROADCAST.title}
           </h2>
         </div>
       </div>
@@ -229,31 +229,7 @@ function HeroPlayer() {
         flexDirection: 'column',
       }}
     >
-      {/* player top chrome */}
-      <div
-        style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '14px 20px', borderBottom: '1px solid rgba(255,255,255,0.12)',
-          fontSize: 11, fontWeight: 450, letterSpacing: '0.12em', textTransform: 'uppercase',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14, color: 'rgba(255,255,255,0.6)' }}>
-          <span style={{ display: 'inline-flex', gap: 5 }}>
-            <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#FF5F57' }} />
-            <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#FEBC2E' }} />
-            <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#28C840' }} />
-          </span>
-          <span>Chainfren Media</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'rgba(255,255,255,0.55)' }}>
-          <span style={{
-            padding: '3px 8px', border: '1.5px solid rgba(255,255,255,0.4)', borderRadius: 4, fontSize: 9.5,
-          }}>HD</span>
-          <span>Sabi · Live soon</span>
-        </div>
-      </div>
-
-      {/* poster / placeholder graphic with copy */}
+      {/* intro */}
       <div
         style={{
           position: 'relative',
@@ -263,7 +239,7 @@ function HeroPlayer() {
           backgroundImage: `radial-gradient(120% 100% at 80% 10%, ${CF.accent}44 0%, transparent 55%), radial-gradient(100% 100% at 10% 110%, #3D1F73aa 0%, transparent 60%)`,
         }}
       >
-        <Eyebrow color={CF.accent}>Coming soon</Eyebrow>
+        <Eyebrow color={CF.accent}>In the works</Eyebrow>
         <h1
           style={{
             fontSize: 'clamp(2rem, 5vw, 4rem)',
@@ -296,89 +272,15 @@ function HeroPlayer() {
             lineHeight: 1.55, maxWidth: 640, margin: 0,
           }}
         >
-          Live broadcasts when they happen. Articles from the team building the infrastructure underneath.
+          Sabi is the media channel we are building. Join the list and we&apos;ll email you when the first broadcast is ready.
         </p>
 
-        {/* decorative play badge */}
-        <div
-          aria-hidden
-          style={{
-            position: 'absolute', right: 'clamp(24px, 4vw, 44px)', bottom: 'clamp(24px, 4vw, 44px)',
-            width: 64, height: 64, borderRadius: 999,
-            border: '1.5px solid rgba(255,255,255,0.25)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            backdropFilter: 'blur(4px)', background: 'rgba(255,255,255,0.05)',
-          }}
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="rgba(255,255,255,0.85)">
-            <path d="M8 5v14l11-7z" />
-          </svg>
+        <div id="join-list" style={{ scrollMarginTop: 120, marginTop: 6 }}>
+          <SabiSignup source="sabi-page" />
         </div>
+        <Link href="#read" style={{ alignSelf: 'flex-start', fontSize: 13, color: 'rgba(255,255,255,0.8)', textDecoration: 'underline', textUnderlineOffset: 4 }}>Read articles</Link>
       </div>
 
-      {/* bottom chrome — scrubber */}
-      <div
-        style={{
-          padding: '14px 20px',
-          borderTop: '1px solid rgba(255,255,255,0.12)',
-          display: 'flex', alignItems: 'center', gap: 14,
-        }}
-      >
-        <span style={{
-          display: 'inline-flex', alignItems: 'center', gap: 6,
-          fontSize: 10.5, fontWeight: 480, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#fff',
-        }}>
-          <span style={{
-            width: 8, height: 8, borderRadius: '50%', background: CF.coral,
-            boxShadow: `0 0 0 4px ${CF.coral}33`, animation: 'cf-pulse 2s infinite',
-          }} />
-          Live soon
-        </span>
-        <span style={{ flex: 1, height: 3, borderRadius: 2, background: 'rgba(255,255,255,0.18)', position: 'relative' }}>
-          <span style={{ position: 'absolute', inset: '0 65% 0 0', background: CF.accent, borderRadius: 2 }} />
-          <span style={{
-            position: 'absolute', top: -4, left: '35%',
-            width: 11, height: 11, borderRadius: '50%', background: CF.accent,
-            boxShadow: `0 0 0 3px ${CF.accent}33`,
-          }} />
-        </span>
-        <span style={{ fontSize: 11, fontWeight: 450, letterSpacing: '0.08em', color: 'rgba(255,255,255,0.55)' }}>
-          00:00 / ∞
-        </span>
-      </div>
-
-      {/* actions */}
-      <div style={{
-        padding: '16px 20px 18px',
-        borderTop: '1px solid rgba(255,255,255,0.08)',
-        display: 'flex', gap: 10, flexWrap: 'wrap',
-        background: 'rgba(0,0,0,0.2)',
-      }}>
-        <Link
-          href="#schedule"
-          style={{
-            display: 'inline-flex', alignItems: 'center', gap: 8,
-            padding: '11px 20px', borderRadius: 9999,
-            border: `2px solid ${CF.white}`, background: CF.white, color: CF.dark,
-            fontSize: 12.5, fontWeight: 450, letterSpacing: '0.06em', textTransform: 'uppercase',
-            textDecoration: 'none',
-          }}
-        >
-          See schedule <Arrow />
-        </Link>
-        <Link
-          href="#read"
-          style={{
-            display: 'inline-flex', alignItems: 'center', gap: 8,
-            padding: '11px 20px', borderRadius: 9999,
-            border: `2px solid rgba(255,255,255,0.4)`, background: 'transparent', color: '#fff',
-            fontSize: 12.5, fontWeight: 450, letterSpacing: '0.06em', textTransform: 'uppercase',
-            textDecoration: 'none',
-          }}
-        >
-          Read articles
-        </Link>
-      </div>
     </div>
   )
 }
@@ -397,7 +299,7 @@ function NextUpCard() {
         minHeight: 'clamp(220px, 30vw, 280px)',
       }}
     >
-      <Eyebrow color={CF.coral}>First broadcast</Eyebrow>
+      <Eyebrow color={CF.accent}>First show</Eyebrow>
       <div>
         <h3
           style={{
@@ -410,45 +312,10 @@ function NextUpCard() {
         >
           {NEXT_BROADCAST.guest}
         </h3>
-        <div
-          style={{
-            fontSize: 13,
-            fontWeight: 450,
-            color: CF.coral,
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
-            marginTop: 6,
-          }}
-        >
+        <p style={{ fontSize: 'clamp(15px, 1.5vw, 17px)', lineHeight: 1.5, color: 'rgba(255,255,255,0.75)', margin: '12px 0 0' }}>
           {NEXT_BROADCAST.title}
-        </div>
-        <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.7)', marginTop: 8 }}>
-          {NEXT_BROADCAST.when}
-        </div>
+        </p>
       </div>
-      <Link
-        href="/contact"
-        style={{
-          marginTop: 'auto',
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 8,
-          padding: '12px 18px',
-          borderRadius: 9999,
-          background: CF.coral,
-          color: '#fff',
-          border: 'none',
-          fontWeight: 450,
-          fontSize: 12,
-          letterSpacing: '0.1em',
-          textTransform: 'uppercase',
-          textDecoration: 'none',
-          cursor: 'pointer',
-        }}
-      >
-        Set reminder <Arrow />
-      </Link>
     </div>
   )
 }
@@ -465,7 +332,7 @@ function WatchSection() {
         </div>
       </div>
 
-      {/* Videos anchor — the Media nav's "Videos" deep-links here (programming). */}
+      {/* Keeps old /sabi#videos links working. */}
       <span id="videos" aria-hidden="true" style={{ display: 'block', height: 0, scrollMarginTop: 100 }} />
       <div
         id="schedule"
@@ -479,10 +346,7 @@ function WatchSection() {
           padding: '0 8px 14px',
         }}
       >
-        <Eyebrow color={CF.muted}>Programming</Eyebrow>
-        <span style={{ fontSize: 12, color: CF.muted, letterSpacing: '0.04em' }}>
-          Launching 2026
-        </span>
+        <Eyebrow color={CF.muted}>What we&apos;re planning</Eyebrow>
       </div>
 
       <ul
@@ -499,7 +363,7 @@ function WatchSection() {
             className="cf-schedule-row"
             style={{
               display: 'grid',
-              gridTemplateColumns: '180px 1fr auto',
+              gridTemplateColumns: '180px 1fr',
               alignItems: 'center',
               gap: 24,
               padding: '22px 16px',
@@ -543,27 +407,6 @@ function WatchSection() {
                 {s.topic}
               </div>
             </div>
-            <Link
-              href="/contact"
-              className="cf-schedule-cta"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                fontSize: 11,
-                fontWeight: 450,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                color: CF.dark,
-                textDecoration: 'none',
-                whiteSpace: 'nowrap',
-                padding: '8px 14px',
-                borderRadius: 9999,
-                border: `1.5px solid ${CF.dark}`,
-              }}
-            >
-              Notify me <Arrow size={12} />
-            </Link>
           </li>
         ))}
       </ul>
@@ -740,7 +583,7 @@ async function ReadSection() {
               margin: 0,
             }}
           >
-            Web3 growth strategies, market analysis, and field notes for African creators.
+            Essays on audience ownership and the creator economy.
           </h3>
           <span
             style={{
@@ -796,7 +639,6 @@ export default function Media() {
                 gap: 10px !important;
                 padding: 20px 8px !important;
               }
-              .cf-schedule-cta { align-self: flex-start; }
             }
             @keyframes cf-live-pulse {
               0%, 100% { opacity: 1; transform: scale(1); }

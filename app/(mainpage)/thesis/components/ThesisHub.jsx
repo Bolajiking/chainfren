@@ -27,7 +27,7 @@ export default function ThesisHub() {
         <div className={styles.coverCopy}>
           <p className={styles.kicker}>A public argument for a better internet from Lagos.</p>
           <h1 id="thesis-title">The Chainfren <em>thesis.</em></h1>
-          <p className={styles.lede}>Africans create attention across culture, commerce, and community. The next work is ownership.</p>
+          <p className={styles.lede}>Africans create attention across culture, commerce, and community. The next fight is ownership.</p>
           <div className={styles.entrances} aria-label="Choose your entrance">
             <Link href="/thesis/read/the-gap" className={styles.entrance}>
               <span>The mission</span>

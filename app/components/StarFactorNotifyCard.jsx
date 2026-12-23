@@ -49,7 +49,7 @@ export default function StarFactorNotifyCard({ cardBase, cf }) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 18px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 10.5, fontWeight: 480, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
           <span style={{ width: 7, height: 7, borderRadius: '50%', background: cf.lime, boxShadow: `0 0 0 4px ${cf.lime}33`, animation: 'cf-pulse 2s infinite' }} />
-          Coming Soon
+          In development
         </span>
         <span style={{ fontSize: 10, fontWeight: 450, letterSpacing: '0.1em', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase' }}>Lagos</span>
       </div>
@@ -59,18 +59,12 @@ export default function StarFactorNotifyCard({ cardBase, cf }) {
         <div>
           <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontWeight: 450, fontSize: 'clamp(1.5rem, 2.6vw, 2.1rem)', lineHeight: 0.95, letterSpacing: '-0.02em', background: `linear-gradient(110deg, ${cf.lime} 0%, ${cf.coral} 35%, ${cf.cyan} 70%, ${cf.periwinkle} 100%)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Star Factor.</div>
           <p style={{ fontSize: 12.5, lineHeight: 1.45, color: 'rgba(255,255,255,0.75)', marginTop: 8, maxWidth: 320 }}>
-            Africa&apos;s first onchain reality entertainment platform. Launching soon — be first to know.
+            A reality entertainment platform from Lagos, now in development. Join the list for updates.
           </p>
         </div>
       </div>
 
       <div style={{ padding: '12px 18px 14px', borderTop: '1px solid rgba(255,255,255,0.12)', display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{ flex: 1, height: 3, borderRadius: 2, background: 'rgba(255,255,255,0.18)', position: 'relative', overflow: 'hidden' }}>
-            <span className="cf-starfactor-scrub" style={{ position: 'absolute', inset: 0, width: '38%', borderRadius: 2, background: `linear-gradient(90deg, ${cf.lime}, ${cf.coral}, ${cf.cyan})` }} />
-          </span>
-          <span style={{ fontSize: 10, fontWeight: 450, letterSpacing: '0.08em', color: 'rgba(255,255,255,0.6)' }}>SOON</span>
-        </div>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11.5, fontWeight: 450, letterSpacing: '0.08em', textTransform: 'uppercase', color: cf.white }}>
           Get notified <Arrow size={11} />
         </span>

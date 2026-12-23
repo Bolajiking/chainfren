@@ -16,6 +16,9 @@ import { PERSONA_CONTENT } from '../config/personaContent'
 const SERIF = 'Georgia, "Times New Roman", serif'
 const CARD_BASE = { borderRadius: 28, border: `2px solid ${CF.dark}`, position: 'relative', overflow: 'hidden', height: '100%' }
 
+// Copy marks the one italic key word of a headline as *word*.
+const emph = (text) => text.split('*').map((part, i) => (i % 2 ? <em key={i} style={{ fontStyle: 'italic' }}>{part}</em> : part))
+
 function Eyebrow({ children, color = CF.dark }) {
   return <span style={{ fontSize: 11, fontWeight: 450, letterSpacing: '0.12em', textTransform: 'uppercase', color }}>{children}</span>
 }
@@ -32,7 +35,7 @@ function Hero({ c, accent }) {
       <div style={{ ...CARD_BASE, background: CF.dark, color: '#fff', padding: 'clamp(36px, 6vw, 72px) clamp(24px, 5vw, 56px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 32, flexWrap: 'wrap', backgroundImage: `radial-gradient(60% 70% at 92% 8%, ${accent}2e, transparent 60%)` }}>
         <div style={{ flex: '1 1 440px', minWidth: 0 }}>
           <Eyebrow color={accent}>{c.hero.eyebrow}</Eyebrow>
-          <h1 style={{ fontSize: 'clamp(2.25rem, 5vw, 3.75rem)', fontWeight: 500, lineHeight: 1.02, letterSpacing: '-0.025em', margin: '18px 0 0' }}>{c.hero.h1}</h1>
+          <h1 style={{ fontSize: 'clamp(2.25rem, 5vw, 3.75rem)', fontWeight: 500, lineHeight: 1.02, letterSpacing: '-0.025em', margin: '18px 0 0' }}>{emph(c.hero.h1)}</h1>
           <p style={{ fontSize: 17, color: 'rgba(255,255,255,0.78)', lineHeight: 1.55, maxWidth: 580, marginTop: 22 }}>{c.hero.sub}</p>
           <div style={{ display: 'flex', gap: 10, marginTop: 30, flexWrap: 'wrap' }}>
             <Link href={c.hero.primaryCta.href} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '14px 28px', borderRadius: 9999, background: accent, color: CF.dark, fontSize: 13, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase', textDecoration: 'none' }}>{c.hero.primaryCta.label} <Arrow /></Link>
@@ -50,7 +53,7 @@ function Tension({ c }) {
     <section style={{ maxWidth: 1220, margin: '0 auto', padding: 'clamp(48px,7vw,80px) 16px 0' }}>
       <div style={{ ...CARD_BASE, background: CF.white, padding: 'clamp(32px, 5vw, 64px) clamp(24px, 4vw, 56px)' }}>
         <Eyebrow color={CF.muted}>{c.tension.eyebrow}</Eyebrow>
-        <h2 style={{ fontSize: 'clamp(1.9rem, 4vw, 3.25rem)', fontWeight: 450, letterSpacing: '-0.025em', lineHeight: 1.05, color: CF.dark, margin: '14px 0 40px', maxWidth: 900 }}>{c.tension.title}</h2>
+        <h2 style={{ fontSize: 'clamp(1.9rem, 4vw, 3.25rem)', fontWeight: 450, letterSpacing: '-0.025em', lineHeight: 1.05, color: CF.dark, margin: '14px 0 40px', maxWidth: 900 }}>{emph(c.tension.title)}</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 32 }}>
           {c.tension.points.map((p) => (
             <div key={p.n}>
@@ -71,7 +74,7 @@ function StackCard({ item }) {
   return (
     <article className="pl-card" style={{ ...CARD_BASE, background: p.accent, padding: '26px 26px 28px', display: 'flex', flexDirection: 'column', minHeight: 440, transition: 'transform 320ms cubic-bezier(0.22,1,0.36,1)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
-        <Eyebrow>Product {p.n}</Eyebrow>
+        <Eyebrow>Solution</Eyebrow>
         <Fren pose={p.pose} colorA={CF.dark} colorB={p.accentB} sw={18} size={72} style={{ width: 72, height: 72, flexShrink: 0 }} />
       </div>
       <h3 style={{ fontSize: 24, fontWeight: 500, color: CF.dark, lineHeight: 1.05, letterSpacing: '-0.015em', marginBottom: 6 }}>
@@ -83,8 +86,8 @@ function StackCard({ item }) {
           <li key={b} style={{ display: 'flex', gap: 9, fontSize: 14, color: 'rgba(8,21,60,0.82)', lineHeight: 1.45 }}><Check /> {b}</li>
         ))}
       </ul>
-      <Link href={p.url} style={{ marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: 8, alignSelf: 'flex-start', padding: '11px 20px', borderRadius: 9999, background: CF.dark, color: '#fff', fontSize: 12, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase', textDecoration: 'none' }}>
-        Explore {p.name} <Arrow size={12} />
+      <Link href={item.cta?.href || p.url} style={{ marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: 8, alignSelf: 'flex-start', padding: '11px 20px', borderRadius: 9999, background: CF.dark, color: '#fff', fontSize: 12, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase', textDecoration: 'none' }}>
+        {item.cta?.label || `Explore ${p.name}`} <Arrow size={12} />
       </Link>
     </article>
   )
@@ -95,7 +98,7 @@ function Stack({ c }) {
     <section id="stack" style={{ maxWidth: 1220, margin: '0 auto', padding: 'clamp(48px,7vw,80px) 16px 0', scrollMarginTop: 110 }}>
       <div style={{ padding: '0 4px 28px', maxWidth: 820 }}>
         <Eyebrow color={CF.muted}>{c.stackIntro.eyebrow}</Eyebrow>
-        <h2 style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)', fontWeight: 450, letterSpacing: '-0.025em', lineHeight: 1.05, color: CF.dark, margin: '12px 0 10px' }}>{c.stackIntro.title}</h2>
+        <h2 style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)', fontWeight: 450, letterSpacing: '-0.025em', lineHeight: 1.05, color: CF.dark, margin: '12px 0 10px' }}>{emph(c.stackIntro.title)}</h2>
         <p style={{ fontSize: 16, color: CF.muted, lineHeight: 1.6, maxWidth: 640 }}>{c.stackIntro.sub}</p>
       </div>
       <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
@@ -198,7 +201,7 @@ function ClosingCTA({ c, accent }) {
   return (
     <section style={{ maxWidth: 1220, margin: '0 auto', padding: 'clamp(48px,8vw,88px) 16px 0' }}>
       <div style={{ ...CARD_BASE, background: CF.dark, color: '#fff', padding: 'clamp(36px, 6vw, 72px)', textAlign: 'center', backgroundImage: `radial-gradient(ellipse at 80% 15%, ${accent}44, transparent 60%), radial-gradient(ellipse at 15% 100%, #3D1F7399, transparent 60%)` }}>
-        <h2 style={{ fontSize: 'clamp(1.75rem, 4.5vw, 3rem)', fontWeight: 450, letterSpacing: '-0.025em', lineHeight: 1.05, margin: '0 auto 28px', maxWidth: 760 }}>{c.closing.title}</h2>
+        <h2 style={{ fontSize: 'clamp(1.75rem, 4.5vw, 3rem)', fontWeight: 450, letterSpacing: '-0.025em', lineHeight: 1.05, margin: '0 auto 28px', maxWidth: 760 }}>{emph(c.closing.title)}</h2>
         <Link href={c.closing.cta.href} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '15px 30px', borderRadius: 9999, background: accent, color: CF.dark, fontSize: 13.5, fontWeight: 500, letterSpacing: '0.04em', textTransform: 'uppercase', textDecoration: 'none' }}>{c.closing.cta.label} <Arrow /></Link>
       </div>
     </section>

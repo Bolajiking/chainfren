@@ -1,8 +1,9 @@
 'use client'
+import { sendForm, TrapField } from './formGuard'
 import React, { forwardRef, useEffect, useRef, useState } from 'react'
 
 // ─────────────────────────────────────────────────────────────────────────
-// One modal, three variants — the CTA ladder from the Media Launchpad
+// One modal, three variants — the CTA ladder from the Owned Channels
 // Buildout §4. Every lead arrives pre-routed via the hidden `solution` /
 // `vertical` tags. Opened by dispatching `cf:open-lead` with a detail of
 // { variant, solution, vertical } or by passing open/variant props.
@@ -25,7 +26,7 @@ const AUDIENCE_BANDS = [
   ['momentum', 'Building momentum (5K – 50K)'],
   ['established', 'Established (50K – 500K)'],
   ['major', 'Major (500K+)'],
-  ['prelaunch', 'Pre-launch — no audience yet'],
+  ['prelaunch', 'Pre-launch, no audience yet'],
 ]
 const BUDGET_BANDS = [
   ['under-5', 'Under $5K'],
@@ -46,31 +47,31 @@ const VARIANT = {
     title: 'Tell us what you’re building.',
     sub: 'The form takes 60 seconds. If we’re not the right team, we’ll point you to who is.',
     submit: 'Tell us what you’re building',
-    success: 'Got it. We’ll come back within 48 hours with next steps — including pricing.',
+    success: 'Got it. We’ll reply within 24 hours with next steps, including pricing.',
     formType: 'solution-sales',
   },
   demo: {
-    eyebrow: 'Book a demo',
-    title: 'Book a free demo.',
-    sub: 'We’ll come with a channel mocked up for you — the demo is personalized.',
-    submit: 'Book my demo',
-    success: 'You’re booked. We’ll come with a channel mocked up for you.',
+    eyebrow: 'Request a demo',
+    title: 'Request a free demo.',
+    sub: 'See how a TiVi channel works.',
+    submit: 'Request a demo',
+    success: 'Thanks. We’ve got your demo request.',
     formType: 'solution-demo',
   },
   'early-access': {
-    eyebrow: 'Request early access',
-    title: 'Request early access.',
+    eyebrow: 'Request access',
+    title: 'Request access.',
     sub: 'We onboard in waves. Three fields, nothing more.',
-    submit: 'Request Early Access',
-    success: 'You’re on the list. We onboard in waves — watch your inbox.',
+    submit: 'Request access',
+    success: 'You’re on the list. We onboard in waves, so watch your inbox.',
     formType: 'solution-early-access',
   },
   access: {
     eyebrow: 'Request access',
     title: 'Request access.',
-    sub: 'Tell us who you are and we’ll get you set up. We onboard in waves and reply within 48 hours.',
+    sub: 'Tell us who you are and we’ll get you set up. We onboard in waves and reply within 24 hours.',
     submit: 'Request access',
-    success: 'Got it. We onboard in waves — watch your inbox for your access.',
+    success: 'Got it. We onboard in waves, so watch your inbox for your access.',
     formType: 'solution-access',
   },
 }
@@ -85,8 +86,8 @@ function Arrow({ size = 14 }) {
 
 export default function SolutionLeadModal({ open, variant = 'sales', solution = '', solutionName = '', vertical = '', accent = DEFAULT_ACCENT, onClose }) {
   const cfg = VARIANT[variant] || VARIANT.sales
-  // The vertical picker (Sports/Churches/Film…) only applies to Media Launchpad.
-  // Other solutions (Creator Growth OS, Community Engine) skip it entirely.
+  // The vertical picker (Sports/Churches/Film…) only applies to Owned Channels.
+  // Other solutions (Owned Channels, Community) skip it entirely.
   const showVertical = solution === 'media-launchpad' || Boolean(vertical)
   const [data, setData] = useState({})
   const [errors, setErrors] = useState({})
@@ -130,11 +131,7 @@ export default function SolutionLeadModal({ open, variant = 'sales', solution = 
     if (!validate()) return
     setSubmitting(true)
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ formType: cfg.formType, solution, solutionName, vertical: data.vertical || vertical, ...data }),
-      })
+      const res = await sendForm({ formType: cfg.formType, solution, solutionName, vertical: data.vertical || vertical, ...data })
       if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.error || 'Submission failed.') }
       setSent(true)
     } catch (err) {
@@ -183,12 +180,13 @@ export default function SolutionLeadModal({ open, variant = 'sales', solution = 
             </div>
             <h2 style={{ fontSize: 'clamp(1.6rem, 3.4vw, 2.25rem)', fontWeight: 450, lineHeight: 1.05, letterSpacing: '-0.02em', marginBottom: 16 }}>{cfg.success}</h2>
             <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.7)', lineHeight: 1.6, marginBottom: 24 }}>
-              A real human from the Chainfren team reads every submission. While you wait, read <a href="/sabi" style={{ color: accent, textDecoration: 'underline' }}>Sabi</a> — where the work gets documented.
+              A real human from the Chainfren team reads every submission.
             </p>
             <button onClick={onClose} style={{ padding: '14px 28px', borderRadius: 9999, background: 'transparent', color: '#fff', border: '1.5px solid rgba(255,255,255,0.3)', fontFamily: 'inherit', fontSize: 13, fontWeight: 450, letterSpacing: '0.06em', textTransform: 'uppercase', cursor: 'pointer' }}>Close</button>
           </div>
         ) : (
           <form onSubmit={onSubmit} noValidate>
+            <TrapField />
             <div style={{ marginBottom: 26 }}>
               <span style={{ fontSize: 11, fontWeight: 450, letterSpacing: '0.14em', textTransform: 'uppercase', color: accent }}>
                 {cfg.eyebrow}{solutionName ? ` · ${solutionName}` : ''}
@@ -233,7 +231,7 @@ export default function SolutionLeadModal({ open, variant = 'sales', solution = 
 
             {variant === 'access' && (
               <Field id="project" label="Anything we should know? (optional)">
-                <Area value={data.project || ''} onChange={(v) => set('project', v)} placeholder="A sentence or two — optional." accent={accent} />
+                <Area value={data.project || ''} onChange={(v) => set('project', v)} placeholder="Optional. A sentence or two is fine." accent={accent} />
               </Field>
             )}
 

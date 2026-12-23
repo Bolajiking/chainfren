@@ -14,7 +14,7 @@ import { ImageResponse } from 'next/server'
 // approximated, per the brand-fidelity rule.
 
 export const runtime = 'edge'
-export const alt = 'Chainfren — Ownership infrastructure for the African creator economy'
+export const alt = 'Chainfren: Ownership and distribution for creators and brands'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -102,7 +102,7 @@ export default async function Image() {
               maxWidth: 900,
             }}
           >
-            Ownership infrastructure for the African creator economy.
+            Ownership and distribution for creators and brands.
           </div>
           <div
             style={{
@@ -114,7 +114,7 @@ export default async function Image() {
               maxWidth: 820,
             }}
           >
-            Own your audience, your community, and your revenue. Instead of renting them.
+            Grow your reach, own your audience and get paid directly.
           </div>
         </div>
 

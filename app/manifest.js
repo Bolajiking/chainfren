@@ -2,7 +2,7 @@ export default function manifest() {
   return {
     name: 'Chainfren',
     short_name: 'Chainfren',
-    description: 'Ownership infrastructure for Africa\'s creator economy.',
+    description: 'Ownership and distribution for creators and brands.',
     start_url: '/',
     display: 'standalone',
     background_color: '#08153C',

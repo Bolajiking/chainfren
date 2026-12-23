@@ -1,9 +1,9 @@
 import { SITE, ID, SchemaScript } from '../../config/siteSchema'
 
 export const metadata = {
-  title: { absolute: 'Contact Chainfren — Ownership Infrastructure in Lagos, Nigeria | Chainfren' },
+  title: { absolute: 'Contact Chainfren: Lagos-Based, Working Worldwide' },
   description:
-    "Talk to Chainfren about Media Launchpad, Creator Growth OS, Community Engine, AI Agent Studio, the Creator Network, or Sabi media. Every engagement opens with a free 30-minute call. Based in Lagos, Nigeria; working worldwide.",
+    "Talk to Chainfren about Growth Engine, Owned Channels, Community, AI Studio, the Creator Network, or Sabi media. Every engagement opens with a free 30-minute call. Based in Lagos, Nigeria; working worldwide.",
   alternates: { canonical: `${SITE.url}/contact` },
   openGraph: {
     title: 'Contact Chainfren',
@@ -27,7 +27,7 @@ const schema = [
     url: `${SITE.url}/contact`,
     name: 'Contact Chainfren',
     description:
-      'Talk to Chainfren about products, solutions, the Creator Network, or Sabi media. Every engagement opens with a free 30-minute call.',
+      'Talk to Chainfren about Growth Engine, Owned Channels, Community, AI Studio, the Creator Network, or Sabi media. Every engagement opens with a free 30-minute call.',
     isPartOf: { '@id': ID.website },
     about: { '@id': ID.org },
     inLanguage: 'en',

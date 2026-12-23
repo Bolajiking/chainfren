@@ -4,7 +4,7 @@ import CreatorApplyForm from '../../../components/CreatorApplyForm'
 
 export const metadata = {
   title: 'Apply to Join the Chainfren Creator Network',
-  description: 'Apply to join the Chainfren Creator Network — get real campaigns with real budgets from leading onchain brands, paid in stablecoins on delivery.',
+  description: 'Apply to join the Chainfren Creator Network. Get matched to brand campaigns and paid in stablecoins when you deliver.',
 }
 
 const CF = { dark: '#08153C', muted: '#4A5568', cyan: '#5ACDFF' }
@@ -27,10 +27,10 @@ export default function CreatorNetworkApplyPage() {
           Creator Network
         </span>
         <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 450, letterSpacing: '-0.025em', lineHeight: 1.05, color: CF.dark, margin: '18px 0 12px' }}>
-          Get paid to work with crypto&apos;s biggest brands.
+          Get paid to work with brands that fit you.
         </h1>
         <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.55 }}>
-          Real campaigns with real budgets from leading onchain brands. Vetted deals, no scams, paid in stablecoins the moment you deliver.
+          We match you to campaigns, handle the contracts, and pay you in stablecoins when you deliver.
         </p>
       </header>
 

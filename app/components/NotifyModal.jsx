@@ -1,4 +1,5 @@
 'use client'
+import { sendForm, TrapField } from './formGuard'
 import React, { useEffect, useState } from 'react'
 
 const DEFAULT_ACCENT = '#40ACFF'
@@ -52,11 +53,7 @@ export default function NotifyModal({ open, onClose, source = 'unknown', accent 
     setError('')
     setSubmitting(true)
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ formType: 'newsletter', email, source }),
-      })
+      const res = await sendForm({ formType: 'newsletter', email, source })
       if (!res.ok) {
         const j = await res.json().catch(() => ({}))
         throw new Error(j.error || 'Submission failed.')
@@ -129,6 +126,7 @@ export default function NotifyModal({ open, onClose, source = 'unknown', accent 
           </div>
         ) : (
           <form onSubmit={onSubmit} noValidate>
+            <TrapField />
             <h2 style={{ fontSize: 'clamp(1.4rem, 3vw, 1.8rem)', fontWeight: 450, letterSpacing: '-0.02em', lineHeight: 1.1, marginBottom: 10 }}>{title}</h2>
             <p style={{ fontSize: 14.5, color: 'rgba(8,21,60,0.65)', lineHeight: 1.5, marginBottom: 22 }}>{line}</p>
             <input

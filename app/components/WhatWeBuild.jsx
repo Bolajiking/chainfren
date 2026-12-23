@@ -6,34 +6,34 @@ const NAVY = '#08153C';
 
 // ── The four Solution slides. Source of truth for accents/outcomes mirrors
 //    app/config/stack.js; kept inline so this client tile stays self-contained.
-//    Community Engine / AI Agent Studio retain their Chainfren product names
+//    Community / AI Studio retain their Chainfren product names
 //    while carrying the full slider design (poses, choreography, copy).
 //    Each fren animates ONCE when its slide becomes active — a one-time
 //    "arrival" moment, then rests with at most a subtle ambient beat.
 const SLIDES = [
   {
-    key: 'media-launchpad', label: 'Media Launchpad',
+    key: 'growth-engine', label: 'Growth Engine',
+    pre: 'Go direct to your ', em: 'audience', post: '.',
+    body: 'Distribute on your own terms. Start on the platforms you already use, amplify with clipping and UGC, and bring people to a page and list you keep.',
+    href: '/products/growth-engine', cta: 'Explore Growth Engine', bg: '#8DAAFF',
+  },
+  {
+    key: 'media-launchpad', label: 'Owned Channels',
     pre: 'Launch the media presence you ', em: 'own', post: '.',
-    body: 'Streaming, broadcasting, distribution — stood up end to end, on infrastructure no platform can take away.',
-    href: '/products/media-launchpad', cta: 'Explore Media Launchpad', bg: '#5ACDFF',
+    body: 'Your streaming channel, your store and your subscriber list in one place. Fans pay you directly.',
+    href: '/products/owned-channels', cta: 'Explore Owned Channels', bg: '#5ACDFF',
   },
   {
-    key: 'creator-growth-os', label: 'Creator Growth OS',
-    pre: 'Turn influence into a business you ', em: 'keep', post: '.',
-    body: 'Capture the audience, charge for it directly, and hold the name, the money and the list yourself.',
-    href: '/products/creator-growth-os', cta: 'Explore Creator Growth OS', bg: '#8DAAFF',
-  },
-  {
-    key: 'community-loyalty', label: 'Community Engine',
+    key: 'community-loyalty', label: 'Community',
     pre: 'Turn your audience into ', em: 'owners', post: '.',
     body: 'Your owned community layer — membership, loyalty and fan economics that turn followers into members with a stake.',
-    href: '/products/community-engine', cta: 'Explore Community Engine', bg: '#CBF0B8',
+    href: '/products/community', cta: 'Explore Community', bg: '#CBF0B8',
   },
   {
-    key: 'ai-agents', label: 'AI Agent Studio',
+    key: 'ai-agents', label: 'AI Studio',
     pre: 'Scale your presence, not your ', em: 'overhead', post: '.',
-    body: 'AI agents that create, engage, and run the work — always on, working as you.',
-    href: '/products/ai-agent-studio', cta: 'Explore AI Agent Studio', bg: '#A6E1FA',
+    body: 'Agents and content pipelines that raise your output, inside the limits you approve.',
+    href: '/products/ai-studio', cta: 'Explore AI Studio', bg: '#A6E1FA',
   },
 ];
 
@@ -96,7 +96,7 @@ function Illo({ id, reduce }) {
     </>);
   }
 
-  if (id === 'creator-growth-os') {
+  if (id === 'growth-engine') {
     // The climb — steps draw L→R, a helper boosts from below, the climber rises
     // one clear step, a trend-line traces the ascent, the audience gathers.
     const STEP = '#5E77C9';
@@ -139,12 +139,8 @@ function Illo({ id, reduce }) {
 
   if (id === 'community-loyalty') {
     // The chain forms — chain + fren = chainfren. Center present at slide-in;
-    // flanks slide in from the edges and link arms; a token passes along the line.
+    // flanks slide in from the edges and link arms.
     const LIME = '#7FA83A';
-    const token = (
-      <circle cx={150} cy={166} r={10} fill={NAVY}
-        style={reduce ? { opacity: 0 } : { transformBox: 'view-box', animation: 'cfToken 2600ms var(--wwb-ease) 760ms infinite' }} />
-    );
     return wrap(<>
       <g style={reduce ? {} : { animation: 'cfSlideL 560ms var(--wwb-ease) 120ms both' }}>
         <Stick head={[104, 110]} r={20} bodyTop={[104, 132]} shoulder={[104, 186]} hip={[106, 278]} spineSway={4}
@@ -161,7 +157,6 @@ function Illo({ id, reduce }) {
           lHand={[150, 166]} lElbow={[176, 150]} rHand={[250, 166]} rElbow={[224, 150]}
           lFoot={[172, 384]} lKnee={[184, 336]} rFoot={[228, 384]} rKnee={[216, 336]} />
       </g>
-      {token}
     </>);
   }
 
@@ -228,7 +223,7 @@ function SliderHeader({ index, total, onPrev, onNext }) {
         </div>
       </div>
       <p className="m-0 text-[20px] md:text-[22px] leading-[1.05] tracking-[-0.025em] font-medium text-dark-blue">
-        <em className="italic font-medium">Four solutions. One outcome: ownership.</em>
+        Four solutions for growth you <em className="italic font-medium">own</em>.
       </p>
     </header>
   );
@@ -246,6 +241,9 @@ function SlideBody({ slide, reduce, animKey }) {
       </p>
       <p className="m-0 mt-2 text-[12.5px] md:text-[13.5px] leading-[1.45] tracking-[-0.003em] font-normal text-dark-blue/75 max-w-[24em]">
         {slide.body}
+        {slide.tryIt && (
+          <>{' '}<a href={slide.tryIt.href} target="_blank" rel="noopener noreferrer" className="font-medium text-dark-blue underline underline-offset-2 whitespace-nowrap hover:opacity-70 transition-opacity">{slide.tryIt.label}</a>.</>
+        )}
       </p>
       <div className="wwb-figwrap relative flex-1 min-h-0 w-full flex items-center justify-center pointer-events-none py-1" key={`fig-${slide.key}-${animKey}`}>
         <Illo id={slide.key} reduce={reduce} />

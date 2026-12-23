@@ -65,7 +65,7 @@ function Illo({ id, color = NAVY, sub = color, reduce }) {
     </>)
   }
 
-  if (id === 'creator-growth-os') {
+  if (id === 'growth-engine' || id === 'creator-growth-os') {
     // The climb — steps draw L→R, a helper boosts from below, the climber rises
     // one clear step, a trend-line traces the ascent, the audience gathers.
     const steps = (
@@ -107,11 +107,7 @@ function Illo({ id, color = NAVY, sub = color, reduce }) {
 
   if (id === 'community-loyalty') {
     // The chain forms — chain + fren = chainfren. Center present at slide-in;
-    // flanks slide in from the edges and link arms; a token passes along the line.
-    const token = (
-      <circle cx={150} cy={166} r={10} fill={color}
-        style={reduce ? { opacity: 0 } : { transformBox: 'view-box', animation: 'cfToken 2600ms var(--wwb-ease) 760ms infinite' }} />
-    )
+    // flanks slide in from the edges and link arms.
     return (<>
       <g style={reduce ? {} : { animation: 'cfSlideL 560ms var(--wwb-ease) 120ms both' }}>
         <Stick head={[104, 110]} r={20} bodyTop={[104, 132]} shoulder={[104, 186]} hip={[106, 278]} spineSway={4}
@@ -128,7 +124,6 @@ function Illo({ id, color = NAVY, sub = color, reduce }) {
           lHand={[150, 166]} lElbow={[176, 150]} rHand={[250, 166]} rElbow={[224, 150]}
           lFoot={[172, 384]} lKnee={[184, 336]} rFoot={[228, 384]} rKnee={[216, 336]} color={color} />
       </g>
-      {token}
     </>)
   }
 

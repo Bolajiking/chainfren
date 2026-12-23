@@ -14,8 +14,8 @@ const componentSource = readFileSync(new URL('../app/components/AboutPage.jsx', 
 const routeSource = readFileSync(new URL('../app/(mainpage)/about/page.jsx', import.meta.url), 'utf8')
 
 const APPROVED_OFFERING_IDS = [
-  'media-launchpad',
   'creator-growth-os',
+  'media-launchpad',
   'community-engine',
   'ai-agent-studio',
   'creator-network',
@@ -24,11 +24,11 @@ const APPROVED_OFFERING_IDS = [
 ]
 
 const ABOUT_DISPLAY_NAME_OVERRIDES = {
-  'media-launchpad': 'Media Launchpad (TiVi)',
+  'media-launchpad': 'Owned Channels (TiVi)',
 }
 
 const ABOUT_DESCRIPTION_OVERRIDES = {
-  sabi: "Chainfren's home for broadcasts and publications on blockchains, AI, and the technologies unlocking the African economy.",
+  sabi: "The home we are building for broadcasts and publications on blockchains, AI, and the technologies unlocking the African economy.",
 }
 
 const ABOUT_HREF_OVERRIDES = {
@@ -101,7 +101,7 @@ test('About build items are the exact public-record projection', () => {
   const sabi = ABOUT.build.items.find((item) => item.name === 'Sabi')
   assert.equal(
     sabi?.line,
-    "Chainfren's home for broadcasts and publications on blockchains, AI, and the technologies unlocking the African economy.",
+    "The home we are building for broadcasts and publications on blockchains, AI, and the technologies unlocking the African economy.",
   )
 
   const starFactor = ABOUT.build.items.find((item) => item.name === 'Star Factor')

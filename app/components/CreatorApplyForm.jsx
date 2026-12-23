@@ -1,4 +1,5 @@
 'use client'
+import { sendForm, TrapField } from './formGuard'
 import React, { useState } from 'react'
 import Link from 'next/link'
 
@@ -12,9 +13,9 @@ const CF = {
 
 const CATEGORY_OPTIONS = ['Music', 'Comedy', 'Sport', 'Lifestyle', 'Tech', 'Crypto / Web3', 'Other']
 const OPENNESS_OPTIONS = [
-  ['new', "New to crypto — I'd need onboarding"],
-  ['some', 'Some familiarity — comfortable learning fast'],
-  ['native', 'Crypto-native — I already live in this world'],
+  ['new', "New to crypto, I'd need onboarding"],
+  ['some', 'Some familiarity, comfortable learning fast'],
+  ['native', 'Crypto-native, I already live in this world'],
 ]
 
 const blankForm = {
@@ -117,11 +118,7 @@ export default function CreatorApplyForm() {
     if (!validate()) return
     setSubmitting(true)
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ formType: 'creator-network-creator', ...data }),
-      })
+      const res = await sendForm({ formType: 'creator-network-creator', ...data })
       if (!res.ok) {
         const j = await res.json().catch(() => ({}))
         throw new Error(j.error || 'Submission failed.')
@@ -165,6 +162,7 @@ export default function CreatorApplyForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate style={{ maxWidth: 640, margin: '0 auto', padding: '0 20px 80px' }}>
+      <TrapField />
       <Field label="Your name" required error={errors.name}>
         <TextInput value={data.name} onChange={(v) => set('name', v)} placeholder="Your full name" autoComplete="name" />
       </Field>

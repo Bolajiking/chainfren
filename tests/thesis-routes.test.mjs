@@ -161,7 +161,7 @@ test('thesis social image is local, branded, and uses the current all-Africans l
 
 test('the short entry surface uses the current revision and all-Africans description', () => {
   const shortRead = readFileSync(shortReadPagePath, 'utf8')
-  assert.match(shortRead, /dateModified="2026-08-26"/)
+  assert.match(shortRead, /dateModified="2026-12-23"/)
   assert.match(shortRead, /Africans[^.]*attention/i)
   assert.doesNotMatch(shortRead, /African creators have already won the attention/i)
 })
@@ -209,10 +209,10 @@ test('sitewide structured data stays safe for deterministic thesis release outpu
   const description = siteSchema.match(/description:\s*\n\s*['"]([^'"]+)['"]/)?.[1] || ''
   assert.ok(description, 'site schema has a public description')
   assert.doesNotMatch(description, /[–—]/)
-  assert.match(description, /Africans/i)
-  assert.match(description, /distribution-first/i)
-  assert.match(description, /mission|work(?:ing)? to/i)
-  for (const audience of ['creators', 'brands', 'audiences']) assert.match(description, new RegExp(`\\b${audience}\\b`, 'i'))
+  assert.match(description, /ownership and distribution/i)
+  assert.match(description, /Lagos/i)
+  assert.match(description, /worldwide/i)
+  for (const audience of ['creators', 'brands']) assert.match(description, new RegExp(`\\b${audience}\\b`, 'i'))
   assert.doesNotMatch(description, /creator economy|creator-first/i)
   assert.doesNotMatch(description, /\blet(?:s)?\b[^.]*\bown\b|\b(?:Africans|creators|brands|audiences)\s+(?:already\s+|now\s+|currently\s+)?own\b/i)
 })

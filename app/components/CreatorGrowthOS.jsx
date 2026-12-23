@@ -3,7 +3,7 @@ import React, { useRef, useState } from 'react'
 import Link from 'next/link'
 import { motion, useInView } from 'framer-motion'
 import {
-  Link2, UserPlus, Lock, Wallet, Download, Fingerprint,
+  Link2, UserPlus, Lock, Wallet, Download,
   Mic, GraduationCap, ShoppingBag, Music, Check, X, ArrowRight, Zap,
 } from 'lucide-react'
 import SiteHeader from './SiteHeader'
@@ -13,13 +13,13 @@ import SolutionFrenAnimated from './SolutionFrenAnimated'
 import { CF, solutionByKey } from '../config/stack'
 import { SOLUTION_CONTENT } from '../config/solutionsContent'
 
-// Product 02. Structured on the same framework as Media Launchpad and AI Agent
+// Product 02. Structured on the same framework as Owned Channels and AI Agent
 // Studio so the four Products read as one stack: hero → definitional → stats →
 // problem → features → compare → two ways to buy → who it's for → candor →
 // FAQ → get started. Product copy only; the reasoning behind these decisions
 // lives in the vault, not on the page.
 const SOL = solutionByKey('creator-growth-os')
-const ACCENT = SOL.accent // periwinkle
+const ACCENT = CF.cyan // shares the Owned Channels accent
 const CONTENT = SOLUTION_CONTENT['creator-growth-os']
 const EASE = [0.22, 1, 0.36, 1]
 const cardBase = { borderRadius: 26, border: `2px solid ${CF.dark}`, position: 'relative', overflow: 'hidden' }
@@ -40,7 +40,6 @@ function Eyebrow({ children, color = CF.dark }) {
 const STATS = [
   ['100%', 'Revenue to you'],
   ['0%', 'Platform cut'],
-  ['3', 'Ways to get paid'],
   ['1', 'Link that owns your audience'],
 ]
 
@@ -54,19 +53,15 @@ const FEATURES = [
   { icon: Link2, title: 'One hub, everything on it', desc: 'Your link-in-bio becomes a page you own — live video, catalogue, storefront, memberships, and every link that used to send your audience somewhere you don’t control.', bg: CF.periwinkle },
   { icon: UserPlus, title: 'Capture your audience', desc: 'Turn followers into contacts you actually hold — email, WhatsApp, wallet. Your platforms stay the top of the funnel; the relationship comes home.', bg: CF.cyan },
   { icon: Lock, title: 'Sell anything, gated or open', desc: 'Subscriptions, pay-per-view, digital downloads, tickets, bundles. Set your prices, change them whenever, keep what you charge.', bg: CF.mint },
-  { icon: Wallet, title: 'Get paid on three rails', desc: 'Cards, mobile money, and stablecoins — settled directly to you. No payout cycle, no minimum threshold, no ad rate deciding what your work is worth.', bg: CF.lime },
-  { icon: Download, title: 'Export everything, anytime', desc: 'Your member list, your data, your content — downloadable in full whenever you want. Leaving is a button, not a negotiation.', bg: CF.lavender },
-  { icon: Fingerprint, title: 'A name that’s yours', desc: 'An ENS name registered to you, not a row in a database — so your identity travels with you across platforms. Rolling out now.', bg: '#A6E1FA' },
+  { icon: Wallet, title: 'Get paid directly', desc: 'Fans pay you directly in stablecoins. The money goes to a wallet you control.', bg: CF.lime },
+  { icon: Download, title: 'Your list belongs to you', desc: 'Your member list, your content and your storefront are yours. Ask for a full copy at any time and we send it.', bg: CF.lavender },
 ]
 
 const COMPARE = [
   { f: 'Live & on-demand video built in', v: [true, false, false, false] },
   { f: 'Memberships & paid content', v: [true, false, true, true] },
-  { f: 'Export your audience list', v: [true, false, true, true] },
-  { f: 'Mobile money payments', v: [true, false, false, false] },
   { f: 'Stablecoin settlement', v: [true, false, false, false] },
   { f: 'Self-custody wallet', v: [true, false, false, false] },
-  { f: 'Portable onchain name', v: [true, false, false, false] },
   { f: 'Built for African payment rails', v: [true, false, false, false] },
 ]
 
@@ -80,12 +75,12 @@ const SEGMENTS = [
 function Hero({ onSales, onAccess }) {
   return (
     <section style={{ maxWidth: 1480, margin: '0 auto', padding: '20px 16px 0' }}>
-      <div className="cg-hero" style={{ ...cardBase, background: CF.dark, color: '#fff', padding: 'clamp(32px, 5vw, 64px)', display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: 32, alignItems: 'center', backgroundImage: `radial-gradient(ellipse at 85% 12%, ${ACCENT}44, transparent 55%), radial-gradient(ellipse at 8% 100%, ${CF.cyan}2E, transparent 55%)` }}>
+      <div className="cg-hero" style={{ ...cardBase, background: CF.dark, color: '#fff', padding: 'clamp(32px, 5vw, 64px)', display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: 32, alignItems: 'center', backgroundImage: `radial-gradient(ellipse at 85% 12%, ${ACCENT}44, transparent 55%), radial-gradient(ellipse at 8% 100%, ${CF.periwinkle}2E, transparent 55%)` }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 22 }}>
-            <Eyebrow color={ACCENT}>Creator Growth OS</Eyebrow>
+            <Eyebrow color={ACCENT}>Owned Channels · TiVi</Eyebrow>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '5px 12px', borderRadius: 9999, border: `1.5px solid ${ACCENT}`, color: ACCENT, fontSize: 10.5, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              <Zap size={12} /> Live
+              <Zap size={12} /> Early access
             </span>
           </div>
           <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }}
@@ -94,7 +89,7 @@ function Hero({ onSales, onAccess }) {
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
             style={{ fontSize: 'clamp(16px, 1.9vw, 20px)', lineHeight: 1.55, color: 'rgba(255,255,255,0.82)', maxWidth: 720, marginTop: 24 }}>
-            Creator Growth OS is the operating system behind your audience — capture it, sell to it, and get paid directly, with <strong style={{ color: '#fff' }}>the list, the money and the name in your hands</strong>.
+            Everything behind your audience in one place. Capture it, sell to it, and <strong style={{ color: '#fff' }}>get paid directly</strong>. Runs on TiVi.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3, ease: EASE }} style={{ display: 'flex', gap: 12, marginTop: 32, flexWrap: 'wrap' }}>
             <button onClick={onAccess} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '15px 30px', borderRadius: 9999, background: ACCENT, color: CF.dark, border: `2px solid ${ACCENT}`, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Request access <ArrowRight size={16} /></button>
@@ -107,7 +102,7 @@ function Hero({ onSales, onAccess }) {
         <motion.div className="cg-hero-art" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
           style={{ display: 'flex', justifyContent: 'center', position: 'relative' }}>
           <span style={{ position: 'absolute', width: '78%', aspectRatio: '1', borderRadius: '50%', background: `radial-gradient(circle, ${ACCENT}55, transparent 70%)`, filter: 'blur(12px)' }} />
-          <SolutionFrenAnimated id="creator-growth-os" color={ACCENT} sub={CF.cyan} label="Creator Growth OS" style={{ width: 'min(360px, 60vw)', aspectRatio: '1', position: 'relative' }} />
+          <SolutionFrenAnimated id="media-launchpad" color={ACCENT} sub={CF.cyan} label="TiVi" style={{ width: 'min(360px, 60vw)', aspectRatio: '1', position: 'relative' }} />
         </motion.div>
       </div>
     </section>
@@ -128,7 +123,7 @@ export default function CreatorGrowthOS() {
         .cg-card-hover:hover { transform: translateY(-4px); }
         @media (max-width: 860px){ .cg-hero { grid-template-columns: 1fr !important; } .cg-hero-art { order: -1; } }
         @media (max-width: 760px){ .cg-faq { grid-template-columns: 1fr !important; } .cg-get { grid-template-columns: 1fr !important; } }
-        @media (max-width: 560px){ .cg-stats { grid-template-columns: repeat(2, 1fr) !important; } .cg-stats > div:nth-child(3) { border-left: none !important; } }
+        @media (max-width: 560px){ .cg-stats { grid-template-columns: 1fr !important; } .cg-stats > div { border-left: none !important; } }
         .cg-compare-scroll::-webkit-scrollbar { height: 6px; }
       ` }} />
       <SiteHeader accent={ACCENT} badgeLabel="Products" cta={{ label: 'Tell us what you\'re building', onClick: openSales }} />
@@ -144,7 +139,7 @@ export default function CreatorGrowthOS() {
                 For creators, public figures, coaches, artists, and creator-led brands.
               </p>
               <p style={{ fontSize: 'clamp(13px, 1.4vw, 15px)', fontWeight: 500, letterSpacing: '0.02em', color: CF.muted, marginTop: 14 }}>
-                Grow and own your audience, sell directly, and get paid on <span style={{ fontStyle: 'italic', color: ACCENT }}>cards, mobile money and stablecoins</span> — on infrastructure you keep.
+                Grow and own your audience, sell directly, and get paid to <span style={{ fontStyle: 'italic', color: CF.indigo }}>a wallet you control</span>.
               </p>
             </div>
           </Reveal>
@@ -153,7 +148,7 @@ export default function CreatorGrowthOS() {
         {/* Stats bar */}
         <section style={{ maxWidth: 1480, margin: '0 auto', padding: '8px 16px 0' }}>
           <Reveal>
-            <div style={{ ...cardBase, background: CF.dark, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', overflow: 'hidden' }} className="cg-stats">
+            <div style={{ ...cardBase, background: CF.dark, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', overflow: 'hidden' }} className="cg-stats">
               {STATS.map(([v, l], i) => (
                 <div key={l} style={{ padding: 'clamp(22px, 3vw, 34px) 16px', textAlign: 'center', borderLeft: i ? '1px solid rgba(255,255,255,0.12)' : 'none' }}>
                   <div style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: 600, color: '#fff' }}>{v}</div>
@@ -195,7 +190,7 @@ export default function CreatorGrowthOS() {
           <Reveal><div style={{ maxWidth: 720, margin: '0 auto', textAlign: 'center', marginBottom: 40 }}>
             <Eyebrow color={CF.indigo}>The solution</Eyebrow>
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Everything you need to own your audience.</h2>
-            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Capture, monetization, payments, and identity — consolidated into one operating system.</p>
+            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Capture, sales and payments in one place.</p>
           </div></Reveal>
           <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
             {FEATURES.map((f, i) => {
@@ -262,7 +257,7 @@ export default function CreatorGrowthOS() {
           <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
             <Reveal>
               <div style={{ ...cardBase, background: CF.white, padding: 'clamp(28px, 4vw, 40px)', height: '100%', display: 'flex', flexDirection: 'column' }}>
-                <Eyebrow color={CF.indigo}>Self-serve · Creator Growth OS</Eyebrow>
+                <Eyebrow color={CF.indigo}>Self-serve · TiVi</Eyebrow>
                 <h3 style={{ fontSize: 24, fontWeight: 500, color: CF.dark, margin: '14px 0 12px', letterSpacing: '-0.01em' }}>Your link-in-bio, but you actually own it.</h3>
                 <p style={{ fontSize: 15, color: CF.muted, lineHeight: 1.6, marginBottom: 24 }}>Set up your hub, switch on payments, start capturing. The platform, run by you.</p>
                 <button onClick={openAccess} style={{ marginTop: 'auto', alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 26px', borderRadius: 9999, background: 'transparent', color: CF.dark, border: `2px solid ${CF.dark}`, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase' }}>Request access <ArrowRight size={14} /></button>
@@ -270,7 +265,7 @@ export default function CreatorGrowthOS() {
             </Reveal>
             <Reveal delay={0.1}>
               <div style={{ ...cardBase, background: CF.dark, color: '#fff', padding: 'clamp(28px, 4vw, 40px)', height: '100%', display: 'flex', flexDirection: 'column', backgroundImage: `radial-gradient(70% 60% at 90% 10%, ${ACCENT}33, transparent 60%)` }}>
-                <Eyebrow color={ACCENT}>Done-with-you · Creator Growth OS</Eyebrow>
+                <Eyebrow color={ACCENT}>Done-with-you · Owned Channels</Eyebrow>
                 <h3 style={{ fontSize: 24, fontWeight: 500, color: '#fff', margin: '14px 0 12px', letterSpacing: '-0.01em' }}>We build the audience business around you.</h3>
                 <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.8)', lineHeight: 1.6, marginBottom: 20 }}>Positioning, capture, pricing, payment rails, and the monetization calendar behind it — set up and operated with you until your team can run it. You own everything at the end.</p>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
@@ -314,7 +309,7 @@ export default function CreatorGrowthOS() {
             <div style={{ ...cardBase, background: ACCENT, padding: 'clamp(32px, 5vw, 56px)', textAlign: 'center' }}>
               <Eyebrow color={CF.dark}>Building in the open</Eyebrow>
               <p style={{ fontSize: 'clamp(1.2rem, 2.6vw, 1.75rem)', fontWeight: 500, letterSpacing: '-0.01em', lineHeight: 1.3, color: CF.dark, marginTop: 14, maxWidth: 760, marginLeft: 'auto', marginRight: 'auto' }}>
-                Early access — the first cohort is onboarding now. When we have real numbers, we&apos;ll publish them. No invented ones.
+                When we have real numbers, we&apos;ll publish them. No invented ones.
               </p>
             </div>
           </Reveal>
@@ -365,7 +360,7 @@ export default function CreatorGrowthOS() {
               </p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <button onClick={openSales} style={{ padding: '16px 32px', borderRadius: 9999, background: ACCENT, border: 'none', color: CF.dark, fontFamily: 'inherit', fontSize: 14, fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 10 }}>Tell us what you&apos;re building <ArrowRight size={16} /></button>
-                <Link href="/products/media-launchpad" style={{ padding: '16px 32px', borderRadius: 9999, background: 'transparent', border: '2px solid #fff', color: '#fff', fontFamily: 'inherit', fontSize: 14, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 10 }}>Explore Media Launchpad</Link>
+                <Link href="/products/owned-channels" style={{ padding: '16px 32px', borderRadius: 9999, background: 'transparent', border: '2px solid #fff', color: '#fff', fontFamily: 'inherit', fontSize: 14, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 10 }}>Explore Owned Channels</Link>
               </div>
             </div>
           </Reveal>

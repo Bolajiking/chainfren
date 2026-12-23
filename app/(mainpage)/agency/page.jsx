@@ -671,14 +671,6 @@ function ClosingCTA({ accent }) {
             onMouseEnter={(e) => e.currentTarget.style.opacity = 0.85}
             onMouseLeave={(e) => e.currentTarget.style.opacity = 1}
           >Tell us what you&apos;re building <Arrow /></button>
-          <a href="mailto:hello@chainfren.com" style={{
-            padding: '16px 32px', borderRadius: 9999,
-            background: 'transparent', border: `2px solid ${CF.white}`,
-            color: CF.white, fontFamily: 'inherit', fontSize: 14, fontWeight: 450,
-            letterSpacing: '0.06em', textTransform: 'uppercase', cursor: 'pointer',
-            display: 'inline-flex', alignItems: 'center', gap: 10,
-            textDecoration: 'none',
-          }}>hello@chainfren.com</a>
         </div>
       </div>
     </section>
@@ -715,7 +707,6 @@ function PageFooter() {
         <div style={{ display: 'flex', gap: 22, fontSize: 12, color: CF.subtle, fontWeight: 420, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
           <a href="https://x.com/chainfren" style={{ color: 'inherit', textDecoration: 'none' }}>X</a>
           <a href="https://chainfren.com" style={{ color: 'inherit', textDecoration: 'none' }}>chainfren.com</a>
-          <a href="mailto:hello@chainfren.com" style={{ color: 'inherit', textDecoration: 'none' }}>hello@chainfren.com</a>
         </div>
       </div>
     </footer>

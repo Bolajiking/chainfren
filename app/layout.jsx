@@ -4,9 +4,9 @@ import StyledJsxRegistry from './components/utils/StyledJsxRegistry'
 import { THESIS_CONTENT_HASH } from '@/content/chainfren-thesis/generated-content-hash.mjs'
 import { SITE, siteGraph, SchemaScript } from './config/siteSchema'
 
-const TITLE = 'Chainfren — Ownership Infrastructure for the African Creator Economy'
+const TITLE = 'Chainfren: Ownership and Distribution Infrastructure for Creators and Brands'
 const DESC =
-  'Chainfren builds ownership infrastructure for the African creator economy: own your audience, your community, and your revenue instead of renting them from platforms. Four products — Media Launchpad, Creator Growth OS, Community Engine, AI Agent Studio — from Lagos.'
+  'Chainfren builds ownership and distribution infrastructure for creators and brands. Grow your reach, own your audience and get paid directly. Based in Lagos, working worldwide.'
 
 export const metadata = {
   metadataBase: new URL(SITE.url),

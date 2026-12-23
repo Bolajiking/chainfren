@@ -14,7 +14,7 @@ import SolutionFrenAnimated from './SolutionFrenAnimated'
 import { CF, solutionByKey } from '../config/stack'
 import { SOLUTION_CONTENT } from '../config/solutionsContent'
 
-// Product 03. Same framework as Media Launchpad, AI Agent Studio and Creator
+// Product 03. Same framework as Owned Channels, AI Studio and Creator
 // Growth OS so the four Products read as one stack. Ownership and the legal /
 // anti-abuse discipline appear here as product features, not as an argument —
 // the reasoning behind them lives in the vault.
@@ -40,28 +40,27 @@ function Eyebrow({ children, color = CF.dark }) {
 const STATS = [
   ['0', 'Tokens, by design'],
   ['4', 'Rungs on the reward ladder'],
-  ['100%', 'Member data, exportable'],
-  ['24/7', 'Agent-run community ops'],
+  ['1', 'Member list, and you own it'],
+  ['30min', 'Free first call'],
 ]
 
 const TENSION = [
-  { icon: Users, title: 'Followers aren’t members', detail: 'An audience watches. It doesn’t show up, defend you, or bring anyone — because nothing about following you is a position worth protecting.', bg: '#E6D9FF' },
-  { icon: MessageSquare, title: 'Your community lives on rented land', detail: 'The server, the group chat, the comments — owned by someone else, with rules that change and members you can’t contact directly.', bg: '#D9ECFF' },
+  { icon: Users, title: 'Followers aren’t members', detail: 'An audience watches. It doesn’t show up, defend you or bring anyone, because following you isn’t a position worth protecting.', bg: '#E6D9FF' },
+  { icon: MessageSquare, title: 'Your community lives on rented land', detail: 'Someone else owns the server, the group chat and the comments. They change the rules, and you can’t contact your members directly.', bg: '#D9ECFF' },
   { icon: TrendingDown, title: 'Loyalty that leaks', detail: 'Points nobody redeems, discount codes that train people to wait for discounts, and a rewards program your best customers forgot they joined.', bg: '#FFE8CF' },
 ]
 
 const FEATURES = [
-  { icon: Home, title: 'A members’ space you own', desc: 'Gated and branded on your own domain — or running inside WhatsApp, Telegram or Discord where your people already are. Discovery stays on the platforms; community comes home.', bg: CF.mint },
-  { icon: Award, title: 'Membership tiers & status', desc: 'Points, badges, levels and recognition your day-ones actually want. Name the tiers whatever your community already calls them — Founding Fan, First 100, Day One.', bg: CF.lime },
-  { icon: Gift, title: 'Rewards that route to your product', desc: 'Merch, tickets, samples, early access, the invite list. Value that costs you margin instead of cash and keeps the spend inside your own economy.', bg: CF.cyan },
-  { icon: Send, title: 'Missions that turn members into reach', desc: 'Give people a job — clip this, invite two, review it, show up — and reward what actually landed rather than what got submitted.', bg: CF.periwinkle },
-  { icon: Download, title: 'Own your member data', desc: 'The list, the ledger and the contact channel, exportable in full at any time in a format that works somewhere else. No lock-in, no permission needed.', bg: CF.lavender },
-  { icon: ShieldCheck, title: 'Fraud and compliance, built in', desc: 'Verification tiers, per-member caps, delayed settlement and a campaign kill-switch. Rewards awarded on published criteria, never random draws. Consent language ships with the build.', bg: '#A6E1FA' },
+  { icon: Home, title: 'A members’ space you own', desc: 'Gated and branded on your own domain, or running inside WhatsApp, Telegram or Discord where your people already are.', bg: CF.mint },
+  { icon: Award, title: 'Membership tiers & status', desc: 'Points, badges, levels and recognition your day-ones want. Name the tiers whatever your community already calls them, such as Founding Fan, First 100 or Day One.', bg: CF.lime },
+  { icon: Gift, title: 'Rewards that route to your product', desc: 'Merch, tickets, samples, early access and the invite list. Rewards keep the spend inside your own business.', bg: CF.cyan },
+  { icon: Send, title: 'Missions that turn members into reach', desc: 'Give people a job, such as clipping a video, inviting two friends or leaving a review. Reward the results that land.', bg: CF.periwinkle },
+  { icon: Download, title: 'Own your member data', desc: 'The list, the ledger and the contact channel belong to you. Ask for a full copy at any time and we send it.', bg: CF.lavender },
+  { icon: ShieldCheck, title: 'Fraud controls, designed in', desc: 'We design in verification tiers, per-member caps, delayed settlement and a campaign kill-switch. Rewards follow published criteria, never random draws.', bg: '#A6E1FA' },
 ]
 
 const COMPARE = [
   { f: 'Branded space on your own domain', v: [true, false, true, false] },
-  { f: 'Export your member list', v: [true, false, true, true] },
   { f: 'Points, tiers & status engine', v: [true, false, false, true] },
   { f: 'Rewards for contribution, not just purchases', v: [true, false, false, false] },
   { f: 'Referral missions scored on outcomes', v: [true, false, false, false] },
@@ -71,18 +70,18 @@ const COMPARE = [
 ]
 
 const STEPS = [
-  { n: '01', t: 'Design', d: 'We map who your members are, what they would actually do for you, and what recognition is worth to them — before anything gets built.' },
+  { n: '01', t: 'Design', d: 'We map who your members are, what they would do for you, and what recognition is worth to them. Then we build.' },
   { n: '02', t: 'Stand up', d: 'The space goes live where your people already are, with tiers, points, roles and the rules that govern them.' },
-  { n: '03', t: 'Activate', d: 'Missions go out. Members clip, invite, review, show up. Every submission is approved by a human before it carries your name anywhere.' },
-  { n: '04', t: 'Reward', d: 'Status lands instantly. Value settles after a holding window, so what you pay for is what actually stuck.' },
-  { n: '05', t: 'Hand over', d: 'Runbooks, training, and a clean transfer of the list, the ledger and the build. Your team runs it; we stay on call.' },
+  { n: '03', t: 'Activate', d: 'Missions go out. Members clip, invite, review and show up. A person approves every submission before it carries your name.' },
+  { n: '04', t: 'Reward', d: 'Status lands first. Value settles after a holding window, so you pay for the results that stuck.' },
+  { n: '05', t: 'Hand over', d: 'Runbooks, training, and a clean transfer of the list, the ledger and the build. Your team runs it, and we stay on call.' },
 ]
 
 const SEGMENTS = [
-  { icon: Heart, title: 'Fan bases', line: 'The people who show up for an artist, a team, a show. Give them a position, not just a follow.', bg: CF.mint },
-  { icon: ShoppingCart, title: 'Consumer & FMCG brands', line: 'Loyalty that compounds instead of leaking — and customers who bring you customers.', bg: CF.lime },
+  { icon: Heart, title: 'Fan bases', line: 'The people who show up for an artist, a team or a show. Give them a position worth keeping.', bg: CF.mint },
+  { icon: ShoppingCart, title: 'Consumer & FMCG brands', line: 'Loyalty that compounds, and customers who bring you customers.', bg: CF.lime },
   { icon: Users2, title: 'Communities & societies', line: 'Structure, roles and rewards for a group that outgrew its group chat.', bg: CF.cyan },
-  { icon: Building2, title: 'Institutions & membership orgs', line: 'Alumni, congregations, associations — membership with a real ledger behind it.', bg: CF.lavender },
+  { icon: Building2, title: 'Institutions & membership orgs', line: 'Alumni, congregations and associations. Membership with a real ledger behind it.', bg: CF.lavender },
 ]
 
 function Hero({ onSales, onAccess }) {
@@ -91,7 +90,7 @@ function Hero({ onSales, onAccess }) {
       <div className="ce-hero" style={{ ...cardBase, background: CF.dark, color: '#fff', padding: 'clamp(32px, 5vw, 64px)', display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: 32, alignItems: 'center', backgroundImage: `radial-gradient(ellipse at 85% 12%, ${ACCENT}44, transparent 55%), radial-gradient(ellipse at 8% 100%, ${CF.lime}2E, transparent 55%)` }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 22 }}>
-            <Eyebrow color={ACCENT}>Community Engine</Eyebrow>
+            <Eyebrow color={ACCENT}>Community</Eyebrow>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '5px 12px', borderRadius: 9999, border: `1.5px solid ${ACCENT}`, color: ACCENT, fontSize: 10.5, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
               <Zap size={12} /> Early access
             </span>
@@ -102,20 +101,20 @@ function Hero({ onSales, onAccess }) {
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
             style={{ fontSize: 'clamp(16px, 1.9vw, 20px)', lineHeight: 1.55, color: 'rgba(255,255,255,0.82)', maxWidth: 720, marginTop: 24 }}>
-            Community Engine is your <strong style={{ color: '#fff' }}>owned community layer</strong> — membership, loyalty, and fan economics that turn followers into members with a real stake. Built on top of the platforms you already use.
+            Community is your <strong style={{ color: '#fff' }}>owned community layer</strong>. Membership, loyalty and fan economics turn followers into members with a real stake. It sits on top of the platforms you already use.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3, ease: EASE }} style={{ display: 'flex', gap: 12, marginTop: 32, flexWrap: 'wrap' }}>
             <button onClick={onAccess} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '15px 30px', borderRadius: 9999, background: ACCENT, color: CF.dark, border: `2px solid ${ACCENT}`, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Request access <ArrowRight size={16} /></button>
             <button onClick={onSales} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '15px 28px', borderRadius: 9999, background: 'transparent', color: '#fff', border: '2px solid rgba(255,255,255,0.4)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 500, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Tell us what you&apos;re building</button>
           </motion.div>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} style={{ marginTop: 28, fontSize: 14, color: 'rgba(255,255,255,0.6)' }}>
-            <strong style={{ color: '#fff' }}>No token. No coin. No NFT drops.</strong> Ownership mechanics, not speculation — so it works for any brand, crypto-native or not.
+            <strong style={{ color: '#fff' }}>No token. No coin. No NFT drops.</strong> Ownership mechanics, not speculation. It works for any brand, crypto-native or not.
           </motion.p>
         </div>
         <motion.div className="ce-hero-art" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
           style={{ display: 'flex', justifyContent: 'center', position: 'relative' }}>
           <span style={{ position: 'absolute', width: '78%', aspectRatio: '1', borderRadius: '50%', background: `radial-gradient(circle, ${ACCENT}55, transparent 70%)`, filter: 'blur(12px)' }} />
-          <SolutionFrenAnimated id="community-loyalty" color={ACCENT} sub={CF.lime} label="Community Engine" style={{ width: 'min(360px, 60vw)', aspectRatio: '1', position: 'relative' }} />
+          <SolutionFrenAnimated id="community-loyalty" color={ACCENT} sub={CF.lime} label="Community" style={{ width: 'min(360px, 60vw)', aspectRatio: '1', position: 'relative' }} />
         </motion.div>
       </div>
     </section>
@@ -200,7 +199,7 @@ export default function CommunityEngine() {
           <Reveal><div style={{ maxWidth: 720, margin: '0 auto', textAlign: 'center', marginBottom: 40 }}>
             <Eyebrow color={CF.indigo}>The solution</Eyebrow>
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Everything you need to run an owned community.</h2>
-            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>The space, the status ladder, the rewards, the growth loop, and the controls that keep it from being farmed.</p>
+            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>We design your pilot from these six parts, and scope the ones your community needs first.</p>
           </div></Reveal>
           <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
             {FEATURES.map((f, i) => {
@@ -250,7 +249,7 @@ export default function CommunityEngine() {
           </Reveal>
           <Reveal delay={0.12}>
             <p style={{ textAlign: 'center', marginTop: 14, fontSize: 12, color: CF.muted, maxWidth: 760, marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.5 }}>
-              Compared against each product&apos;s standard published features, July 2026. Feature sets change — check current terms. Where a competitor matches, we mark it: this is a comparison, not a sales pitch.
+              The Chainfren column shows what we design into a pilot. The others show each product&apos;s standard published features in July 2026. Features change, so check current terms. Where a competitor matches, we mark it.
             </p>
           </Reveal>
           <Reveal delay={0.15}><div style={{ textAlign: 'center', marginTop: 28 }}>
@@ -263,7 +262,7 @@ export default function CommunityEngine() {
           <Reveal><div style={{ maxWidth: 820, marginBottom: 32 }}>
             <Eyebrow color={CF.indigo}>How it works</Eyebrow>
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Designed, built, and handed <span style={{ fontStyle: 'italic', color: '#7FA83A' }}>over.</span></h2>
-            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16, maxWidth: 700 }}>We build it and run it with you, then give you the keys. Day-to-day operations run on an agent — moderation, onboarding, answering questions, surfacing the best contributions — so the layer costs what a real budget can carry.</p>
+            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16, maxWidth: 700 }}>We build it and run it with you, then give you the keys. We plan for an agent to carry the routine work, such as moderation, onboarding and common questions. People keep the judgment calls.</p>
           </div></Reveal>
           <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))' }}>
             {STEPS.map((s, i) => (
@@ -283,7 +282,7 @@ export default function CommunityEngine() {
           <Reveal><div style={{ maxWidth: 780, margin: '0 auto', textAlign: 'center', marginBottom: 40 }}>
             <Eyebrow color={CF.indigo}>Who it’s for</Eyebrow>
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Anyone with people worth keeping.</h2>
-            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Crypto-native or not — the mechanics work the same either way.</p>
+            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>The mechanics work the same way, crypto-native or not.</p>
           </div></Reveal>
           <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
             {SEGMENTS.map((s, i) => {
@@ -307,7 +306,7 @@ export default function CommunityEngine() {
             <div style={{ ...cardBase, background: ACCENT, padding: 'clamp(32px, 5vw, 56px)', textAlign: 'center' }}>
               <Eyebrow color={CF.dark}>Building in the open</Eyebrow>
               <p style={{ fontSize: 'clamp(1.2rem, 2.6vw, 1.75rem)', fontWeight: 500, letterSpacing: '-0.01em', lineHeight: 1.3, color: CF.dark, marginTop: 14, maxWidth: 760, marginLeft: 'auto', marginRight: 'auto' }}>
-                Early access — the first cohort is onboarding now. When we have real numbers, we&apos;ll publish them. No invented ones.
+                Early access, open to a first pilot. When we have real numbers, we&apos;ll publish them. No invented ones.
               </p>
             </div>
           </Reveal>
@@ -358,7 +357,7 @@ export default function CommunityEngine() {
               </p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <button onClick={openSales} style={{ padding: '16px 32px', borderRadius: 9999, background: ACCENT, border: 'none', color: CF.dark, fontFamily: 'inherit', fontSize: 14, fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 10 }}>Tell us what you&apos;re building <ArrowRight size={16} /></button>
-                <Link href="/products/ai-agent-studio" style={{ padding: '16px 32px', borderRadius: 9999, background: 'transparent', border: '2px solid #fff', color: '#fff', fontFamily: 'inherit', fontSize: 14, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 10 }}>Explore AI Agent Studio</Link>
+                <Link href="/products/ai-studio" style={{ padding: '16px 32px', borderRadius: 9999, background: 'transparent', border: '2px solid #fff', color: '#fff', fontFamily: 'inherit', fontSize: 14, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 10 }}>Explore AI Studio</Link>
               </div>
             </div>
           </Reveal>

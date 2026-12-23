@@ -1,4 +1,5 @@
 'use client'
+import { sendForm, TrapField } from './formGuard'
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -28,13 +29,13 @@ const MainGrid = () => {
   const HeroSection = () => (
     <div className="bg-white border-[2px] border-dark-blue rounded-[26px] p-5 md:p-7 h-auto md:h-[263px] relative">
       <h1
-        className="text-[40px] md:text-[46px] font-black text-dark-blue leading-none"
+        className="text-[40px] md:text-[39px] font-black text-dark-blue leading-none"
         style={{
-          width: '658px',
+          width: '860px',
           maxWidth: '100%'
         }}
       >
-        <em className="italic">Ownership</em> infrastructure<br />for the African creator economy.
+        <em className="italic">Ownership</em> and distribution<br />for creators and brands.
       </h1>
       <p
         className="text-[18px] font-medium text-dark-blue/80 leading-[1.2]"
@@ -44,12 +45,12 @@ const MainGrid = () => {
           marginTop: '20px'
         }}
       >
-        The platforms control your audience, your data, and your revenue. Chainfren is the infrastructure for the ones ambitious enough to take it back.
+        The platforms control your reach, your audience, and your revenue. Chainfren builds the infrastructure to make them <em className="italic">yours</em>.
       </p>
       <Link href="/contact" className="md:absolute md:top-[210px] md:left-[20px]">
         <button className="mt-4 md:mt-0 px-5 py-2.5 md:px-[12px] md:py-[8px] border-2 md:border border-dark-blue text-dark-blue text-[15px] md:text-[13px] font-semibold rounded-full hover:bg-dark-blue hover:text-white transition-colors overflow-hidden relative group">
-          <span className="inline-block transition-transform duration-200 ease-out group-hover:-translate-y-full group-hover:opacity-0">GET STARTED</span>
-          <span className="inline-block absolute left-1/2 -translate-x-1/2 w-full transition-transform duration-200 ease-out translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 whitespace-nowrap">GET STARTED</span>
+          <span className="inline-block transition-transform duration-200 ease-out group-hover:-translate-y-full group-hover:opacity-0">TELL US WHAT YOU&apos;RE BUILDING</span>
+          <span className="inline-block absolute left-1/2 -translate-x-1/2 w-full transition-transform duration-200 ease-out translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 whitespace-nowrap">TELL US WHAT YOU&apos;RE BUILDING</span>
         </button>
       </Link>
     </div>
@@ -58,12 +59,12 @@ const MainGrid = () => {
   const MissionSection = () => (
     <div className="bg-[#CBF0B8] border-[2px] border-dark-blue rounded-[26px] px-4 py-5 md:p-6 md:pt-8 pb-24 md:pb-8 relative overflow-hidden h-[671px]">
       <div className="relative z-10 w-full max-w-[370px] md:max-w-none md:w-auto" style={{ letterSpacing: '0%' }}>
-        <p className="text-dark-blue text-[18px] md:text-[15px] lg:text-[17px] leading-snug mb-2 md:mb-2" style={{ letterSpacing: '0%' }}>African creators have already won the attention war.</p>
+        <p className="text-dark-blue text-[18px] md:text-[15px] lg:text-[17px] leading-snug mb-2 md:mb-2" style={{ letterSpacing: '0%' }}>Creators have already won the attention war.</p>
         <p className="text-dark-blue text-[18px] md:text-[15px] lg:text-[17px] leading-snug mb-2 md:mb-2" style={{ letterSpacing: '0%' }}><span className="font-bold text-[24px] md:text-[17px] lg:text-[19px]" style={{ letterSpacing: '0%' }}>But attention without ownership is fragile.</span></p>
-        <p className="text-dark-blue text-[18px] md:text-[15px] lg:text-[17px] leading-snug mb-2 md:mb-2" style={{ letterSpacing: '0%' }}>The platforms still control the audience, the data, the reach, and the revenue. They change the rules whenever they want, while creators and brands are left building on rented land.</p>
+        <p className="text-dark-blue text-[18px] md:text-[15px] lg:text-[17px] leading-snug mb-2 md:mb-2" style={{ letterSpacing: '0%' }}>Platforms change the rules whenever they want, while creators and brands are left building on rented land.</p>
         <p className="text-dark-blue text-[18px] md:text-[15px] lg:text-[17px] leading-snug mb-2 md:mb-2" style={{ letterSpacing: '0%' }}>Chainfren builds the infrastructure that gives the power back.</p>
-        <p className="text-dark-blue font-bold text-[24px] md:text-[17px] lg:text-[19px] leading-snug mb-2 md:mb-2" style={{ letterSpacing: '0%' }}>Owned audience. Direct payments. Real ownership.</p>
-        <p className="text-dark-blue text-[18px] md:text-[15px] lg:text-[17px] leading-snug" style={{ letterSpacing: '0%' }}>We help Africa's most ambitious creators and brands own their audience, monetize directly, and turn cultural influence into businesses they keep.</p>
+        <p className="text-dark-blue font-bold text-[24px] md:text-[17px] lg:text-[19px] leading-snug mb-2 md:mb-2" style={{ letterSpacing: '0%' }}>Direct distribution. Owned audience. Direct payments.</p>
+        <p className="text-dark-blue text-[18px] md:text-[15px] lg:text-[17px] leading-snug" style={{ letterSpacing: '0%' }}>From Lagos, we work with creators and brands anywhere who want to grow and keep what they build.</p>
       </div>
       <div className="absolute bottom-0 left-0 right-0 h-32 md:h-48 overflow-hidden"><div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url(/3d2.png)' }}></div></div>
       <Link href="/contact" className="absolute bottom-6 md:bottom-6 left-1/2 -translate-x-1/2 z-20 w-[calc(100%-2rem)] md:w-[80%] max-w-md">
@@ -102,10 +103,9 @@ const MainGrid = () => {
 
   const WhatWeDoSection = () => {
     const items = [
-      'OWNED AUDIENCE', 'DIRECT PAYMENTS', 'ONCHAIN IDENTITY',
-      'LIVE BROADCASTING', 'SMART CONTRACTS', 'CULTURAL DISTRIBUTION',
-      'CREATOR COMMERCE', 'FAN ECONOMICS', 'BRAND OWNERSHIP',
-      'MEDIA INFRASTRUCTURE',
+      'GROWTH STRATEGY', 'DIRECT DISTRIBUTION', 'CLIPPING', 'UGC',
+      'LIVE BROADCASTING', 'DIRECT PAYMENTS',
+      'COMMUNITY', 'AI AGENTS',
     ];
     return (
       <div className="bg-[#A6D234] border-[2px] border-dark-blue rounded-[26px] px-4 py-6 md:px-6 md:py-8 h-[518px] flex flex-col overflow-hidden">
@@ -258,7 +258,7 @@ const MainGrid = () => {
         <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/90">Creator Network</span>
         <div>
           <p className="text-white text-[19px] md:text-[20px] font-semibold leading-tight max-w-[220px]">
-            Where crypto brands meet the creators who move culture.
+            Where brands meet the creators who move culture.
           </p>
           <span className="inline-flex items-center gap-1.5 mt-3 text-[13px] font-semibold text-white/90 group-hover:text-white transition-colors">
             Explore the network
@@ -282,15 +282,11 @@ const MainGrid = () => {
       }
       setStatus('submitting');
       try {
-        const res = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ formType: 'newsletter', email, source: 'homepage-sabi' }),
-        });
+        const res = await sendForm({ formType: 'newsletter', email, source: 'homepage-sabi' });
         if (!res.ok) throw new Error('failed');
         setStatus('sent');
       } catch (e) {
-        setStatus('error');
+        setStatus('failed');
       }
     };
 
@@ -299,25 +295,26 @@ const MainGrid = () => {
         <div>
           <div className="flex items-center gap-2 mb-3">
             <h3 className="text-[11px] font-bold tracking-[0.18em] uppercase text-dark-blue/55">Sabi</h3>
-            <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-dark-blue/45 border border-dark-blue/20 rounded-full px-2 py-0.5">Launching 2026</span>
+            <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-dark-blue/45 border border-dark-blue/20 rounded-full px-2 py-0.5">Building</span>
           </div>
           <p className="text-dark-blue text-[24px] md:text-[26px] leading-[1.1] tracking-tight font-bold mb-3">
-            Africa&apos;s onchain broadcast signal.
+            Broadcasts from the African creator economy.
           </p>
           <p className="text-dark-blue/65 text-[14px] md:text-[15px] leading-[1.5] max-w-[34ch]">
-            Writings and broadcasts on blockchains, AI, and the technologies unlocking the African creator economy.
+            Writings and broadcasts on blockchains, AI, and the technologies unlocking it.
           </p>
         </div>
         {status === 'sent' ? (
-          <p className="mt-8 md:mt-0 text-dark-blue text-sm font-semibold">You&apos;re on the list — first to know when Sabi goes live.</p>
+          <p className="mt-8 md:mt-0 text-dark-blue text-sm font-semibold">You&apos;re on the list. We&apos;ll email you when the first broadcast is ready.</p>
         ) : (
           <div className="mt-8 md:mt-0">
             <div className="relative">
-              <input
+              <TrapField />
+<input
                 type="email"
                 aria-label="Email address"
                 value={email}
-                onChange={(e) => { setEmail(e.target.value); if (status === 'error') setStatus('idle'); }}
+                onChange={(e) => { setEmail(e.target.value); if (status === 'error' || status === 'failed') setStatus('idle'); }}
                 onKeyDown={(e) => { if (e.key === 'Enter') subscribe(); }}
                 placeholder="your@email.com"
                 className="w-full h-12 pl-5 pr-28 font-mono text-sm border border-dark-blue/25 rounded-full text-dark-blue focus:outline-none focus:border-dark-blue transition-colors"
@@ -336,6 +333,7 @@ const MainGrid = () => {
               </button>
             </div>
             {status === 'error' && <p className="mt-2 text-xs text-red-500">That email doesn&apos;t look right.</p>}
+            {status === 'failed' && <p role="alert" className="mt-2 text-xs text-red-500">That didn&apos;t go through. Please try again.</p>}
           </div>
         )}
       </div>

@@ -22,7 +22,7 @@ const EIO = 'cubic-bezier(0.65, 0, 0.35, 1)' // symmetric: height/accordion
 // engines are now built into the mega-menu, so these are only a fallback.
 export const DEFAULT_LINKS = [
   { label: 'Products', href: '/products' },
-  { label: 'Solutions', href: '/solutions' },
+  { label: 'Solutions', href: '/products' },
   { label: 'Media', href: '/media' },
 ]
 export const DEFAULT_CTA = { label: 'Join Chainfren', href: '/contact' }
@@ -40,7 +40,7 @@ const ENGINES = {
   solutions: {
     key: 'solutions',
     trigger: 'Solutions',
-    href: '/solutions',   // kept for reference only; the trigger no longer navigates
+    href: '/products',   // kept for reference only; the trigger no longer navigates
     eyebrow: 'Chainfren Solutions',
     identity: 'Chainfren Solutions',
     promise: 'Four ways to own what you build.',
@@ -53,8 +53,8 @@ const ENGINES = {
       title: p.nickname ? `${p.name} · ${p.nickname}` : p.name,
       desc: p.outcome, href: p.url,
     })),
-    // Creator Network is the featured card; Star Factor sits under it as a notice.
-    featured: { ...FEATURED.creatorNetwork, kind: 'dark' },
+    // Growth Engine is the featured card; Star Factor sits under it as a notice.
+    featured: { ...FEATURED.growthEngine, kind: 'dark' },
     notice: { ...FEATURED.starFactor },
     mobileRows: [
       ...PRODUCTS.map((p) => ({ label: p.nickname ? `${p.name} · ${p.nickname}` : p.name, href: p.url, muted: true })),
@@ -69,22 +69,19 @@ const ENGINES = {
     promise: "Stories and broadcasts from Africa's creator economy.",
     pose: 'reach',
     poseB: '#8DAAFF',
-    offeringsEyebrow: 'Watch · read · broadcast',
+    offeringsEyebrow: 'Read',
     offerings: [
-      { color: '#5ACDFF', title: 'Blog', desc: 'The work, documented in public.', href: '/blog' },
-      { color: '#8DAAFF', title: 'Videos', desc: 'On-demand watching from Sabi.', href: '/sabi#videos' },
-      { color: NIGHT, title: 'Broadcast', desc: "Africa's onchain broadcasting signal.", href: '/sabi#broadcasts' },
+      { color: '#5ACDFF', title: 'Blog', desc: 'Essays on audience ownership and the creator economy.', href: '/blog' },
     ],
-    // featured renders via the dedicated SabiPlayerCard (mini media-player).
+    // Videos and Broadcast return here when Sabi has something to watch (backlog SB-01, SB-02).
     featured: {
-      tag: 'Launching 2026', name: 'Sabi',
-      line: "Africa's onchain broadcasting signal.",
-      cta: 'Set a reminder', href: '/sabi',
+      tag: 'Building', name: 'Sabi',
+      line: 'The media channel we are building.',
+      cta: 'Join the list', href: '/sabi',
     },
     mobileRows: [
       { label: 'Blog', href: '/blog', muted: true },
-      { label: 'Videos', href: '/sabi#videos', muted: true },
-      { label: 'Broadcast', href: '/sabi#broadcasts', muted: true },
+      { label: 'Sabi', href: '/sabi', muted: true },
     ],
   },
 }
@@ -97,13 +94,13 @@ const MOBILE_UTILITY_ITEMS = [
   {
     label: 'Creator Network',
     status: 'Open now',
-    detail: 'Creators × brands',
+    detail: 'Creators, apply to join',
     href: '/creator-network',
     tone: 'network',
   },
   {
     label: 'Star Factor',
-    status: 'Coming soon',
+    status: 'In development',
     detail: 'Join the first-look list',
     action: 'notify',
     notifySource: 'nav-star-factor-mobile',
@@ -286,7 +283,6 @@ function SabiPlayerCard({ feat, anim }) {
           <span className="cf-live-dot" style={{ width: 6, height: 6, borderRadius: '50%', background: '#FF6B6B', boxShadow: '0 0 0 3px rgba(255,107,107,0.3)' }} />
           {feat.tag}
         </span>
-        <span className="cf-eq" aria-hidden="true"><span /><span /><span /><span /></span>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -297,8 +293,6 @@ function SabiPlayerCard({ feat, anim }) {
       </div>
 
       <p style={{ margin: 0, fontSize: 12, lineHeight: 1.4, color: 'rgba(255,255,255,0.7)' }}>{feat.line}</p>
-
-      <div className="cf-scrub" aria-hidden="true"><span /></div>
 
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 10.5, fontWeight: 600, letterSpacing: '0.07em', textTransform: 'uppercase', marginTop: 2 }}>{feat.cta} <ArrowRight size={12} /></span>
     </Link>
@@ -549,7 +543,7 @@ export default function SiteHeader({
   }
 
   // Is this sub-nav item the page currently being viewed? Covers exact
-  // matches and nested routes (e.g. a vertical page under Media Launchpad).
+  // matches and nested routes (e.g. a vertical page under Owned Channels).
   const isSectionActive = (item) => {
     if (!item.href || item.href.includes('#')) return false
     if (pathname === item.href) return true

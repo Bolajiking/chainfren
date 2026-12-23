@@ -1,4 +1,5 @@
 'use client'
+import { sendForm, TrapField } from './formGuard'
 import React, { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { motion, useInView } from 'framer-motion'
@@ -33,16 +34,16 @@ function Eyebrow({ children, color = CF.dark }) {
 }
 
 const FEATURES = [
-  { icon: Play, title: 'Livestream & on-demand', desc: 'Go live in HD on any device or build a VOD library your audience can access anytime. Your content, your rules — no surprise takedowns.', bg: CF.periwinkle },
-  { icon: Lock, title: 'Gate & monetize access', desc: 'Subscriptions, pay-per-view, or VIP tiers. Set your own prices with direct wallet-to-wallet payments. No middlemen.', bg: CF.cyan },
-  { icon: DollarSign, title: 'Built-in storefront', desc: 'Sell merch, digital downloads, tickets, or bundles directly from your channel page. Replace five tools with one.', bg: CF.mint },
-  { icon: Users, title: 'Own your audience', desc: 'Unlike YouTube or Twitch, you own your subscriber data. Export it anytime. No algorithm decides who sees your content.', bg: CF.lavender },
-  { icon: Wallet, title: 'Keep 100% of revenue', desc: 'YouTube takes 45%. Twitch takes 50%. TiVi takes zero. Direct payments mean every dollar your audience spends goes to you.', bg: CF.lime },
-  { icon: BarChart2, title: 'Actionable analytics', desc: 'Understand viewer behavior, track revenue in real time, and grow faster with first-party data you actually own.', bg: '#A6E1FA' },
+  { icon: Play, title: 'Livestream & on-demand', desc: 'Go live in HD from any device, or build a video library people can watch any time. Your content, your schedule.', bg: CF.periwinkle },
+  { icon: Lock, title: 'Gate & monetize access', desc: 'Offer free access, pay-per-view or a monthly subscription. You set the price, and payments go to a wallet you control.', bg: CF.cyan },
+  { icon: DollarSign, title: 'Built-in storefront', desc: 'Sell merch, physical goods and digital downloads directly from your channel page.', bg: CF.mint },
+  { icon: Users, title: 'Own your audience', desc: 'Your subscriber list belongs to you. Ask for a full copy at any time and we send it.', bg: CF.lavender },
+  { icon: Wallet, title: 'Keep 100% of revenue', desc: 'YouTube keeps 45% of ad revenue. Twitch keeps 50% of subscriptions. TiVi takes no cut of what your audience pays you.', bg: CF.lime },
+  { icon: BarChart2, title: 'Clear analytics', desc: 'See your views, subscribers, earnings and top videos in one dashboard.', bg: '#A6E1FA' },
 ]
 const STATS = [['100%', 'Revenue to you'], ['0%', 'Platform cut'], ['<1min', 'To launch'], ['5+', 'Tools replaced']]
 const PROBLEMS = [
-  { stat: '45–50%', label: 'Revenue taken by YouTube & Twitch', detail: 'Major platforms pocket nearly half of what your audience pays to support you.', bg: '#FFDFDF' },
+  { stat: '45–50%', label: 'Revenue taken by YouTube & Twitch', detail: 'Major platforms keep nearly half of what your audience brings in.', bg: '#FFDFDF' },
   { stat: '0%', label: 'Audience data you own on Twitch', detail: 'You cannot export a single subscriber email. Get banned and you lose everything.', bg: '#FFE8CF' },
   { stat: '96%', label: 'Of creators earn under $100K/year', detail: 'Platforms optimize for the top 1%. The algorithm decides who gets paid, not your talent.', bg: '#E6D9FF' },
 ]
@@ -51,7 +52,6 @@ const COMPARE = [
   { f: 'Audience data ownership', v: [true, false, false, false] },
   { f: 'Built-in storefront', v: [true, false, false, false] },
   { f: 'No algorithm dependency', v: [true, false, false, false] },
-  { f: 'Export subscriber list', v: [true, false, false, false] },
   { f: 'Custom branded channel', v: [true, false, false, false] },
   { f: 'Direct wallet payments', v: [true, false, false, false] },
   { f: 'Link-in-bio storefront', v: [true, false, false, false] },
@@ -74,7 +74,7 @@ function Hero({ onDemo, onEarly }) {
       <div className="ml-hero" style={{ ...cardBase, background: CF.dark, color: '#fff', padding: 'clamp(32px, 5vw, 64px)', display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: 32, alignItems: 'center', backgroundImage: `radial-gradient(ellipse at 85% 12%, ${ACCENT}44, transparent 55%), radial-gradient(ellipse at 8% 100%, ${CF.periwinkle}33, transparent 55%)` }}>
         <div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 22 }}>
-          <Eyebrow color={ACCENT}>Media Launchpad · TiVi</Eyebrow>
+          <Eyebrow color={ACCENT}>Owned Channels · TiVi</Eyebrow>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '5px 12px', borderRadius: 9999, border: `1.5px solid ${ACCENT}`, color: ACCENT, fontSize: 10.5, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
             <Zap size={12} /> Now in Early Access
           </span>
@@ -85,20 +85,20 @@ function Hero({ onDemo, onEarly }) {
         </motion.h1>
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
           style={{ fontSize: 'clamp(16px, 1.9vw, 20px)', lineHeight: 1.55, color: 'rgba(255,255,255,0.82)', maxWidth: 720, marginTop: 24 }}>
-          TiVi is the all-in-one streaming platform where creators and brands own their audience and keep <strong style={{ color: '#fff' }}>100% of their earnings</strong>. Stream live or on-demand, sell directly, and never depend on an algorithm again.
+          Owned Channels gives you a streaming channel, a storefront and a subscriber list that <strong style={{ color: '#fff' }}>belong to you</strong>. Stream live or on demand, sell directly, and get paid directly. It runs on TiVi.
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3, ease: EASE }} style={{ display: 'flex', gap: 12, marginTop: 32, flexWrap: 'wrap' }}>
           <button onClick={onEarly} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '15px 30px', borderRadius: 9999, background: ACCENT, color: CF.dark, border: `2px solid ${ACCENT}`, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Request access <ArrowRight size={16} /></button>
           <button onClick={onDemo} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '15px 28px', borderRadius: 9999, background: 'transparent', color: '#fff', border: '2px solid rgba(255,255,255,0.4)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 500, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Tell us what you&apos;re building</button>
         </motion.div>
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} style={{ marginTop: 28, fontSize: 14, color: 'rgba(255,255,255,0.6)' }}>
-          Joining the <strong style={{ color: '#fff' }}>$214B global creator economy</strong> — built for the 96% of creators platforms ignore.
+          Joining the <strong style={{ color: '#fff' }}>$214B global creator economy</strong>, built for the 96% of creators platforms ignore.
         </motion.p>
         </div>
         <motion.div className="ml-hero-art" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
           style={{ display: 'flex', justifyContent: 'center', position: 'relative' }}>
           <span style={{ position: 'absolute', width: '78%', aspectRatio: '1', borderRadius: '50%', background: `radial-gradient(circle, ${ACCENT}55, transparent 70%)`, filter: 'blur(12px)' }} />
-          <SolutionFrenAnimated id="media-launchpad" color={ACCENT} sub={CF.periwinkle} label="Media Launchpad" style={{ width: 'min(360px, 60vw)', aspectRatio: '1', position: 'relative' }} />
+          <SolutionFrenAnimated id="media-launchpad" color={ACCENT} sub={CF.periwinkle} label="Owned Channels" style={{ width: 'min(360px, 60vw)', aspectRatio: '1', position: 'relative' }} />
         </motion.div>
       </div>
     </section>
@@ -111,6 +111,7 @@ export default function MediaLaunchpad() {
   // Two CTA motions only (copy doctrine, Adoption 3):
   // consultative → "Tell us what you're building" (sales); product → "Request access" (access).
   const openDemo = () => setModal({ open: true, variant: 'sales' })
+  const openAccess = () => setModal({ open: true, variant: 'access' })
   const openEarly = () => setModal({ open: true, variant: 'access' })
 
   return (
@@ -133,7 +134,7 @@ export default function MediaLaunchpad() {
           <Reveal>
             <div style={{ ...cardBase, background: CF.white, padding: 'clamp(24px, 3vw, 36px)', marginTop: 8 }}>
               <p style={{ fontSize: 'clamp(1.7rem, 3.6vw, 2.75rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.15, color: CF.dark }}>
-                For creators, churches, sports leagues, event organizers, filmmakers, and musicians.
+                For creators, brands, churches, sports leagues, event organizers, filmmakers, and musicians.
               </p>
               <p style={{ fontSize: 'clamp(13px, 1.4vw, 15px)', fontWeight: 500, letterSpacing: '0.02em', color: CF.muted, marginTop: 14 }}>
                 Launch your fully branded streaming channel equipped with live and on-demand video, <span style={{ fontStyle: 'italic', color: ACCENT }}>video shopping</span>, and instant payments.
@@ -161,7 +162,7 @@ export default function MediaLaunchpad() {
           <Reveal><div style={{ maxWidth: 780, margin: '0 auto', textAlign: 'center', marginBottom: 40 }}>
             <Eyebrow color={CF.coral}>The problem</Eyebrow>
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Stop renting your audience from algorithms.</h2>
-            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Creators and brands pour years into building audiences on platforms that don’t belong to them. One algorithm change, one policy shift, and everything disappears.</p>
+            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Creators and brands pour years into building audiences on platforms that don’t belong to them. One algorithm or policy change can cut them off.</p>
           </div></Reveal>
           <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
             {PROBLEMS.map((p, i) => (
@@ -182,7 +183,7 @@ export default function MediaLaunchpad() {
           <Reveal><div style={{ maxWidth: 720, margin: '0 auto', textAlign: 'center', marginBottom: 40 }}>
             <Eyebrow color={CF.indigo}>The solution</Eyebrow>
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Everything you need to own your channel.</h2>
-            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Streaming, storefront, audience data, and direct payments — consolidated into one experience.</p>
+            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Streaming, storefront, audience data, and direct payments in one place.</p>
           </div></Reveal>
           <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
             {FEATURES.map((f, i) => {
@@ -204,7 +205,7 @@ export default function MediaLaunchpad() {
         <section id="compare" style={{ maxWidth: 1080, margin: '0 auto', padding: '64px 16px 0', scrollMarginTop: 140 }}>
           <Reveal><div style={{ textAlign: 'center', marginBottom: 32 }}>
             <Eyebrow color={CF.indigo}>Compare</Eyebrow>
-            <h2 style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)', fontWeight: 500, letterSpacing: '-0.02em', color: CF.dark, marginTop: 12 }}>See why creators switch to TiVi.</h2>
+            <h2 style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)', fontWeight: 500, letterSpacing: '-0.02em', color: CF.dark, marginTop: 12 }}>See how TiVi compares.</h2>
           </div></Reveal>
           <Reveal delay={0.1}>
             <div className="ml-compare-scroll" style={{ ...cardBase, background: CF.white, overflowX: 'auto' }}>
@@ -232,7 +233,7 @@ export default function MediaLaunchpad() {
           </Reveal>
           <Reveal delay={0.12}>
             <p style={{ textAlign: 'center', marginTop: 14, fontSize: 12, color: CF.muted, maxWidth: 720, marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.5 }}>
-              Revenue splits reflect each platform&apos;s standard published creator terms — YouTube Partner Program (55/45 ad-revenue share), Twitch (50/50 subscriptions), Kick (95/5). Your terms may vary by program and region.
+              Revenue splits reflect each platform&apos;s standard published creator terms: YouTube Partner Program (55/45 ad-revenue share), Twitch (50/50 subscriptions), Kick (95/5). Your terms may vary by program and region.
             </p>
           </Reveal>
           <Reveal delay={0.15}><div style={{ textAlign: 'center', marginTop: 28 }}>
@@ -244,24 +245,25 @@ export default function MediaLaunchpad() {
         <section style={{ maxWidth: 1480, margin: '0 auto', padding: '64px 16px 0' }}>
           <Reveal><div style={{ maxWidth: 820, marginBottom: 32 }}>
             <Eyebrow color={CF.muted}>Two ways to launch</Eyebrow>
-            <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Launch it yourself — or launch it <span style={{ fontStyle: 'italic', color: ACCENT }}>with</span> us.</h2>
+            <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Launch it yourself, or launch it <span style={{ fontStyle: 'italic', color: ACCENT }}>with</span> us.</h2>
           </div></Reveal>
           <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
             <Reveal>
               <div style={{ ...cardBase, background: CF.white, padding: 'clamp(28px, 4vw, 40px)', height: '100%', display: 'flex', flexDirection: 'column' }}>
                 <Eyebrow color={CF.indigo}>Self-serve · TiVi</Eyebrow>
-                <h3 style={{ fontSize: 24, fontWeight: 500, color: CF.dark, margin: '14px 0 12px', letterSpacing: '-0.01em' }}>Launch your branded channel in under a minute.</h3>
-                <p style={{ fontSize: 15, color: CF.muted, lineHeight: 1.6, marginBottom: 24 }}>No code, no contracts, keep 100%. The platform, run by you.</p>
-                <button onClick={openEarly} style={{ marginTop: 'auto', alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 26px', borderRadius: 9999, background: 'transparent', color: CF.dark, border: `2px solid ${CF.dark}`, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase' }}>Request access <ArrowRight size={14} /></button>
+                <h3 style={{ fontSize: 24, fontWeight: 500, color: CF.dark, margin: '14px 0 12px', letterSpacing: '-0.01em' }}>Your link-in-bio, but you actually own it.</h3>
+                <p style={{ fontSize: 15, color: CF.muted, lineHeight: 1.6, marginBottom: 24 }}>Set up your page, go live and open your store.</p>
+                <button onClick={openAccess} style={{ marginTop: 'auto', alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 26px', borderRadius: 9999, background: 'transparent', color: CF.dark, border: `2px solid ${CF.dark}`, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase' }}>Request access <ArrowRight size={14} /></button>
+                <Link href="/products/growth-engine" style={{ marginTop: 12, fontSize: 13, color: CF.muted, textDecoration: 'underline', textUnderlineOffset: 3 }}>Need help bringing people to it? See Growth Engine</Link>
               </div>
             </Reveal>
             <Reveal delay={0.1}>
               <div style={{ ...cardBase, background: CF.dark, color: '#fff', padding: 'clamp(28px, 4vw, 40px)', height: '100%', display: 'flex', flexDirection: 'column', backgroundImage: `radial-gradient(70% 60% at 90% 10%, ${ACCENT}33, transparent 60%)` }}>
-                <Eyebrow color={ACCENT}>Done-with-you · Media Launchpad</Eyebrow>
+                <Eyebrow color={ACCENT}>Done-with-you · Owned Channels</Eyebrow>
                 <h3 style={{ fontSize: 24, fontWeight: 500, color: '#fff', margin: '14px 0 12px', letterSpacing: '-0.01em' }}>We design, build, and launch your entire media presence.</h3>
-                <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.8)', lineHeight: 1.6, marginBottom: 20 }}>For organizations and serious creators: strategy, setup, content architecture, monetization design, and launch execution — on TiVi. You own everything at the end.</p>
+                <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.8)', lineHeight: 1.6, marginBottom: 20 }}>For organizations and serious creators: strategy, setup, content architecture, monetization design, and launch, all on TiVi. You keep the channel, the content and the list.</p>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
-                  {['Diagnose', 'Design', 'Build', 'Launch', 'Grow'].map((s) => (
+                  {['Diagnose', 'Design', 'Build', 'Launch', 'Hand over'].map((s) => (
                     <span key={s} style={{ padding: '5px 12px', borderRadius: 9999, border: '1px solid rgba(255,255,255,0.25)', fontSize: 11, fontWeight: 500, letterSpacing: '0.04em', color: 'rgba(255,255,255,0.85)' }}>{s}</span>
                   ))}
                 </div>
@@ -276,14 +278,14 @@ export default function MediaLaunchpad() {
           <Reveal><div style={{ maxWidth: 780, margin: '0 auto', textAlign: 'center', marginBottom: 40 }}>
             <Eyebrow color={CF.indigo}>Built for every vertical</Eyebrow>
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>One platform. Every vertical.</h2>
-            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>From solo creators to sports leagues to megachurches — TiVi gives any organization a branded streaming channel without the enterprise price tag.</p>
+            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>From solo creators to sports leagues to megachurches, TiVi gives any organization a branded streaming channel without the enterprise price tag.</p>
           </div></Reveal>
           <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
             {VERTICALS.map((v, i) => {
               const Icon = v.icon
               return (
                 <Reveal key={v.slug} delay={i * 0.05}>
-                  <Link href={`/products/media-launchpad/${v.slug}`} style={{ textDecoration: 'none' }}>
+                  <Link href={`/products/owned-channels/${v.slug}`} style={{ textDecoration: 'none' }}>
                     <div className="ml-card-hover" style={{ ...cardBase, background: v.bg, padding: '26px 26px', height: '100%', display: 'flex', flexDirection: 'column' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
                         <div style={{ width: 42, height: 42, borderRadius: 12, background: '#fff', border: `2px solid ${CF.dark}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon size={20} color={CF.dark} /></div>
@@ -311,7 +313,7 @@ export default function MediaLaunchpad() {
             <div style={{ ...cardBase, background: ACCENT, padding: 'clamp(32px, 5vw, 56px)', textAlign: 'center' }}>
               <Eyebrow color={CF.dark}>Building in the open</Eyebrow>
               <p style={{ fontSize: 'clamp(1.2rem, 2.6vw, 1.75rem)', fontWeight: 500, letterSpacing: '-0.01em', lineHeight: 1.3, color: CF.dark, marginTop: 14, maxWidth: 760, marginLeft: 'auto', marginRight: 'auto' }}>
-                Early access — the first cohort is onboarding now. When we have real numbers, we&apos;ll publish them. No invented ones.
+                Early access, open to first clients. When we have real numbers, we&apos;ll publish them. No invented ones.
               </p>
             </div>
           </Reveal>
@@ -357,7 +359,7 @@ export default function MediaLaunchpad() {
                   <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, margin: '12px 0 16px' }}>Ready to own your audience?</h2>
                   <p style={{ fontSize: 15.5, color: 'rgba(8,21,60,0.75)', lineHeight: 1.6, marginBottom: 24 }}>Join the next generation of creators, churches, sports leagues, and brands building their own streaming channels. No credit card required.</p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                    {['Launch your branded channel in under a minute', 'Keep 100% of every dollar', 'Own your subscriber data — export anytime', 'Replace 5+ tools with one'].map((b) => (
+                    {['Launch your branded channel in under a minute', 'No platform cut', 'Your subscriber list belongs to you', 'Replace 5+ tools with one'].map((b) => (
                       <div key={b} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
                         <span style={{ width: 20, height: 20, borderRadius: '50%', background: '#fff', border: `2px solid ${CF.dark}`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2 }}><Check size={12} color={CF.dark} /></span>
                         <span style={{ fontSize: 14.5, color: CF.dark }}>{b}</span>
@@ -377,7 +379,7 @@ export default function MediaLaunchpad() {
         <SiteFooter />
       </main>
 
-      <SolutionLeadModal open={modal.open} variant={modal.variant} solution="media-launchpad" solutionName="Media Launchpad" accent={ACCENT} onClose={() => setModal((m) => ({ ...m, open: false }))} />
+      <SolutionLeadModal open={modal.open} variant={modal.variant} solution="media-launchpad" solutionName="Owned Channels" accent={ACCENT} onClose={() => setModal((m) => ({ ...m, open: false }))} />
     </div>
   )
 }
@@ -385,15 +387,18 @@ export default function MediaLaunchpad() {
 function InlineEarlyAccess() {
   const [submitting, setSubmitting] = useState(false)
   const [done, setDone] = useState(false)
+  const [failed, setFailed] = useState(false)
   const [data, setData] = useState({ email: '', channel: '', vertical: '' })
   const onSubmit = async (e) => {
     e.preventDefault()
     if (!data.email.trim()) return
+    setFailed(false)
     setSubmitting(true)
     try {
-      await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ formType: 'solution-early-access', solution: 'media-launchpad', solutionName: 'Media Launchpad', ...data }) })
+      const res = await sendForm({ formType: 'solution-early-access', solution: 'media-launchpad', solutionName: 'Owned Channels', ...data })
+      if (!res.ok) throw new Error('failed')
       setDone(true)
-    } catch (_) {} finally { setSubmitting(false) }
+    } catch (_) { setFailed(true) } finally { setSubmitting(false) }
   }
   const inp = { width: '100%', padding: '13px 16px', borderRadius: 14, background: '#fff', border: `2px solid ${CF.dark}`, color: CF.dark, fontFamily: 'inherit', fontSize: 14.5, outline: 'none' }
   return (
@@ -402,13 +407,14 @@ function InlineEarlyAccess() {
         <div style={{ textAlign: 'center', padding: '24px 0' }}>
           <div style={{ width: 56, height: 56, borderRadius: '50%', background: CF.mint, border: `2px solid ${CF.dark}`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}><Check size={26} color={CF.dark} /></div>
           <h3 style={{ fontSize: 20, fontWeight: 600, color: CF.dark }}>You’re on the list.</h3>
-          <p style={{ fontSize: 14, color: CF.muted, marginTop: 8 }}>We onboard in waves — watch your inbox.</p>
+          <p style={{ fontSize: 14, color: CF.muted, marginTop: 8 }}>We onboard in waves, so watch your inbox.</p>
         </div>
       ) : (
         <>
           <h3 style={{ fontSize: 20, fontWeight: 600, color: CF.dark, marginBottom: 4 }}>Request access</h3>
           <p style={{ fontSize: 13.5, color: CF.dim, marginBottom: 18 }}>Be among the first to launch your own channel.</p>
           <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <TrapField />
             <input required type="email" placeholder="Email address" value={data.email} onChange={(e) => setData((d) => ({ ...d, email: e.target.value }))} style={inp} />
             <input placeholder="Channel / brand name" value={data.channel} onChange={(e) => setData((d) => ({ ...d, channel: e.target.value }))} style={inp} />
             <select value={data.vertical} onChange={(e) => setData((d) => ({ ...d, vertical: e.target.value }))} style={{ ...inp, appearance: 'none', cursor: 'pointer', color: data.vertical ? CF.dark : CF.dim }}>
@@ -416,6 +422,7 @@ function InlineEarlyAccess() {
               {['sports', 'churches', 'events', 'film', 'music', 'creators', 'other'].map((v) => <option key={v} value={v}>{v[0].toUpperCase() + v.slice(1)}</option>)}
             </select>
             <button type="submit" disabled={submitting} style={{ width: '100%', padding: '15px 24px', borderRadius: 9999, background: CF.dark, color: '#fff', border: 'none', cursor: submitting ? 'wait' : 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', marginTop: 4 }}>{submitting ? 'Submitting…' : 'Request access →'}</button>
+            {failed && <p role="alert" style={{ fontSize: 13, color: '#C62F33', margin: 0 }}>That didn’t go through. Please try again in a few minutes.</p>}
           </form>
         </>
       )}

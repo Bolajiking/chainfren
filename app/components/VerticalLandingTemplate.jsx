@@ -473,7 +473,7 @@ function CandorSection({ data }) {
           <div className="rounded-3xl border-2 p-10 sm:p-14 text-center" style={{ background: data.accentColor, borderColor: C.dark }}>
             <span className="text-xs font-bold tracking-wider uppercase" style={{ color: C.dark }}>Building in the open</span>
             <p className="mt-4 text-lg sm:text-xl lg:text-2xl font-bold leading-relaxed max-w-3xl mx-auto" style={{ color: C.dark }}>
-              Early access — the first cohort is onboarding now. When we have real numbers, we&apos;ll publish them. No invented ones.
+              Early access, open to first clients. When we have real numbers, we&apos;ll publish them. No invented ones.
             </p>
           </div>
         </FadeUp>
@@ -591,7 +591,7 @@ function BackLink({ title }) {
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs uppercase tracking-wider" style={{ color: C.muted }}>
         <Link href="/products" className="hover:opacity-70 transition-opacity" style={{ color: C.muted }}>Solutions</Link>
         <span aria-hidden="true">›</span>
-        <Link href="/products/media-launchpad" className="hover:opacity-70 transition-opacity" style={{ color: C.muted }}>Media Launchpad</Link>
+        <Link href="/products/owned-channels" className="hover:opacity-70 transition-opacity" style={{ color: C.muted }}>Owned Channels</Link>
         <span aria-hidden="true">›</span>
         <span style={{ color: C.dark }}>{title}</span>
       </nav>
@@ -606,14 +606,14 @@ export default function VerticalLandingTemplate({ data }) {
   const vTitle = (data.badge || '').replace(/^TiVi for\s*/i, '') || data.verticalName
   return (
     <div className="bg-white min-h-screen">
-      <SiteHeader badgeLabel="Products" accent={data.accentColor} cta={{ label: 'Tell us what you\'re building', href: '/products/media-launchpad/demo' }} />
+      <SiteHeader badgeLabel="Products" accent={data.accentColor} cta={{ label: 'Tell us what you\'re building', href: '/products/owned-channels/demo' }} />
       <BackLink title={vTitle} />
       <HeroSection data={data} />
       <StatsBar stats={data.stats} accentColor={data.accentColor} source={data.statsSource} />
       <ProblemSection data={data} />
       <SolutionSection data={data} />
       <UseCasesSection data={data} />
-      <ComparisonSection data={data} />
+      {data.comparisonRows && <ComparisonSection data={data} />}
       <QuoteSection data={data} />
       <CandorSection data={data} />
       <LeadForm data={data} />

@@ -55,7 +55,7 @@ const schema = [
   },
   breadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'Solutions', path: '/solutions' },
+    { name: 'Solutions', path: '/products' },
     { name: 'For Creators', path: '/for-creators' },
   ]),
 ]

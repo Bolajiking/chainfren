@@ -49,7 +49,7 @@ const findClaim = (claims, id) => {
 }
 
 test('defines the public thesis version and nine unique ordered chapters', () => {
-  assert.equal(THESIS_CONTENT_VERSION, '2026.2')
+  assert.equal(THESIS_CONTENT_VERSION, '2026.3')
   assert.deepEqual(THESIS_MANIFEST.map(({ id, slug }) => [id, slug]), [
     ['01', 'the-gap'], ['02', 'the-trap'], ['03', 'the-unlock'],
     ['04', 'the-thesis'], ['05', 'the-company'], ['06', 'what-we-build'],
@@ -122,7 +122,7 @@ test('edge validation rejects reordered rows and unknown endpoints', () => {
 })
 
 test('uses the synchronized revision date and revised chapter subjects', () => {
-  assert(THESIS_MANIFEST.every(({ updatedAt }) => updatedAt === '2026-08-26'))
+  assert(THESIS_MANIFEST.every(({ updatedAt }) => updatedAt === '2026-12-23'))
   assert.doesNotMatch(THESIS_MANIFEST.map(({ summary }) => summary).join('\n'), /Star Factor is a later|Products and Solutions/i)
   assert.match(THESIS_MANIFEST.find(({ slug }) => slug === 'the-gap').summary, /Africans|African attention/i)
   assert.match(THESIS_MANIFEST.find(({ slug }) => slug === 'the-company').summary, /distribution-first/i)
@@ -169,7 +169,7 @@ test('supports well-shaped uniquely identified public citations', () => {
 test('defines the exact public distribution and value sequences', () => {
   assert.deepEqual(DISTRIBUTION_LOOP.map((item) => item.id), ['sabi', 'creator-network', 'tivi', 'additional-capabilities', 'star-factor'])
   assert.deepEqual(DISTRIBUTION_LOOP.find((item) => item.id === 'tivi'), {
-    id: 'tivi', title: 'TiVi', summary: 'A media channel where participation and audience relationships can continue.', maturity: 'live', maturityId: 'media-launchpad', href: '/products/media-launchpad',
+    id: 'tivi', title: 'TiVi', summary: 'A media channel where participation and audience relationships can continue.', maturity: 'early-access', maturityId: 'media-launchpad', href: '/products/owned-channels',
   })
   assert.deepEqual(VALUE_PATH.map((item) => item.id), ['attention', 'participation', 'ownership', 'value'])
   assert.equal(ROADMAP_HORIZONS.length, 4)
@@ -221,8 +221,8 @@ test('rejects quarter language and singular or plural targets and metrics in hor
 
 test('requires the frozen public maturity mapping', () => {
   assert.deepEqual(Object.fromEntries([...PUBLIC_PRODUCT_MATURITY, ...PUBLIC_INITIATIVE_MATURITY].map(({ id, maturity }) => [id, maturity])), {
-    'media-launchpad': 'live',
-    'creator-growth-os': 'live',
+    'media-launchpad': 'early-access',
+    'creator-growth-os': 'early-access',
     'creator-network': 'live',
     'community-engine': 'early-access',
     'ai-agent-studio': 'early-access',
@@ -232,14 +232,14 @@ test('requires the frozen public maturity mapping', () => {
   })
   assert.doesNotThrow(() => validateStages([...PUBLIC_PRODUCT_MATURITY, ...PUBLIC_INITIATIVE_MATURITY]))
   const altered = [...PUBLIC_PRODUCT_MATURITY, ...PUBLIC_INITIATIVE_MATURITY].map((item) => ({ ...item }))
-  altered[0].maturity = 'early-access'
+  altered[0].maturity = 'live'
   assert.throws(() => validateStages(altered), /required mapping/)
 })
 
 test('defines the exact public product hierarchy', () => {
   assert.deepEqual(PUBLIC_PRODUCT_GROUPS, [
-    { id: 'live', label: 'Live', itemIds: ['media-launchpad', 'creator-growth-os', 'creator-network'] },
-    { id: 'early-access', label: 'Early access', itemIds: ['community-engine', 'ai-agent-studio'] },
+    { id: 'live', label: 'Live', itemIds: ['creator-network'] },
+    { id: 'early-access', label: 'Early access', itemIds: ['creator-growth-os', 'media-launchpad', 'community-engine', 'ai-agent-studio'] },
     { id: 'building', label: 'Building', itemIds: ['star-factor', 'sabi'] },
     { id: 'roadmap', label: 'Roadmap', itemIds: ['indy'] },
   ])

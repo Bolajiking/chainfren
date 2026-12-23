@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import SiteHeader, { DEFAULT_CTA } from '../../components/SiteHeader'
 import { client } from '@/app/contentful/contentful'
+import { archiveLabel, currentFirst } from '@/lib/blog-archive.mjs'
 import { SITE, ID, SchemaScript, breadcrumbSchema } from '@/app/config/siteSchema'
 
 const MINT = '#CBF0B8'
@@ -30,65 +31,38 @@ function countWords(node) {
 // title and description. A Blog + ItemList schema makes the archive itself an
 // entity an engine can enumerate rather than a page of unexplained links.
 export const metadata = {
-  title: { absolute: 'The Playbook — Writing on Ownership & the Creator Economy | Chainfren' },
+  title: { absolute: 'The Playbook: Writing on Ownership and the Creator Economy | Chainfren' },
   description:
-    'Chainfren’s writing on audience ownership, creator economics, and how African creators and brands build businesses they keep. Published by Sabi, Chainfren’s media arm.',
+    'Chainfren’s writing on audience ownership, creator economics, and how creators and brands build businesses they keep.',
   alternates: { canonical: `${SITE.url}/blog` },
   openGraph: {
-    title: 'The Playbook — Writing on Ownership & the Creator Economy',
+    title: 'The Playbook: Writing on Ownership and the Creator Economy',
     description:
-      'Chainfren’s writing on audience ownership, creator economics, and how African creators and brands build businesses they keep.',
+      'Chainfren’s writing on audience ownership, creator economics, and how creators and brands build businesses they keep.',
     url: `${SITE.url}/blog`,
     type: 'website',
     siteName: 'Chainfren',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'The Playbook — Chainfren',
-    description: 'Writing on audience ownership, creator economics, and the African creator economy.',
+    title: 'The Playbook: Chainfren',
+    description: 'Writing on audience ownership, creator economics, and direct payments.',
   },
-}
-
-// Render as a link only when the target exists. Same classes either way, so
-// the placeholder state is visually identical and simply inert.
-function FeaturedWrap({ isReal, slug, children }) {
-  return isReal
-    ? <Link href={`/blog/${slug}`} className="cf-blog__featured">{children}</Link>
-    : <div className="cf-blog__featured" aria-hidden="true">{children}</div>
-}
-
-function ItemWrap({ isReal, slug, children }) {
-  return isReal
-    ? <Link href={`/blog/${slug}`} className="cf-blog__item-link">{children}</Link>
-    : <div className="cf-blog__item-link" aria-hidden="true">{children}</div>
 }
 
 const Page = async () => {
   const blogEntries = await client.getEntries({ content_type: 'blog' }).catch(() => ({ items: [] }))
 
-  const placeholderArticles = Array.from({ length: 6 }).map((_, i) => ({
-    title: `1000 True Fans — How creators and brands can use web3 for growth`,
-    excerpt: 'A field guide to owned audiences, direct payments, and culture-as-infrastructure for the next wave of African creators.',
-    slug: `article-${i + 1}`,
-    date: null,
-    readMin: 6,
-  }))
-
-  // `isReal` gates two things: the structured data below, and whether the cards
-  // render as links at all. The placeholder slugs (/blog/article-1…6) resolve to
-  // nothing — shipping them as crawlable <a> tags publishes six dead links and,
-  // because Contentful is behind a try/catch, it does so silently the moment the
-  // CMS has an outage. Links only when the posts are real.
+  // No posts means the CMS is empty or down. Say so, and never invent articles.
   const isReal = blogEntries.items.length > 0
-  const articles = isReal
-    ? blogEntries.items.map((item) => ({
-        title: item.fields.title || 'Untitled',
-        slug: item.fields.slug,
-        excerpt: item.fields.excerpt || item.fields.subtitle || '',
-        date: formatDate(item.sys?.createdAt),
-        readMin: Math.max(1, Math.round(countWords(item.fields.content) / 220)),
-      }))
-    : placeholderArticles
+  const articles = currentFirst(blogEntries.items).map((item) => ({
+    title: item.fields.title || 'Untitled',
+    slug: item.fields.slug,
+    excerpt: item.fields.excerpt || item.fields.subtitle || '',
+    date: formatDate(item.sys?.createdAt),
+    archive: archiveLabel(item.sys?.createdAt),
+    readMin: Math.max(1, Math.round(countWords(item.fields.content) / 220)),
+  }))
 
   const [featured, ...rest] = articles
 
@@ -100,7 +74,7 @@ const Page = async () => {
         '@id': `${SITE.url}/blog#blog`,
         name: 'The Playbook',
         description:
-          'Chainfren’s writing on audience ownership, creator economics, and how African creators and brands build businesses they keep.',
+          'Chainfren’s writing on audience ownership, creator economics, and how creators and brands build businesses they keep.',
         url: `${SITE.url}/blog`,
         publisher: { '@id': ID.org },
         isPartOf: { '@id': ID.website },
@@ -137,17 +111,22 @@ const Page = async () => {
             <span>The Playbook</span>
           </div>
           <h1 className="cf-blog__title">
-            Notes from Africa&apos;s onchain{' '}
-            <em>broadcasting network.</em>
+            Notes on owning your <em>audience.</em>
           </h1>
           <p className="cf-blog__lede">
-            Field notes, strategy pieces, and culture coverage from the Chainfren team — built for creators and brands rewriting the playbook from Lagos out.
+            Essays on audience ownership and the creator economy, from the Chainfren team in Lagos.
           </p>
         </header>
 
+        {!isReal && (
+          <p className="cf-blog__lede" role="status">
+            Articles aren&apos;t loading right now. Please try again in a few minutes.
+          </p>
+        )}
+
         {/* Featured */}
         {featured && (
-          <FeaturedWrap isReal={isReal} slug={featured.slug}>
+          <Link href={`/blog/${featured.slug}`} className="cf-blog__featured">
             <div className="cf-blog__featured-meta">
               <span className="cf-blog__index">01</span>
               <span className="cf-blog__featured-label">Featured</span>
@@ -157,6 +136,8 @@ const Page = async () => {
               <p className="cf-blog__featured-excerpt">{featured.excerpt}</p>
             )}
             <div className="cf-blog__row">
+              {featured.archive && <span>{featured.archive}</span>}
+              {featured.archive && <span className="cf-blog__dot" aria-hidden="true">·</span>}
               {featured.date && <span>{featured.date}</span>}
               {featured.date && <span className="cf-blog__dot" aria-hidden="true">·</span>}
               <span>{featured.readMin} min read</span>
@@ -168,7 +149,7 @@ const Page = async () => {
                 </svg>
               </span>
             </div>
-          </FeaturedWrap>
+          </Link>
         )}
 
         {/* Rest of the list */}
@@ -181,7 +162,7 @@ const Page = async () => {
             <ul>
               {rest.map((article, i) => (
                 <li key={article.slug} className="cf-blog__item">
-                  <ItemWrap isReal={isReal} slug={article.slug}>
+                  <Link href={`/blog/${article.slug}`} className="cf-blog__item-link">
                     <span className="cf-blog__index">{String(i + 2).padStart(2, '0')}</span>
                     <div className="cf-blog__item-body">
                       <h4 className="cf-blog__item-title">{article.title}</h4>
@@ -189,6 +170,8 @@ const Page = async () => {
                         <p className="cf-blog__item-excerpt">{article.excerpt}</p>
                       )}
                       <div className="cf-blog__row cf-blog__row--mini">
+                        {article.archive && <span>{article.archive}</span>}
+                        {article.archive && <span className="cf-blog__dot" aria-hidden="true">·</span>}
                         {article.date && <span>{article.date}</span>}
                         {article.date && <span className="cf-blog__dot" aria-hidden="true">·</span>}
                         <span>{article.readMin} min read</span>
@@ -200,7 +183,7 @@ const Page = async () => {
                         <polyline points="12 5 19 12 12 19" />
                       </svg>
                     </span>
-                  </ItemWrap>
+                  </Link>
                 </li>
               ))}
             </ul>

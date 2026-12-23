@@ -4,9 +4,10 @@ import Link from 'next/link'
 import SiteHeader from '../../components/SiteHeader'
 import SiteFooter from '../../components/SiteFooter'
 import AgencyContactModal from '../../components/AgencyContactModal'
+import StarFactorNotifyCard from '../../components/StarFactorNotifyCard'
 import ChainfrenIcon from '../../components/ChainfrenIcon'
 import { Fren } from '../../components/Frens'
-import { CF, PRODUCTS } from '../../config/stack'
+import { CF, PRODUCTS, FEATURED, SOLUTION_PERSONAS, productByKey } from '../../config/stack'
 import { SOLUTION_CONTENT } from '../../config/solutionsContent'
 import { SITE, ID, SchemaScript } from '../../config/siteSchema'
 
@@ -20,11 +21,11 @@ import { SITE, ID, SchemaScript } from '../../config/siteSchema'
 // most likely to be asked "what does Chainfren sell", so it gets both the
 // enumerable product list and the FAQ as data.
 const FAQ_ITEMS = [
-  { q: 'What are Chainfren’s products?', a: 'Four ways to own what you build — Media Launchpad, Creator Growth OS, Community Engine, and AI Agent Studio. Pick the one that matches what you’re building, or start with the For Creators / For Brands stack if you’re not sure where to begin.' },
-  { q: 'Do I need to understand Web3 to use them?', a: 'No. We do, and we translate where it matters. Crypto and digital assets only show up where they solve a real problem — cross-border payments, ownership that survives platform changes, identity that travels.' },
-  { q: 'Are these self-serve tools or done-with-you builds?', a: 'Both, depending on the product. TiVi and Creator Growth OS you can launch yourself; the full builds are done-with-you — Chainfren designs, builds, and launches on infrastructure you own.' },
-  { q: 'What does an engagement cost?', a: 'Scoped to your stage, audience, and goals — anything from a short diagnostic to a multi-month build. Tell us what you’re building and we’ll match you to the right product and pricing.' },
-  { q: 'How do we start?', a: 'Tell us what you’re building — 60 seconds. A real human reads every submission and replies within 24 hours, usually faster.' },
+  { q: 'What are Chainfren’s solutions?', a: 'Four solutions. Growth Engine takes you direct to your audience. Owned Channels gives you a media channel of your own. Community gives people a reason to stay. AI Studio helps you run it without a bigger team.' },
+  { q: 'Do I need to understand Web3 to use them?', a: 'No. We handle that part. Crypto only appears where it solves a real problem, such as getting paid directly across borders.' },
+  { q: 'Are these self-serve tools or done-with-you builds?', a: 'Both. You can run TiVi yourself. We deliver the other solutions with you, then hand over what we build.' },
+  { q: 'What does an engagement cost?', a: 'It depends on your stage, audience and goals. Work ranges from a short diagnostic to a multi-month build. Tell us what you’re building and we’ll match you to the right solution and price.' },
+  { q: 'How do we start?', a: 'Tell us what you’re building. The form takes 60 seconds. A real person reads it and replies within 24 hours.' },
 ]
 
 const schema = [
@@ -33,9 +34,9 @@ const schema = [
     '@type': 'CollectionPage',
     '@id': `${SITE.url}/products#webpage`,
     url: `${SITE.url}/products`,
-    name: 'Chainfren Products',
+    name: 'Chainfren Solutions',
     description:
-      'The four products Chainfren ships: Media Launchpad, Creator Growth OS, Community Engine, and AI Agent Studio.',
+      'Chainfren’s four solutions: Growth Engine, Owned Channels, Community, and AI Studio.',
     isPartOf: { '@id': ID.website },
     about: { '@id': ID.org },
     inLanguage: 'en',
@@ -72,7 +73,7 @@ const schema = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
-      { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE.url}/products` },
+      { '@type': 'ListItem', position: 2, name: 'Solutions', item: `${SITE.url}/products` },
     ],
   },
 ]
@@ -91,7 +92,7 @@ function Arrow({ size = 14 }) {
 }
 
 function Hero() {
-  const flagship = PRODUCTS.find((p) => p.flagship) || PRODUCTS[0]
+  const lead = productByKey('growth-engine')
   return (
     <section style={{ maxWidth: 1480, margin: '0 auto', padding: '20px 16px 0' }}>
       <div className="pv-hero" style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: 8, alignItems: 'stretch' }}>
@@ -102,7 +103,7 @@ function Hero() {
               Four ways to <span style={{ fontStyle: 'italic', background: `linear-gradient(110deg, ${CF.dark} 40%, ${CF.accent} 60%, ${CF.dark} 80%)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>own</span> what you build.
             </h1>
             <p style={{ fontSize: 19, color: CF.muted, lineHeight: 1.55, maxWidth: 640, marginTop: 24 }}>
-              The building blocks of a business you keep — launch your media, grow your audience, build your community, and scale it all with AI. Every one runs on infrastructure you own, not rent.
+              Grow your reach. Give people a channel you own and a reason to stay. Run it all with AI. Each solution is built to leave you owning more than you started with.
             </p>
             <div style={{ display: 'flex', gap: 10, marginTop: 32, flexWrap: 'wrap' }}>
               <button onClick={openContact} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 26px', borderRadius: 9999, border: `2px solid ${CF.dark}`, background: CF.dark, color: '#fff', cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 450, letterSpacing: '0.06em', textTransform: 'uppercase' }}>Tell us what you’re building <Arrow /></button>
@@ -111,16 +112,16 @@ function Hero() {
           </div>
         </div>
         <div style={{ gridColumn: 'span 4', display: 'grid', gap: 8, gridTemplateRows: '1.3fr 1fr' }} className="pv-hero-side">
-          <Link href={flagship.url} style={{ textDecoration: 'none' }}>
-            <div style={{ ...CARD_BASE, background: CF.dark, color: '#fff', padding: '26px 24px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundImage: `radial-gradient(70% 60% at 90% 10%, ${flagship.accent}44, transparent 60%)` }}>
+          <Link href={lead.url} style={{ textDecoration: 'none' }}>
+            <div style={{ ...CARD_BASE, background: CF.dark, color: '#fff', padding: '26px 24px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundImage: `radial-gradient(70% 60% at 90% 10%, ${lead.accent}44, transparent 60%)` }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                <Eyebrow color={flagship.accent}>Flagship · Early access</Eyebrow>
-                <Fren pose={flagship.pose} colorA="#fff" colorB={flagship.accent} sw={18} size={56} style={{ width: 56, height: 56, flexShrink: 0, opacity: 0.9 }} />
+                <Eyebrow color={lead.accent}>Featured · Early access</Eyebrow>
+                <Fren pose={lead.pose} colorA="#fff" colorB={lead.accent} sw={18} size={56} style={{ width: 56, height: 56, flexShrink: 0, opacity: 0.9 }} />
               </div>
               <div>
-                <div style={{ fontSize: 24, fontWeight: 500, letterSpacing: '-0.01em', marginBottom: 8 }}>{flagship.name}<span style={{ opacity: 0.6, fontSize: 16 }}> · {flagship.nickname}</span></div>
-                <p style={{ fontSize: 13.5, color: 'rgba(255,255,255,0.78)', lineHeight: 1.5 }}>Your Netflix. Your Twitch. Your YouTube — owned.</p>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 14, fontSize: 11, fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase' }}>Explore Media Launchpad <Arrow size={12} /></span>
+                <div style={{ fontSize: 24, fontWeight: 500, letterSpacing: '-0.01em', marginBottom: 8 }}>{lead.name}</div>
+                <p style={{ fontSize: 13.5, color: 'rgba(255,255,255,0.78)', lineHeight: 1.5 }}>{FEATURED.growthEngine.line}</p>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 14, fontSize: 11, fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase' }}>Explore Growth Engine <Arrow size={12} /></span>
               </div>
             </div>
           </Link>
@@ -176,9 +177,9 @@ function ProductsGrid() {
 
 function Argument() {
   const lines = [
-    { n: '01', lead: 'African creators already won the attention.', body: 'Music tops global charts. Content travels further per dollar than anywhere on earth. The paychecks haven’t caught up.' },
-    { n: '02', lead: 'The platforms still own the upside.', body: 'They control the audience, the data, the reach, and the money. They rewrite the rules every quarter. You’re building on rented land.' },
-    { n: '03', lead: 'Chainfren builds what platforms won’t.', body: 'Audience you own. Payment rails you control. Identity that travels. Smart contracts that cross borders. We don’t sell tools you rent — we build products you keep.' },
+    { n: '01', lead: 'Creators already won the attention.', body: 'Their work fills the feeds and sets the culture. African music alone tops global charts. The paychecks haven’t caught up.' },
+    { n: '02', lead: 'The platforms still own the upside.', body: 'They control the audience, the data, the reach, and the money. They change the rules when it suits them. You’re building on rented land.' },
+    { n: '03', lead: 'Chainfren builds what platforms won’t.', body: 'A direct line to your audience. Payments that reach you directly. A clear way to leave with what is yours. We build products you keep.' },
   ]
   return (
     <section style={{ maxWidth: 1480, margin: '0 auto', padding: '64px 16px 0' }}>
@@ -196,9 +197,9 @@ function Argument() {
         </div>
         <div style={{ padding: '32px 40px', background: CF.dark, color: '#fff', borderRadius: 20, display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
           <div style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2.25rem)', fontWeight: 450, lineHeight: 1.2, letterSpacing: '-0.015em', flex: '1 1 460px' }}>
-            Attention is no longer enough. <span style={{ color: CF.accent }}>Ownership</span> is the next stage of growth — and crypto is the technology that finally makes it real.
+            Attention is the raw material. <span style={{ color: CF.accent, fontStyle: 'italic' }}>Ownership</span> is the conversion.
           </div>
-          <div style={{ fontSize: 12, fontWeight: 450, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)' }}>— Chainfren thesis</div>
+          <Link href="/thesis" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 450, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#fff', textDecoration: 'none' }}>Read the thesis <Arrow size={12} /></Link>
         </div>
       </div>
     </section>
@@ -206,10 +207,7 @@ function Argument() {
 }
 
 function ForWhom() {
-  const rows = [
-    { tag: 'For Creators', href: '/for-creators', body: 'Own your audience, keep your money, and build the business the platforms wouldn’t let you build.', bg: CF.mint },
-    { tag: 'For Brands', href: '/for-brands', body: 'Build community that compounds, scale with AI, and reach the creators who move culture.', bg: CF.cyan },
-  ]
+  const rows = SOLUTION_PERSONAS.map((p) => ({ tag: p.name, href: p.href, body: p.blurb, bg: p.accent, cta: p.key === 'creators' ? 'See the creator stack' : 'See the brand stack' }))
   return (
     <section style={{ maxWidth: 1480, margin: '0 auto', padding: '64px 16px 0' }}>
       <div style={{ padding: '0 8px 24px', maxWidth: 880 }}>
@@ -222,15 +220,36 @@ function ForWhom() {
         {rows.map((r) => (
           <Link key={r.tag} href={r.href} style={{ textDecoration: 'none' }}>
             <div className="pv-card" style={{ ...CARD_BASE, background: r.bg, padding: 'clamp(28px, 4vw, 40px)', minHeight: 200, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-              <Eyebrow>Solution</Eyebrow>
+              <Eyebrow>For you</Eyebrow>
               <div>
                 <h3 style={{ fontSize: 26, fontWeight: 500, color: CF.dark, letterSpacing: '-0.015em', margin: '12px 0 8px' }}>{r.tag}</h3>
                 <p style={{ fontSize: 15, color: 'rgba(8,21,60,0.78)', lineHeight: 1.6, marginBottom: 16 }}>{r.body}</p>
-                <span style={{ fontSize: 12, fontWeight: 500, color: CF.dark, letterSpacing: '0.05em', textTransform: 'uppercase' }}>See the {r.tag.toLowerCase()} stack →</span>
+                <span style={{ fontSize: 12, fontWeight: 500, color: CF.dark, letterSpacing: '0.05em', textTransform: 'uppercase' }}>{r.cta} →</span>
               </div>
             </div>
           </Link>
         ))}
+      </div>
+    </section>
+  )
+}
+
+function NetworkAndStarFactor() {
+  const cn = FEATURED.creatorNetwork
+  return (
+    <section style={{ maxWidth: 1480, margin: '0 auto', padding: '8px 16px 0' }}>
+      <div className="pv-band" style={{ display: 'grid', gap: 8, gridTemplateColumns: '1.6fr 1fr' }}>
+        <Link href={cn.href} style={{ textDecoration: 'none' }}>
+          <div className="pv-card" style={{ ...CARD_BASE, background: CF.dark, color: '#fff', padding: 'clamp(28px, 4vw, 48px)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: 300, backgroundImage: `radial-gradient(70% 70% at 92% 8%, ${CF.cyan}44, transparent 60%), radial-gradient(60% 60% at 0% 100%, ${CF.periwinkle}33, transparent 60%)` }}>
+            <Eyebrow color={CF.cyan}>When you need creators</Eyebrow>
+            <div>
+              <h3 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.5rem)', fontWeight: 450, letterSpacing: '-0.02em', lineHeight: 1.08, margin: '14px 0 12px', maxWidth: 620 }}>Creator Network</h3>
+              <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.8)', lineHeight: 1.6, maxWidth: 560, marginBottom: 20 }}>{cn.line}</p>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 24px', borderRadius: 9999, background: '#fff', color: CF.dark, fontSize: 12.5, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase' }}>{cn.cta} <Arrow size={13} /></span>
+            </div>
+          </div>
+        </Link>
+        <StarFactorNotifyCard cardBase={CARD_BASE} cf={CF} />
       </div>
     </section>
   )
@@ -280,11 +299,10 @@ function ClosingCTA() {
           Ready to build beyond <span style={{ fontStyle: 'italic', background: `linear-gradient(110deg, #fff 30%, ${CF.accent} 50%, #fff 70%)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>rented platforms?</span>
         </h2>
         <p style={{ fontSize: 17, lineHeight: 1.65, color: 'rgba(255,255,255,0.82)', maxWidth: 720, marginBottom: 40 }}>
-          Tell us what you’re building. We’ll match you to the right product and scope an engagement to your stage and goals — including pricing. The form takes 60 seconds. If we’re not the right team, we’ll point you to who is.
+          Tell us what you’re building. We’ll match you to the right solution and give you a scope and price. The form takes 60 seconds. If we’re not the right team, we’ll point you to who is.
         </p>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <button onClick={openContact} style={{ padding: '16px 32px', borderRadius: 9999, background: CF.ctaGrad, border: '2px solid transparent', color: CF.primary, fontFamily: 'inherit', fontSize: 14, fontWeight: 450, letterSpacing: '0.06em', textTransform: 'uppercase', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 10 }}>Tell us what you’re building <Arrow /></button>
-          <a href="mailto:hello@chainfren.com" style={{ padding: '16px 32px', borderRadius: 9999, background: 'transparent', border: '2px solid #fff', color: '#fff', fontFamily: 'inherit', fontSize: 14, fontWeight: 450, letterSpacing: '0.06em', textTransform: 'uppercase', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 10 }}>hello@chainfren.com</a>
         </div>
       </div>
     </section>
@@ -307,6 +325,7 @@ export default function ProductsOverview() {
           .pv-hero { grid-template-columns: 1fr !important; }
           .pv-hero-main, .pv-hero-side { grid-column: 1 / -1 !important; }
         }
+        @media (max-width: 820px) { .pv-band { grid-template-columns: 1fr !important; } }
         @media (max-width: 760px) { .pv-faq { grid-template-columns: 1fr !important; } }
       ` }} />
       <SiteHeader accent={CF.accent} badgeLabel="Products" cta={{ label: 'Tell us what you\'re building', onClick: () => setContactOpen(true) }} />
@@ -315,6 +334,7 @@ export default function ProductsOverview() {
         <ProductsGrid />
         <Argument />
         <ForWhom />
+        <NetworkAndStarFactor />
         <FAQ />
         <ClosingCTA />
         <SiteFooter />

@@ -5,6 +5,7 @@ import { motion, useInView, useReducedMotion } from 'framer-motion'
 import SiteHeader from './SiteHeader'
 import CreatorNetworkBrandModal from './CreatorNetworkBrandModal'
 import { Fren } from './Frens'
+import { CREATOR_NETWORK_FAQ as FAQS } from '../config/creatorNetworkContent'
 
 const CF = {
   navy: '#08153C',
@@ -27,39 +28,29 @@ const CF = {
 const EASE = [0.22, 1, 0.36, 1]
 
 const NETWORK_DATA = [
-  { title: 'African creators', body: 'Household-name creators across music, comedy, sport, lifestyle and tech. The mainstream reach that brings the next million users.', bg: CF.cyan, pose: 'stride' },
-  { title: 'International crypto KOLs', body: 'Crypto-native voices with credibility inside the markets and communities where volume already lives.', bg: CF.mint, pose: 'arrow' },
-  { title: 'Partner agencies', body: 'A vetted network of creator and crypto marketing agencies, extending reach and execution into any market you target.', bg: CF.periwinkle, pose: 'bridge' },
+  { title: 'Entertainment and lifestyle', body: 'Creators in music, comedy and lifestyle, with our deepest roster in Nigeria.', bg: CF.cyan, pose: 'stride' },
+  { title: 'Sport and tech', body: 'Creators who cover sport and technology, including crypto.', bg: CF.mint, pose: 'arrow' },
+  { title: 'Partner agencies', body: 'Vetted creator agencies that extend the network into other markets.', bg: CF.periwinkle, pose: 'bridge' },
 ]
 
 const STEPS_DATA = [
-  { n: '01', title: 'Curate & vet', body: 'Every creator verified for real reach, engagement, and brand safety.' },
-  { n: '02', title: 'Match', body: 'Brands get a matched roster; creators get relevant, paid opportunities.' },
-  { n: '03', title: 'Activate', body: 'Campaigns that make crypto make sense to real audiences.' },
-  { n: '04', title: 'Settle', body: 'Creators paid in stablecoins on delivery. Fully onchain, fully transparent.' },
+  { n: '01', title: 'Apply', body: 'Tell us what you make and who follows you. We check reach, engagement and brand safety.' },
+  { n: '02', title: 'Match', body: 'We match you to campaigns that fit your audience.' },
+  { n: '03', title: 'Create', body: 'You make the content. We handle the contract with the brand.' },
+  { n: '04', title: 'Get paid', body: 'You are paid in stablecoins when you deliver.' },
 ]
 
 const WHY_DATA = [
-  { title: 'Curated, not listed', body: 'Every creator is vetted. A matched roster, never a directory dump.', bg: CF.periwinkle, dark: false },
-  { title: 'The bridge', body: "We break the jargon of crypto and onboard mainstream creators who'd never otherwise touch Web3.", bg: CF.navy, dark: true },
-  { title: 'Onchain settlement', body: 'Creators paid instantly in stablecoins. No cross-border friction, no waiting.', bg: CF.mint, dark: false },
-  { title: 'Onchain-only focus', body: 'We work exclusively with onchain brands. Crypto is all we do — so we speak your product fluently.', bg: CF.navy, dark: true },
+  { title: 'Every creator is vetted', body: 'We check reach, engagement and brand safety before anyone joins a campaign.', bg: CF.periwinkle, dark: false },
+  { title: 'Contracts handled', body: 'We agree the terms with the brand, so you can get on with the work.', bg: CF.navy, dark: true },
+  { title: 'Paid on delivery', body: 'Creators are paid in stablecoins when the work is delivered.', bg: CF.mint, dark: false },
+  { title: 'One campaign or many', body: 'Brands can brief a single campaign here. Ongoing growth runs through Growth Engine.', bg: CF.navy, dark: true },
 ]
 
-const FAQS = [
-  { q: 'What is the Chainfren Creator Network?', a: 'The Chainfren Creator Network is a curated network of African creators, international crypto KOLs, and partner marketing agencies, built exclusively for onchain brands. It is the creator-sourcing division of the Chainfren agency.' },
-  { q: 'Who is the network for?', a: 'Two sides — onchain brands that need credible creator distribution, and creators who want real, well-paid campaigns with leading crypto brands.' },
-  { q: 'What kind of creators are in the network?', a: 'Mainstream African creators across music, comedy, sport, lifestyle and tech; international crypto-native KOLs; and partner agencies. Every creator is vetted for authentic reach, engagement, and brand safety.' },
-  { q: 'How do brands work with the network?', a: 'Brands send a brief; Chainfren returns a matched, vetted roster, supports activation, and handles creator payment in stablecoins. Engagements range from single campaigns to ongoing growth partnerships.' },
-  { q: 'How do creators join?', a: 'Creators apply through the network and are vetted for reach, engagement, and brand safety. Accepted creators access campaigns from leading onchain brands and are paid in stablecoins on delivery.' },
-  { q: 'How are creators paid?', a: 'In stablecoins, settled onchain, on delivery — removing the delays and banking friction of traditional creator payments.' },
-  { q: 'What makes Chainfren different?', a: 'Chainfren works exclusively with onchain brands and specialises in bridging mainstream creators into crypto credibly — a curated, vetted network, campaigns built for onchain acquisition, and instant stablecoin settlement.' },
-  { q: 'Which markets does the network cover?', a: 'Africa-first, with deep strength in Nigeria, plus international crypto KOLs for global reach and partner agencies for additional markets.' },
-]
-
-const BRAND_POINTS = ['Curated & vetted rosters', 'Built for user acquisition', 'Onchain settlement & transparent attribution']
-const CREATOR_POINTS = ['Real deals, real budgets', 'We handle contracts & payment', 'Paid fast in stablecoins']
-const PROOF_NAMES = ['AP Collective', 'gmi.gg', 'Pump.fun', 'Wire Network']
+const BRAND_POINTS = ['A matched, vetted roster', 'Contracts and creator payments handled']
+const CREATOR_POINTS = ['Campaigns matched to your audience', 'Contracts handled for you', 'Paid in stablecoins when you deliver']
+// Name a partner here only after the operator confirms the work. The strip stays hidden while this is empty.
+const PROOF_NAMES = []
 
 /* ───────────────────────── responsive + motion hooks ───────────────────────── */
 
@@ -170,24 +161,19 @@ function Hero({ onHire, heroRef, bucket, reducedMotion }) {
           </Reveal>
           <Reveal delay={0.08}>
             <h1 style={{ fontSize: 'clamp(2.6rem,6vw,5.5rem)', fontWeight: 500, lineHeight: 0.98, letterSpacing: '-0.03em', color: CF.white, margin: '26px 0 0' }}>
-              Where crypto meets culture.
+              Get paid to work with brands that <em style={{ fontStyle: 'italic' }}>fit</em> you.
             </h1>
           </Reveal>
           <Reveal delay={0.16}>
             <p style={{ fontSize: 'clamp(1.05rem,1.6vw,1.25rem)', color: 'rgba(255,255,255,0.78)', lineHeight: 1.55, maxWidth: 640, margin: '24px 0 0' }}>
-              The curated network connecting onchain brands to Africa&rsquo;s most trusted creators and the world&rsquo;s crypto-native voices &mdash; with campaigns that convert, and creators paid onchain.
+              A curated network that matches creators to paid campaigns, with deep roots in Africa and reach beyond it. We handle the contracts, and you are paid when you deliver.
             </p>
           </Reveal>
           <Reveal delay={0.24}>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 34 }}>
-              <PillBtn dark onClick={onHire}>Hire the network</PillBtn>
-              <PillBtn light href="/creator-network/apply">Apply to join</PillBtn>
+              <PillBtn dark href="/creator-network/apply">Apply to join</PillBtn>
+              <PillBtn light onClick={onHire}>Hire the network</PillBtn>
             </div>
-          </Reveal>
-          <Reveal delay={0.3}>
-            <p style={{ marginTop: 28, fontSize: 12.5, letterSpacing: '0.04em', color: 'rgba(255,255,255,0.5)' }}>
-              Trusted by AP Collective &middot; gmi.gg &middot; Pump.fun &middot; Wire Network
-            </p>
           </Reveal>
         </div>
         <Reveal delay={0.2} y={0} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 280 }}>
@@ -216,7 +202,7 @@ function Positioning() {
         </Reveal>
         <Reveal delay={0.24}>
           <p style={{ fontSize: 'clamp(1.05rem,1.5vw,1.2rem)', color: CF.muted, lineHeight: 1.6, maxWidth: 760, margin: '28px 0 0' }}>
-            The Chainfren Creator Network is a curated network of African creators, international crypto KOLs, and partner agencies &mdash; built exclusively for onchain brands. Vetted, not listed. Connected, not brokered. The layer crypto&rsquo;s most ambitious brands run on.
+            The Chainfren Creator Network is a curated network of creators and partner agencies, with deep roots in Africa and reach beyond it. It finds creators paid work and helps brands reach people through culture. Vetted, not listed. Connected, not brokered.
           </p>
         </Reveal>
         <Reveal delay={0.32}>
@@ -238,7 +224,7 @@ function NetworkLayers({ bucket }) {
       <div style={{ maxWidth: 1220, margin: '0 auto' }}>
         <Reveal>
           <Eyebrow color={CF.muted}>The Network</Eyebrow>
-          <h2 style={{ fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.08, color: CF.navy, margin: '14px 0 36px' }}>Three layers of reach.</h2>
+          <h2 style={{ fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.08, color: CF.navy, margin: '14px 0 36px' }}>Who is in the <em style={{ fontStyle: 'italic' }}>network</em>.</h2>
         </Reveal>
         <div style={{ display: 'grid', gridTemplateColumns: cols, gap: 14 }}>
           {NETWORK_DATA.map((card, i) => (
@@ -275,7 +261,7 @@ function ForkPoints({ points, dot }) {
 
 function Fork({ onHire, bucket }) {
   const [hover, setHover] = useState(null)
-  const [tab, setTab] = useState('brands')
+  const [tab, setTab] = useState('creators')
   const isMobile = bucket === 'mobile'
 
   if (isMobile) {
@@ -283,14 +269,14 @@ function Fork({ onHire, bucket }) {
       <section style={{ background: CF.navy, padding: 'clamp(64px,8vw,0px) 0 0' }}>
         <div style={{ padding: '56px 24px 64px', maxWidth: 640, margin: '0 auto' }}>
           <div style={{ display: 'flex', gap: 8, background: 'rgba(255,255,255,0.08)', borderRadius: 9999, padding: 5, marginBottom: 28 }}>
-            <button type="button" onClick={() => setTab('brands')} style={{ flex: 1, height: 44, borderRadius: 9999, border: 'none', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', cursor: 'pointer', background: tab === 'brands' ? CF.cyan : 'transparent', color: tab === 'brands' ? CF.navy : 'rgba(255,255,255,0.7)', transition: 'background 200ms, color 200ms' }}>For Brands</button>
             <button type="button" onClick={() => setTab('creators')} style={{ flex: 1, height: 44, borderRadius: 9999, border: 'none', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', cursor: 'pointer', background: tab === 'creators' ? CF.mint : 'transparent', color: tab === 'creators' ? CF.navy : 'rgba(255,255,255,0.7)', transition: 'background 200ms, color 200ms' }}>For Creators</button>
+            <button type="button" onClick={() => setTab('brands')} style={{ flex: 1, height: 44, borderRadius: 9999, border: 'none', fontFamily: 'inherit', fontSize: 12.5, fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', cursor: 'pointer', background: tab === 'brands' ? CF.cyan : 'transparent', color: tab === 'brands' ? CF.navy : 'rgba(255,255,255,0.7)', transition: 'background 200ms, color 200ms' }}>For Brands</button>
           </div>
           {tab === 'brands' ? (
             <div>
               <Eyebrow color={CF.cyan}>For Brands</Eyebrow>
-              <h3 style={{ fontSize: 'clamp(1.6rem,4vw,2.1rem)', fontWeight: 500, color: CF.white, lineHeight: 1.12, letterSpacing: '-0.015em', margin: '14px 0 14px' }}>Reach the audiences that actually convert.</h3>
-              <p style={{ fontSize: 15.5, color: 'rgba(255,255,255,0.75)', lineHeight: 1.6, margin: '0 0 20px' }}>The mainstream creators who command attention rarely understand crypto. The crypto-native voices rarely reach beyond the converted. We close that gap.</p>
+              <h3 style={{ fontSize: 'clamp(1.6rem,4vw,2.1rem)', fontWeight: 500, color: CF.white, lineHeight: 1.12, letterSpacing: '-0.015em', margin: '14px 0 14px' }}>Need creators for one campaign?</h3>
+              <p style={{ fontSize: 15.5, color: 'rgba(255,255,255,0.75)', lineHeight: 1.6, margin: '0 0 20px' }}>Send a brief and we return a matched roster. Want ongoing growth? Start with <Link href="/products/growth-engine" style={{ color: 'inherit', textDecoration: 'underline' }}>Growth Engine</Link>.</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 26 }}>
                 {BRAND_POINTS.map((pt) => (
                   <div key={pt} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 14.5, color: 'rgba(255,255,255,0.88)', lineHeight: 1.5 }}>
@@ -303,8 +289,8 @@ function Fork({ onHire, bucket }) {
           ) : (
             <div>
               <Eyebrow color={CF.mint}>For Creators</Eyebrow>
-              <h3 style={{ fontSize: 'clamp(1.6rem,4vw,2.1rem)', fontWeight: 500, color: CF.white, lineHeight: 1.12, letterSpacing: '-0.015em', margin: '14px 0 14px' }}>Get paid to work with crypto&rsquo;s biggest brands.</h3>
-              <p style={{ fontSize: 15.5, color: 'rgba(255,255,255,0.75)', lineHeight: 1.6, margin: '0 0 20px' }}>Real campaigns with real budgets from the biggest names in crypto. Vetted deals, no scams, and payment in stablecoins the moment you deliver.</p>
+              <h3 style={{ fontSize: 'clamp(1.6rem,4vw,2.1rem)', fontWeight: 500, color: CF.white, lineHeight: 1.12, letterSpacing: '-0.015em', margin: '14px 0 14px' }}>Get paid to work with brands that fit you.</h3>
+              <p style={{ fontSize: 15.5, color: 'rgba(255,255,255,0.75)', lineHeight: 1.6, margin: '0 0 20px' }}>Apply once. We match you to campaigns that fit your audience.</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 26 }}>
                 {CREATOR_POINTS.map((pt) => (
                   <div key={pt} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 14.5, color: 'rgba(255,255,255,0.88)', lineHeight: 1.5 }}>
@@ -337,26 +323,26 @@ function Fork({ onHire, bucket }) {
 
       <div style={{ display: 'flex', minHeight: 640, position: 'relative' }}>
         <div
-          onMouseEnter={() => setHover('brands')}
-          onMouseLeave={() => setHover(null)}
-          style={{ flex: brandsFlex, background: CF.cyan, padding: 'clamp(40px,5vw,72px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', transition: 'flex 500ms cubic-bezier(0.22,1,0.36,1), opacity 400ms', opacity: brandsOpacity, position: 'relative', overflow: 'hidden' }}
-        >
-          <Eyebrow color="rgba(8,21,60,0.6)">For Brands</Eyebrow>
-          <h3 style={{ fontSize: 'clamp(1.7rem,2.6vw,2.5rem)', fontWeight: 500, color: CF.navy, lineHeight: 1.1, letterSpacing: '-0.015em', margin: '16px 0 16px', maxWidth: 420 }}>Reach the audiences that actually convert.</h3>
-          <p style={{ fontSize: 15.5, color: 'rgba(8,21,60,0.78)', lineHeight: 1.6, margin: '0 0 22px', maxWidth: 420 }}>The mainstream creators who command attention rarely understand crypto. The crypto-native voices rarely reach beyond the converted. We close that gap.</p>
-          <ForkPoints points={BRAND_POINTS} dot={CF.navy} />
-          <PillBtn dark onClick={onHire} style={{ alignSelf: 'flex-start', background: CF.navy, color: CF.white, border: `2px solid ${CF.navy}` }}>Hire the network</PillBtn>
-        </div>
-        <div
           onMouseEnter={() => setHover('creators')}
           onMouseLeave={() => setHover(null)}
           style={{ flex: creatorsFlex, background: CF.mint, padding: 'clamp(40px,5vw,72px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', transition: 'flex 500ms cubic-bezier(0.22,1,0.36,1), opacity 400ms', opacity: creatorsOpacity, position: 'relative', overflow: 'hidden' }}
         >
           <Eyebrow color="rgba(8,21,60,0.6)">For Creators</Eyebrow>
-          <h3 style={{ fontSize: 'clamp(1.7rem,2.6vw,2.5rem)', fontWeight: 500, color: CF.navy, lineHeight: 1.1, letterSpacing: '-0.015em', margin: '16px 0 16px', maxWidth: 420 }}>Get paid to work with crypto&rsquo;s biggest brands.</h3>
-          <p style={{ fontSize: 15.5, color: 'rgba(8,21,60,0.78)', lineHeight: 1.6, margin: '0 0 22px', maxWidth: 420 }}>Real campaigns with real budgets from the biggest names in crypto. Vetted deals, no scams, and payment in stablecoins the moment you deliver.</p>
+          <h3 style={{ fontSize: 'clamp(1.7rem,2.6vw,2.5rem)', fontWeight: 500, color: CF.navy, lineHeight: 1.1, letterSpacing: '-0.015em', margin: '16px 0 16px', maxWidth: 420 }}>Get paid to work with brands that fit you.</h3>
+          <p style={{ fontSize: 15.5, color: 'rgba(8,21,60,0.78)', lineHeight: 1.6, margin: '0 0 22px', maxWidth: 420 }}>Apply once. We match you to campaigns that fit your audience.</p>
           <ForkPoints points={CREATOR_POINTS} dot={CF.navy} />
           <PillBtn dark href="/creator-network/apply" style={{ alignSelf: 'flex-start', background: CF.navy, color: CF.white, border: `2px solid ${CF.navy}` }}>Apply to join</PillBtn>
+        </div>
+        <div
+          onMouseEnter={() => setHover('brands')}
+          onMouseLeave={() => setHover(null)}
+          style={{ flex: brandsFlex, background: CF.cyan, padding: 'clamp(40px,5vw,72px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', transition: 'flex 500ms cubic-bezier(0.22,1,0.36,1), opacity 400ms', opacity: brandsOpacity, position: 'relative', overflow: 'hidden' }}
+        >
+          <Eyebrow color="rgba(8,21,60,0.6)">For Brands</Eyebrow>
+          <h3 style={{ fontSize: 'clamp(1.7rem,2.6vw,2.5rem)', fontWeight: 500, color: CF.navy, lineHeight: 1.1, letterSpacing: '-0.015em', margin: '16px 0 16px', maxWidth: 420 }}>Need creators for one campaign?</h3>
+          <p style={{ fontSize: 15.5, color: 'rgba(8,21,60,0.78)', lineHeight: 1.6, margin: '0 0 22px', maxWidth: 420 }}>Send a brief and we return a matched roster. Want ongoing growth? Start with <Link href="/products/growth-engine" style={{ color: 'inherit', textDecoration: 'underline' }}>Growth Engine</Link>.</p>
+          <ForkPoints points={BRAND_POINTS} dot={CF.navy} />
+          <PillBtn dark onClick={onHire} style={{ alignSelf: 'flex-start', background: CF.navy, color: CF.white, border: `2px solid ${CF.navy}` }}>Hire the network</PillBtn>
         </div>
 
         <div style={{ position: 'absolute', left: '50%', top: 36, transform: 'translate(-50%,0)', width: 104, height: 104, pointerEvents: 'none', filter: 'drop-shadow(0 8px 20px rgba(0,0,0,0.25))', zIndex: 3 }}>
@@ -391,7 +377,7 @@ function HowItWorks({ howItWorksRef, bucket, progress, reducedMotion }) {
         <div style={{ maxWidth: 760, margin: '0 auto 20px', textAlign: 'center' }}>
           <Reveal>
             <Eyebrow color={CF.muted}>How It Works</Eyebrow>
-            <h2 style={{ fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.08, color: CF.navy, margin: '14px 0 0' }}>From brief to funded users &mdash; end to end.</h2>
+            <h2 style={{ fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.08, color: CF.navy, margin: '14px 0 0' }}>From application to <em style={{ fontStyle: 'italic' }}>payment</em>.</h2>
           </Reveal>
         </div>
         <div style={{ position: 'relative', width: 200, height: 200, margin: '8px auto 24px' }}>
@@ -426,7 +412,7 @@ function WhyChainfren({ bucket }) {
       <div style={{ maxWidth: 1220, margin: '0 auto' }}>
         <Reveal>
           <Eyebrow color={CF.muted}>Why Chainfren</Eyebrow>
-          <h2 style={{ fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.08, color: CF.navy, margin: '14px 0 36px' }}>Why brands and creators choose us.</h2>
+          <h2 style={{ fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.08, color: CF.navy, margin: '14px 0 36px' }}>Why work through the <em style={{ fontStyle: 'italic' }}>network</em>.</h2>
         </Reveal>
         <div style={{ display: 'grid', gridTemplateColumns: cols, gap: 14 }}>
           {WHY_DATA.map((card, i) => (
@@ -487,9 +473,6 @@ function Proof({ reducedMotion }) {
             ))}
           </div>
         </div>
-        <Reveal delay={0.1}>
-          <p style={{ marginTop: 32, fontSize: 15, color: CF.muted }}>The partners building the onchain economy build with us.</p>
-        </Reveal>
       </div>
     </section>
   )
@@ -544,18 +527,13 @@ function FinalCTA({ finalRef, onHire, bucket }) {
       <div style={{ maxWidth: 1220, margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.4fr 1fr', gap: 32, alignItems: 'center' }}>
         <div>
           <Reveal>
-            <h2 style={{ fontSize: 'clamp(2.25rem,5.5vw,4.5rem)', fontWeight: 500, lineHeight: 1, letterSpacing: '-0.03em', color: CF.white, margin: '0 0 28px' }}>Ready to move?</h2>
+            <h2 style={{ fontSize: 'clamp(2.25rem,5.5vw,4.5rem)', fontWeight: 500, lineHeight: 1, letterSpacing: '-0.03em', color: CF.white, margin: '0 0 28px' }}>Ready to <em style={{ fontStyle: 'italic' }}>join</em>?</h2>
           </Reveal>
           <Reveal delay={0.1}>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <PillBtn dark onClick={onHire}>Hire the network</PillBtn>
-              <PillBtn light href="/creator-network/apply">Apply to join</PillBtn>
+              <PillBtn dark href="/creator-network/apply">Apply to join</PillBtn>
+              <PillBtn light onClick={onHire}>Hire the network</PillBtn>
             </div>
-          </Reveal>
-          <Reveal delay={0.18}>
-            <p style={{ marginTop: 24, fontSize: 14, color: 'rgba(255,255,255,0.55)' }}>
-              Or talk to us directly &mdash; <a href="mailto:hello@chainfren.com" style={{ color: CF.electric, textDecoration: 'underline' }}>hello@chainfren.com</a>
-            </p>
           </Reveal>
         </div>
         <Reveal delay={0.15} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 220 }}>
@@ -581,8 +559,8 @@ function StickyBar({ visible, onHire }) {
       }}
     >
       <div style={{ background: 'rgba(8,21,60,0.94)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderRadius: 9999, padding: 8, display: 'flex', gap: 8, alignItems: 'center', boxShadow: '0 12px 32px rgba(8,21,60,0.25)' }}>
-        <button type="button" onClick={onHire} style={{ height: 42, padding: '0 20px', borderRadius: 9999, background: CF.white, color: CF.navy, border: 'none', fontFamily: 'inherit', fontSize: 12, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase', cursor: 'pointer' }}>Hire the network</button>
-        <Link href="/creator-network/apply" style={{ height: 42, padding: '0 20px', borderRadius: 9999, background: 'transparent', color: CF.white, border: '1.5px solid rgba(255,255,255,0.4)', fontFamily: 'inherit', fontSize: 12, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>Apply to join</Link>
+        <Link href="/creator-network/apply" style={{ height: 42, padding: '0 20px', borderRadius: 9999, background: CF.white, color: CF.navy, border: 'none', fontFamily: 'inherit', fontSize: 12, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>Apply to join</Link>
+        <button type="button" onClick={onHire} style={{ height: 42, padding: '0 20px', borderRadius: 9999, background: 'transparent', color: CF.white, border: '1.5px solid rgba(255,255,255,0.4)', fontFamily: 'inherit', fontSize: 12, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase', cursor: 'pointer' }}>Hire the network</button>
       </div>
     </div>
   )
@@ -596,7 +574,7 @@ function PageFooter() {
       <div>
         <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', color: CF.subtle, marginBottom: 12 }}>Explore</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {[['Products', '/products'], ['Solutions', '/solutions'], ['Creator Network', '/creator-network'], ['Media', '/sabi']].map(([l, h]) => (
+          {[['Solutions', '/products'], ['Creator Network', '/creator-network'], ['Media', '/sabi']].map(([l, h]) => (
             <Link key={l} href={h} style={{ fontSize: 13.5, color: CF.navy, textDecoration: 'none' }}>{l}</Link>
           ))}
         </div>
@@ -686,12 +664,12 @@ export default function CreatorNetworkPage() {
       <SiteHeader
         badgeLabel="Solutions"
         accent={CF.cyan}
-        links={[{ label: 'Solutions', href: '/solutions' }, { label: 'Apply to join', href: '/creator-network/apply' }]}
+        links={[{ label: 'Solutions', href: '/products' }, { label: 'Apply to join', href: '/creator-network/apply' }]}
         cta={{ label: 'Join Chainfren', href: '/contact' }}
       />
 
       <nav aria-label="Breadcrumb" style={{ maxWidth: 1220, margin: '0 auto', padding: '2px 24px 18px', display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-        <Link href="/solutions" style={{ fontSize: 11.5, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(8,21,60,0.48)', textDecoration: 'none' }}>Solutions</Link>
+        <Link href="/products" style={{ fontSize: 11.5, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(8,21,60,0.48)', textDecoration: 'none' }}>Solutions</Link>
         <span style={{ color: 'rgba(8,21,60,0.3)', fontSize: 12 }}>&rsaquo;</span>
         <span style={{ fontSize: 11.5, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: CF.navy }}>Creator Network</span>
       </nav>
@@ -703,7 +681,7 @@ export default function CreatorNetworkPage() {
         <Fork onHire={onHire} bucket={bucket} />
         <HowItWorks howItWorksRef={howItWorksRef} bucket={bucket} progress={howItWorksProgress} reducedMotion={reducedMotion} />
         <WhyChainfren bucket={bucket} />
-        <Proof reducedMotion={reducedMotion} />
+        {PROOF_NAMES.length > 0 && <Proof reducedMotion={reducedMotion} />}
         <FAQ />
         <FinalCTA finalRef={finalRef} onHire={onHire} bucket={bucket} />
       </main>

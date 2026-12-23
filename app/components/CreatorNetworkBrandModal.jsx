@@ -1,4 +1,5 @@
 'use client'
+import { sendForm, TrapField } from './formGuard'
 import React, { useEffect, useRef, useState } from 'react'
 
 const BUDGET_OPTIONS = [
@@ -6,7 +7,7 @@ const BUDGET_OPTIONS = [
   ['10-50', '$10K – $50K'],
   ['50-150', '$50K – $150K'],
   ['150-plus', '$150K+'],
-  ['unsure', "Not sure yet — let's talk"],
+  ['unsure', "Not sure yet, let's talk"],
 ]
 const TIMELINE_OPTIONS = [
   ['this-month', 'This month'],
@@ -75,11 +76,7 @@ export default function CreatorNetworkBrandModal({ open, onClose, accent = '#5AC
     if (!validate()) return
     setSubmitting(true)
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ formType: 'creator-network-brand', ...data }),
-      })
+      const res = await sendForm({ formType: 'creator-network-brand', ...data })
       if (!res.ok) {
         const j = await res.json().catch(() => ({}))
         throw new Error(j.error || 'Submission failed.')
@@ -148,10 +145,10 @@ export default function CreatorNetworkBrandModal({ open, onClose, accent = '#5AC
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
             </div>
             <h2 style={{ fontSize: 'clamp(1.75rem, 3.6vw, 2.5rem)', fontWeight: 450, lineHeight: 1.05, letterSpacing: '-0.02em', marginBottom: 18 }}>
-              Got it. We&apos;ll come back within 48 hours with next steps.
+              Got it. We&apos;ll reply within 24 hours with next steps.
             </h2>
             <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.78)', lineHeight: 1.65, marginBottom: 28 }}>
-              We&apos;ll match your brief against the network and follow up with a roster and plan. Prefer to talk directly? <a href="mailto:hello@chainfren.com" style={{ color: accent, textDecoration: 'underline' }}>hello@chainfren.com</a>
+              We&apos;ll match your brief against the network and follow up with a roster and plan.
             </p>
             <button onClick={onClose} style={{
               padding: '14px 28px', borderRadius: 9999,
@@ -163,6 +160,7 @@ export default function CreatorNetworkBrandModal({ open, onClose, accent = '#5AC
           </div>
         ) : (
           <form onSubmit={onSubmit} noValidate>
+            <TrapField />
             <div style={{ marginBottom: 28 }}>
               <span style={{ fontSize: 11, fontWeight: 450, letterSpacing: '0.14em', textTransform: 'uppercase', color: accent }}>
                 Hire the network
@@ -196,7 +194,7 @@ export default function CreatorNetworkBrandModal({ open, onClose, accent = '#5AC
             </FormField>
 
             <FormField id="goal" label={<>What are you looking to achieve? <Req c={accent} /></>} error={errors.goal}>
-              <DarkTextarea value={data.goal} onChange={(v) => set('goal', v)} placeholder="Campaign goals, audience, timelines — a few sentences is plenty." rows={4} />
+              <DarkTextarea value={data.goal} onChange={(v) => set('goal', v)} placeholder="Campaign goals, audience, timelines. A few sentences is plenty." rows={4} />
             </FormField>
 
             <FormField id="budget" label={<>Budget band <Req c={accent} /></>} error={errors.budget}>
@@ -210,7 +208,7 @@ export default function CreatorNetworkBrandModal({ open, onClose, accent = '#5AC
             </FormField>
 
             <FormField id="markets" label={<span style={{ color: 'rgba(255,255,255,0.85)' }}>Target markets / audiences <em style={{ fontStyle: 'normal', color: 'rgba(255,255,255,0.4)' }}>(optional)</em></span>}>
-              <DarkInput value={data.markets} onChange={(v) => set('markets', v)} placeholder="e.g. Nigeria, pan-African, global crypto-native" />
+              <DarkInput value={data.markets} onChange={(v) => set('markets', v)} placeholder="e.g. Nigeria, West Africa, global" />
             </FormField>
 
             {submitError && (

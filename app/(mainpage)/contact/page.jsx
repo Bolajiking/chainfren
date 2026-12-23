@@ -1,5 +1,6 @@
 'use client'
 
+import { sendForm, TrapField } from '../../components/formGuard'
 import React, { useState, useRef } from 'react'
 import Link from 'next/link'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
@@ -52,45 +53,47 @@ function StaggerItem({ children, index }) {
 }
 
 const services = [
-  { icon: Briefcase, label: 'Solutions', desc: 'The four ways to own it', href: '/solutions', color: C.cyan },
+  { icon: Briefcase, label: 'Solutions', desc: 'The four ways to own it', href: '/products', color: C.cyan },
   { icon: Users, label: 'Creator Network', desc: 'Creators × brand campaigns', href: '/creator-network', color: C.lime },
-  { icon: Radio, label: 'Media', desc: 'Sabi · blog · broadcast', href: '/sabi', color: C.mint },
+  { icon: Radio, label: 'Media', desc: 'Sabi · blog', href: '/sabi', color: C.mint },
 ]
+
+const JOIN_NETWORK = 'Question about joining the Creator Network'
 
 const interestGroups = [
   {
     label: 'Solutions',
     options: [
-      'Solutions — Media Launchpad (TiVi)',
-      'Solutions — Creator Growth OS',
-      'Solutions — Community Engine',
-      'Solutions — AI Agent Studio',
+      'Growth Engine',
+      'Owned Channels (TiVi)',
+      'Community',
+      'AI Studio',
     ],
   },
   {
     label: 'For you',
     options: [
-      'For Creators — my full creator stack',
-      'For Brands — my full brand stack',
+      "I'm a creator, help me choose",
+      "I'm a brand, help me choose",
     ],
   },
   {
     label: 'Creator Network',
     options: [
-      "Creator Network — I'm a creator (apply)",
-      "Creator Network — I'm a brand (hire creators)",
+      JOIN_NETWORK,
+      "I'm a brand looking for creators",
     ],
   },
   {
     label: 'Media & Press',
-    options: ['Sabi — press, editorial or media partnership'],
+    options: ['Sabi press, editorial or media partnership'],
   },
   {
     label: 'Company',
     options: [
       'Partnership / Collaboration',
       'Investment / Business development',
-      'Careers — join the team',
+      'Careers',
       'Something else',
     ],
   },
@@ -118,15 +121,11 @@ export default function Contact() {
     setError('')
     try {
       setSubmitting(true)
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, source: 'chainfren' }),
-      })
+      const response = await sendForm({ ...formData, source: 'chainfren' })
       if (!response.ok) throw new Error('Failed to submit')
       setSubmitted(true)
     } catch {
-      setError('Something went wrong. Please try again or email us directly.')
+      setError('That didn’t go through. Please try again in a few minutes.')
     } finally {
       setSubmitting(false)
     }
@@ -187,7 +186,7 @@ export default function Contact() {
           </FadeUp>
           <FadeUp delay={0.16}>
             <p className="mt-6 text-base sm:text-lg max-w-lg leading-relaxed" style={{ color: C.dim }}>
-              The ownership infrastructure for Africa&apos;s creator economy. A solution, a creator or brand stack, the Creator Network, press for Sabi — whatever brought you here, this is the front door. One form, a real human on the other side.
+              Ownership and distribution for creators and brands. Send one form and a real person will read it.
             </p>
           </FadeUp>
 
@@ -228,23 +227,16 @@ export default function Contact() {
           <div className="lg:col-span-4 order-2 lg:order-1">
             <FadeUp>
               <p className="text-xs font-bold tracking-[0.2em] uppercase mb-8" style={{ color: C.dim }}>
-                Other ways to reach us
+                Prefer to talk?
               </p>
             </FadeUp>
 
             <div className="space-y-4">
               {[
                 {
-                  icon: Mail,
-                  title: 'Email',
-                  detail: 'hello@chainfren.com',
-                  href: 'mailto:hello@chainfren.com',
-                  accent: C.mint,
-                },
-                {
                   icon: Calendar,
                   title: 'Schedule a Call',
-                  detail: '30-minute intro — we listen before we pitch',
+                  detail: 'Free 30-minute call',
                   onClick: () => window.Calendly?.initPopupWidget({ url: 'https://calendly.com/chainfren' }),
                   accent: C.lavender,
                 },
@@ -286,16 +278,16 @@ export default function Contact() {
               </Link>
             </FadeUp>
             <FadeUp delay={0.22}>
-              <Link href="/products/media-launchpad/demo" className="group block mt-4">
+              <Link href="/products/owned-channels/demo" className="group block mt-4">
                 <div className="p-5 rounded-2xl border-2 transition-all duration-300 group-hover:shadow-lg" style={{ borderColor: C.periwinkle + '30', background: C.periwinkle + '08' }}>
                   <p className="text-xs font-bold tracking-wider uppercase mb-1" style={{ color: C.periwinkle }}>
                     Want a live product demo?
                   </p>
                   <p className="text-sm" style={{ color: C.muted }}>
-                    See Media Launchpad (TiVi) in action, with your channel already mocked up
+                    See how a TiVi channel works.
                   </p>
                   <span className="inline-flex items-center gap-1.5 mt-3 text-[11px] font-bold uppercase tracking-wider transition-all group-hover:gap-2.5" style={{ color: C.periwinkle }}>
-                    Book a demo
+                    Request a demo
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -311,8 +303,7 @@ export default function Contact() {
                     <span className="absolute inset-0 w-2.5 h-2.5 rounded-full animate-ping opacity-40" style={{ background: C.lime }} />
                   </div>
                   <div>
-                    <p className="text-xs font-bold" style={{ color: C.dark }}>Avg. response time</p>
-                    <p className="text-[11px]" style={{ color: C.dim }}>Under 24 hours, usually same-day</p>
+                    <p className="text-xs font-bold" style={{ color: C.dark }}>We reply within 24 hours</p>
                   </div>
                 </div>
               </div>
@@ -331,7 +322,7 @@ export default function Contact() {
                     Tell us what you&apos;re building.
                   </h2>
                   <p className="mt-1 text-sm" style={{ color: C.muted }}>
-                    The more specific, the better we can help. Brand-new project, ongoing campaign, working idea — all welcome. We respond to everything.
+                    Tell us who you want to reach and what you sell. A rough idea is fine.
                   </p>
                 </div>
 
@@ -359,7 +350,7 @@ export default function Contact() {
                           <span style={{ color: C.cyan }}>.</span>
                         </h3>
                         <p className="mt-3 text-sm max-w-xs mx-auto leading-relaxed" style={{ color: C.muted }}>
-                          Our team will review your message and get back to you within 24 hours.
+                          Thanks. A real person will read this and reply within 24 hours.
                         </p>
                         <button
                           onClick={() => {
@@ -381,6 +372,7 @@ export default function Contact() {
                         initial={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                       >
+                        <TrapField />
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                           <FormField
                             label="First Name" id="firstName" required
@@ -388,9 +380,9 @@ export default function Contact() {
                             placeholder="Jane"
                           />
                           <FormField
-                            label="Last Name" id="lastName" required
+                            label="Last Name" id="lastName"
                             value={formData.lastName} onChange={handleChange}
-                            placeholder="Doe"
+                            placeholder="Optional"
                           />
                         </div>
 
@@ -401,7 +393,7 @@ export default function Contact() {
                             placeholder="jane@company.com"
                           />
                           <FormField
-                            label="Company / Brand" id="company"
+                            label="Company, brand or creator name" id="company"
                             value={formData.company} onChange={handleChange}
                             placeholder="Optional"
                           />
@@ -435,6 +427,11 @@ export default function Contact() {
                               </svg>
                             </div>
                           </div>
+                          {formData.interest === JOIN_NETWORK && (
+                            <p className="mt-2 text-sm" style={{ color: C.muted }}>
+                              Ready to join? <Link href="/creator-network/apply" className="underline underline-offset-4" style={{ color: C.dark }}>Apply to the network</Link>.
+                            </p>
+                          )}
                         </div>
 
                         <div>

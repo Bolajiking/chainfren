@@ -9,3 +9,9 @@ test('contact API does not expose stored submissions through an unauthenticated 
 
   assert.doesNotMatch(source, /export\s+async\s+function\s+GET/)
 })
+
+test('contact API reports failure when a submission was saved nowhere', () => {
+  const source = readFileSync(routePath, 'utf8')
+
+  assert.match(source, /if \(!delivery\.delivered && !persisted\)[\s\S]*status: 502/)
+})

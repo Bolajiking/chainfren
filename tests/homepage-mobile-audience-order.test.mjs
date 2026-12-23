@@ -19,6 +19,6 @@ test('mobile places the audience card before What We Build', () => {
 test('audience cards use the shortened solution-stack copy', () => {
   assert.doesNotMatch(audience, /Growth OS, owned media, AI, and paid brand deals/)
   assert.doesNotMatch(audience, /Community, AI, owned media, and access to Africa’s biggest creators/)
-  assert.match(audience, /A solution stack to own the full value that your attention generates\./)
-  assert.match(audience, /Everything you need to build culture and convert it\./)
+  assert.match(audience, /Grow, sell and get paid directly, on channels that belong to you\./)
+  assert.match(audience, /Growth, media, community and AI in one stack\./)
 })

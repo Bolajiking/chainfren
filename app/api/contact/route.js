@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { promises as fs } from 'fs'
 import path from 'path'
 import { deliverToHubSpot } from './hubspot'
+import { spamReason } from '@/lib/form-guard.mjs'
 
 const DATA_FILE = path.join(process.cwd(), 'data', 'contact-submissions.json')
 
@@ -19,6 +20,17 @@ export async function POST(request) {
   try {
     const body = await request.json()
     const formType = body.formType || 'general'
+
+    // Refuse spam before it reaches HubSpot. Say so plainly, so a person caught
+    // by mistake can try again. Log the reason only, never the entry.
+    const blocked = spamReason(body)
+    if (blocked) {
+      console.warn('Form entry blocked:', String(formType).slice(0, 40), blocked)
+      return NextResponse.json(
+        { error: 'That didn’t go through. Please wait a few seconds and try again.' },
+        { status: 422 }
+      )
+    }
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8)
     const submittedAt = new Date().toISOString()
 
@@ -138,10 +150,10 @@ export async function POST(request) {
         submittedAt,
       }
     } else {
-      const { firstName, lastName, email, message } = body
-      if (!firstName || !lastName || !email || !message) {
+      const { firstName, email, message } = body
+      if (!firstName || !email || !message) {
         return NextResponse.json(
-          { error: 'First name, last name, email, and message are required.' },
+          { error: 'First name, email, and message are required.' },
           { status: 400 }
         )
       }
@@ -149,7 +161,7 @@ export async function POST(request) {
         id,
         formType,
         firstName: body.firstName,
-        lastName: body.lastName,
+        lastName: body.lastName || '',
         email: body.email,
         company: body.company || '',
         interest: body.interest || '',
@@ -164,16 +176,26 @@ export async function POST(request) {
     const delivery = await deliverToHubSpot(submission)
 
     // Best-effort local persistence. On serverless/read-only filesystems this
-    // will fail — that must never break the request, so it's isolated in its
-    // own try/catch. HubSpot is the source of truth once configured.
+    // fails, which is fine as long as HubSpot took the submission.
+    let persisted = false
     try {
       await ensureDataFile()
       const raw = await fs.readFile(DATA_FILE, 'utf-8')
       const submissions = JSON.parse(raw)
       submissions.push(submission)
       await fs.writeFile(DATA_FILE, JSON.stringify(submissions, null, 2), 'utf-8')
+      persisted = true
     } catch (fsErr) {
       console.warn('Local submission persistence skipped:', fsErr.message)
+    }
+
+    // Saved nowhere: tell the sender, so they never see a false confirmation.
+    if (!delivery.delivered && !persisted) {
+      console.error('Submission not saved:', formType, delivery.reason)
+      return NextResponse.json(
+        { error: 'That didn’t go through. Please try again in a few minutes.' },
+        { status: 502 }
+      )
     }
 
     return NextResponse.json(

@@ -1,5 +1,7 @@
 'use client'
+import { sendForm, TrapField } from './formGuard'
 import React, { forwardRef, useEffect, useRef, useState } from 'react'
+import SabiSignup from './SabiSignup'
 
 const FORM_LS_KEY = 'cf_agency_intake_v1'
 const FORM_TS_KEY = 'cf_agency_intake_ts_v1'
@@ -20,15 +22,15 @@ const SIZE_OPTIONS = [
   ['established','Established (50K – 500K)'],
   ['major',      'Major (500K+)'],
   ['multi',      'Multiple audiences across platforms'],
-  ['prelaunch',  'Pre-launch — no audience yet'],
+  ['prelaunch',  'Pre-launch, no audience yet'],
 ]
 const BUDGET_OPTIONS = [
-  ['under-5',  "Under $5K — let's start with an Audit"],
-  ['5-25',     '$5K – $25K — focused engagement'],
-  ['25-100',   '$25K – $100K — full Program'],
-  ['100-plus', '$100K+ — Program with extended scope'],
+  ['under-5',  "Under $5K, start with a diagnostic"],
+  ['5-25',     '$5K to $25K, one focused project'],
+  ['25-100',   '$25K to $100K, a full program'],
+  ['100-plus', '$100K+, a program with extended scope'],
   ['retainer', 'Ongoing retainer'],
-  ['unsure',   "Not sure yet — let's talk"],
+  ['unsure',   "Not sure yet, let's talk"],
 ]
 const TIMELINE_OPTIONS = [
   ['this-month', 'This month'],
@@ -119,11 +121,7 @@ export default function AgencyContactModal({ open, onClose, accent = DEFAULT_ACC
     }
     setSubmitting(true)
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ formType: 'agency-intake', ...data }),
-      })
+      const res = await sendForm({ formType: 'agency-intake', ...data })
       if (!res.ok) {
         const j = await res.json().catch(() => ({}))
         throw new Error(j.error || 'Submission failed.')
@@ -189,6 +187,7 @@ export default function AgencyContactModal({ open, onClose, accent = DEFAULT_ACC
           <ThankYou accent={accent} email={data.email} onClose={onClose} />
         ) : (
           <form onSubmit={onSubmit} noValidate>
+            <TrapField />
             <div style={{ marginBottom: 28 }}>
               <span style={{ fontSize: 11, fontWeight: 450, letterSpacing: '0.14em', textTransform: 'uppercase', color: accent }}>
                 Tell us what you&apos;re building
@@ -200,7 +199,7 @@ export default function AgencyContactModal({ open, onClose, accent = DEFAULT_ACC
                 Tell us what you&apos;re building.
               </h2>
               <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.7)', lineHeight: 1.5 }}>
-                60 seconds. Real conversation in 24 hours.
+                The form takes 60 seconds. A real person replies within 24 hours.
               </p>
               <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.45)', marginTop: 14, letterSpacing: '0.04em' }}>
                 Required fields marked with <span style={{ color: accent }}>*</span>
@@ -241,11 +240,11 @@ export default function AgencyContactModal({ open, onClose, accent = DEFAULT_ACC
             </FormField>
 
             <FormField id="url" label={<span style={{ color: 'rgba(255,255,255,0.85)' }}>Got a website or main social we should look at?</span>}>
-              <DarkInput value={data.url} onChange={(v) => set('url', v)} placeholder="URL or @handle — Instagram, X, YouTube, anywhere" />
+              <DarkInput value={data.url} onChange={(v) => set('url', v)} placeholder="URL or @handle on any platform" />
             </FormField>
 
             <FormField id="telegram" label={<span style={{ color: 'rgba(255,255,255,0.6)' }}>Telegram username <em style={{ fontStyle: 'normal', color: 'rgba(255,255,255,0.4)' }}>(optional)</em></span>}
-              helper="Optional — useful if you're Web3-native and that's where you actually communicate.">
+              helper="Optional. Useful if that's where you talk to people.">
               <DarkInput value={data.telegram} onChange={(v) => set('telegram', v)} placeholder="@yourhandle" />
             </FormField>
 
@@ -255,7 +254,7 @@ export default function AgencyContactModal({ open, onClose, accent = DEFAULT_ACC
             </FormField>
 
             <FormField id="source" label={<span style={{ color: 'rgba(255,255,255,0.85)' }}>How&apos;d you hear about Chainfren?</span>}>
-              <DarkInput value={data.source} onChange={(v) => set('source', v)} placeholder="Optional — but useful for us" />
+              <DarkInput value={data.source} onChange={(v) => set('source', v)} placeholder="Optional" />
             </FormField>
 
             {submitError && (
@@ -276,7 +275,7 @@ export default function AgencyContactModal({ open, onClose, accent = DEFAULT_ACC
                 {submitting ? 'Sending…' : <>Send <Arrow size={14} /></>}
               </button>
               <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', textAlign: 'center' }}>
-                We respond within 24 hours. Usually faster.
+                We reply within 24 hours.
               </p>
             </div>
 
@@ -368,7 +367,7 @@ function RadioGroup({ name, value, onChange, options, accent }) {
               style={{ position: 'absolute', opacity: 0, pointerEvents: 'none' }} />
             <span style={{ fontSize: 14.5, lineHeight: 1.45, color: 'rgba(255,255,255,0.92)' }}>
               {o.label}
-              {o.hint && <span style={{ color: 'rgba(255,255,255,0.5)', marginLeft: 6 }}>— {o.hint}</span>}
+              {o.hint && <span style={{ color: 'rgba(255,255,255,0.5)', marginLeft: 6 }}>({o.hint})</span>}
             </span>
           </label>
         )
@@ -378,8 +377,6 @@ function RadioGroup({ name, value, onChange, options, accent }) {
 }
 
 function ThankYou({ accent, email, onClose }) {
-  const [subEmail, setSubEmail] = useState(email || '')
-  const [subbed, setSubbed] = useState(false)
   return (
     <div style={{ padding: '8px 0' }}>
       <div style={{
@@ -394,37 +391,17 @@ function ThankYou({ accent, email, onClose }) {
         Thanks. We&apos;ve got it.
       </h2>
       <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.78)', lineHeight: 1.65, marginBottom: 16 }}>
-        A real human from the Chainfren team will reach out within 24 hours — usually much faster. We&apos;ll have read your form before we email you, so the first conversation can start where you actually are, not where the small talk would have taken us.
+        A real person from the Chainfren team will read your form and reply within 24 hours.
       </p>
-      <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.7)', lineHeight: 1.65, marginBottom: 24 }}>
-        While you wait — read <a href="/sabi" style={{ color: accent, textDecoration: 'underline' }}>Sabi</a>, Chainfren&apos;s media network. The work we do with creators and brands gets documented there.
-      </p>
-
       <div style={{
         marginTop: 14, padding: 20,
         background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.12)',
         borderRadius: 16,
       }}>
         <p style={{ fontSize: 13.5, color: 'rgba(255,255,255,0.78)', marginBottom: 12, lineHeight: 1.5 }}>
-          Want updates from the Chainfren team while you wait?
+          Want an email when Sabi, our media channel, has its first broadcast?
         </p>
-        {subbed ? (
-          <p style={{ fontSize: 14, color: accent, fontWeight: 420 }}>
-            Subscribed. Welcome to Sabi.
-          </p>
-        ) : (
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <input value={subEmail} onChange={(e) => setSubEmail(e.target.value)} placeholder="your@email.com"
-              style={{ ...inputBase, flex: '1 1 200px' }} />
-            <button onClick={() => setSubbed(true)} style={{
-              padding: '14px 22px', borderRadius: 14,
-              background: accent, color: '#08153C', border: 'none',
-              fontFamily: 'inherit', fontSize: 13, fontWeight: 450,
-              letterSpacing: '0.06em', textTransform: 'uppercase', cursor: 'pointer',
-              whiteSpace: 'nowrap',
-            }}>Subscribe to Sabi</button>
-          </div>
-        )}
+        <SabiSignup source="agency-modal-sabi" button="Join the list" initialEmail={email || ''} accent={accent} />
       </div>
 
       <div style={{ marginTop: 28 }}>

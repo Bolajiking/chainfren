@@ -6,7 +6,7 @@ import { ImageResponse } from 'next/server'
 // worth arguing with.
 
 export const runtime = 'edge'
-export const alt = 'About Chainfren — African creators have already won the attention. The next fight is ownership.'
+export const alt = 'About Chainfren — Creators have already won the attention. The next fight is ownership.'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -51,7 +51,7 @@ export default async function Image() {
               maxWidth: 960,
             }}
           >
-            African creators have already won the attention.
+            Creators have already won the attention.
           </div>
           <div
             style={{

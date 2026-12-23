@@ -58,6 +58,7 @@ export default function MobileHero() {
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 14,
+          flexWrap: 'wrap',
           width: '100%',
           marginTop: 14,
           marginBottom: 24,
@@ -97,15 +98,15 @@ export default function MobileHero() {
             border: `1.4px solid ${NAVY}`,
             color: '#FFFFFF',
             fontFamily: FONT,
-            fontSize: 10.5,
+            fontSize: 10,
             fontWeight: 600,
-            letterSpacing: '0.16em',
+            letterSpacing: '0.05em',
             textTransform: 'uppercase',
             whiteSpace: 'nowrap',
             textDecoration: 'none',
           }}
         >
-          <span>GET STARTED</span>
+          <span>Tell us what you&apos;re building</span>
           <ArrowGlyph color="#FFFFFF" size={9} />
         </Link>
       </div>
@@ -115,17 +116,18 @@ export default function MobileHero() {
           the last line per the hero-section design spec. */}
       <h1 className="cf-mh-headline">
         <span className="cf-mh-headline__line cf-mh-headline__line--a">Ownership</span>
-        <span className="cf-mh-headline__line cf-mh-headline__line--b">infrastructure for the</span>
-        <span className="cf-mh-headline__line cf-mh-headline__line--c">African creator economy.</span>
+        <span className="cf-mh-headline__line cf-mh-headline__line--b">and distribution</span>
+        <span className="cf-mh-headline__line cf-mh-headline__line--c">for creators</span>
+        <span className="cf-mh-headline__line cf-mh-headline__line--d">and brands.</span>
       </h1>
 
       {/* Subhead — per-line fit-to-column, matching the design spec
           line breaks for a clean rectangular text block. */}
       <div className="cf-mh-subhead">
-        <span className="cf-mh-subhead__line cf-mh-subhead__line--a">The platforms control your audience,</span>
-        <span className="cf-mh-subhead__line cf-mh-subhead__line--b">your data, and your revenue. Chainfren</span>
-        <span className="cf-mh-subhead__line cf-mh-subhead__line--c">is the infrastructure for the ones</span>
-        <span className="cf-mh-subhead__line cf-mh-subhead__line--d">ambitious enough to take it back.</span>
+        <span className="cf-mh-subhead__line cf-mh-subhead__line--a">The platforms control your reach,</span>
+        <span className="cf-mh-subhead__line cf-mh-subhead__line--b">your audience, and your revenue.</span>
+        <span className="cf-mh-subhead__line cf-mh-subhead__line--c">Chainfren builds the infrastructure</span>
+        <span className="cf-mh-subhead__line cf-mh-subhead__line--d">to make them <em>yours</em>.</span>
       </div>
     </section>
   )

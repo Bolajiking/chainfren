@@ -38,76 +38,76 @@ function Eyebrow({ children, color = CF.dark }) {
 
 // ── Content ─────────────────────────────────────────────────────────────
 const STATS = [
-  ['10×', 'Content velocity vs legacy'],
-  ['24/7', 'Always-on acquisition'],
-  ['Days', 'To first output, not weeks'],
+  ['4', 'Modules, switched on as you need them'],
+  ['Free', 'Diagnostic to start'],
+  ['2wk', 'Fixed-price Sprint'],
   ['1', 'Brand-locked model per client'],
 ]
 
 const TENSION = [
-  { icon: Users, title: 'You are the whole team', detail: 'Product, marketer, community manager, ops — all one person. That ceiling is why most creators and brands plateau.', bg: '#E6D9FF' },
-  { icon: Radio, title: 'Reach you rent', detail: 'Your attention lives on platforms you don’t own. Every post is taxed by an algorithm that can change overnight.', bg: '#D9ECFF' },
-  { icon: Target, title: 'Spend you can’t measure', detail: 'Marketing that can’t prove reach, brand lift, or sell-through. You’re flying blind and paying full price for it.', bg: '#FFE8CF' },
+  { icon: Users, title: 'You are the whole team', detail: 'Product, marketing, community and ops are all one person. That ceiling is why most creators and brands plateau.', bg: '#E6D9FF' },
+  { icon: Radio, title: 'Feeds that never stop', detail: 'Every platform wants a different format, every day. Miss a week and the algorithm moves on.', bg: '#D9ECFF' },
+  { icon: Target, title: 'Content you can’t measure', detail: 'Content goes out, the invoice comes in, and nobody can say which pieces worked.', bg: '#FFE8CF' },
 ]
 
 export const MODULES = [
   {
     icon: Sparkles, n: '01', name: 'AI Content Engine', tag: 'Always-on creative supply',
-    line: 'Endless on-brand assets at the speed culture moves — shoot-and-wait becomes generate-and-ship.',
+    line: 'A steady supply of on-brand content, without waiting on a shoot.',
     bg: ACCENT,
     points: [
       'Product & lifestyle visuals, UGC-style video ads, meme & culture content, campaign and packaging mockups',
-      'A brand-locked model per client, so every asset is unmistakably yours',
+      'A brand-locked model for each client, so the work looks like yours',
       'An always-on pipeline that repurposes one idea into weeks of posts, clips, and formats',
       'Localized variants across markets, languages, and dialects',
     ],
   },
   {
-    icon: Megaphone, n: '02', name: 'AI & Creator Distribution', tag: 'Automated reach',
-    line: 'Content pushed where attention lives — AI agents distributing on autopilot, plus the creator warm-graph, owned and earned under one roof.',
+    icon: Megaphone, n: '02', name: 'AI Distribution', tag: 'Automated reach',
+    line: 'Agents publish, schedule and cross-post inside the limits you approve. Owned AI personas and WhatsApp or Telegram activation extend your reach.',
     bg: CF.periwinkle,
     points: [
-      'AI distribution agents that publish, schedule, and cross-post across every channel — 24/7, no manual posting',
-      'The creator warm-graph, influencer seeding, and meme insertion',
+      'Agents that publish, schedule and cross-post within your rules',
+      'A route into the Creator Network when you want people as well',
       'WhatsApp / Telegram and community activation, native TikTok / IG / X pushes',
-      'Owned AI-influencer personas — distribution you control, not rent',
+      'AI personas made for your brand',
     ],
   },
   {
-    icon: Workflow, n: '03', name: 'Automation & Acquisition', tag: 'The conversion machine',
-    line: 'Turn reach into customers — 24/7 acquisition ops at a fraction of the headcount.',
+    icon: Workflow, n: '03', name: 'Automation', tag: 'The repeat work, handled',
+    line: 'Agents answer, sort and follow up, so fewer enquiries wait on a person.',
     bg: CF.mint,
     points: [
-      'AI-agent lead capture & nurture, WhatsApp commerce funnels, automated engagement',
-      'Retargeting, referral loops, and first-party data capture',
-      'Payments on local rails and stablecoins',
+      'Lead replies and follow-up, WhatsApp order flows, comment and message handling',
+      'Contact details saved to a list you keep, with consent',
+      'Stablecoin payments inside the flow',
     ],
   },
   {
-    icon: LineChart, n: '04', name: 'Intelligence & Measurement', tag: 'The proof and the moat',
-    line: 'One dashboard for everything that matters — finally, marketing you can measure.',
+    icon: LineChart, n: '04', name: 'Intelligence & Measurement', tag: 'The proof',
+    line: 'One dashboard shows what was published and how it performed.',
     bg: CF.lime,
     points: [
-      'Reach, brand lift, engagement velocity, CAC where trackable, sell-through signals',
-      'AI-driven optimization and always-on culture listening',
-      'Data compounds per client — the engine gets smarter over time',
+      'Reach, engagement and cost per asset, plus sales data when you share it',
+      'Trend tracking that feeds the next round of content',
+      'Results improve your own model, and stay with your account',
     ],
   },
 ]
 
 const MOAT = [
-  { icon: Fingerprint, title: 'A model that’s only yours', d: 'A brand-locked model trained on your world — every asset is on-brand by construction, not by luck.' },
-  { icon: Bot, title: 'Personas you own', d: 'Owned AI-influencer personas are distribution you control, not audience you rent from a platform.' },
-  { icon: Network, title: 'The creator graph', d: 'Real relationships with the people who move African culture. Content, most agencies have. Distribution through culture, they can’t copy.' },
-  { icon: Gauge, title: 'Intelligence that compounds', d: 'Every client makes the engine sharper. The data moat widens with each campaign — and so does your edge.' },
+  { icon: Fingerprint, title: 'A model that’s only yours', d: 'We train a brand-locked model on your voice, style and rules. You approve what ships.' },
+  { icon: Bot, title: 'Personas you own', d: 'AI personas made for your brand, and yours to keep.' },
+  { icon: Network, title: 'Creators when you need them', d: 'Some jobs need a person. We bring in vetted creators from our Creator Network when yours does.' },
+  { icon: Gauge, title: 'A model that keeps learning', d: 'Your model improves with every campaign you run. We do not use your data for another client without your consent.' },
 ]
 
 const STEPS = [
-  { n: '01', t: 'Audit', d: 'A free diagnostic. We watch how the work actually happens and find where time and money leak — before we touch a single tool.' },
-  { n: '02', t: 'Optimize', d: 'We cut the waste out of the workflow first — fifteen steps that only needed nine. Automating a bloated process just runs the bloat faster.' },
-  { n: '03', t: 'Automate', d: 'Only now do the agents come in — content, distribution, and acquisition running on the streamlined process, not the mess.' },
-  { n: '04', t: 'Measure', d: 'One dashboard for reach, brand lift, CAC where trackable, and sell-through. Marketing you can finally prove.' },
-  { n: '05', t: 'Compound', d: 'We optimize against the numbers. Your brand-locked model and owned data get sharper every month — the moat widens.' },
+  { n: '01', t: 'Audit', d: 'A free diagnostic. We watch how the work happens and find where time and money leak.' },
+  { n: '02', t: 'Optimize', d: 'We cut the steps nobody needs, and recommend tools you can buy before we build anything.' },
+  { n: '03', t: 'Automate', d: 'Agents take on content, publishing and follow-up, inside the limits you approve.' },
+  { n: '04', t: 'Measure', d: 'One dashboard shows what was published and how it performed.' },
+  { n: '05', t: 'Improve', d: 'We adjust against the numbers each month, and your model improves with them.' },
 ]
 
 // FAQ lives in solutionsContent.js so the rendered list and the FAQPage
@@ -119,21 +119,20 @@ const FAQS = SOLUTION_CONTENT['ai-agents'].faq
 // matches are marked as such.
 const COMPARE = [
   { f: 'Produces content for you', v: [true, true, true, true] },
-  { f: 'Distributes it, not just delivers it', v: [true, false, false, false] },
-  { f: 'Runs 24/7 without someone posting', v: [true, false, true, false] },
+  { f: 'Publishes it for you', v: [true, false, false, false] },
+  { f: 'Runs without someone posting by hand', v: [true, false, true, false] },
   { f: 'A model locked to your brand', v: [true, false, false, false] },
-  { f: 'Creator distribution network included', v: [true, false, false, false] },
-  { f: 'Reach, brand lift & sell-through measured', v: [true, false, false, true] },
+  { f: 'Connects to a vetted creator network', v: [true, false, false, false] },
+  { f: 'Performance reporting included', v: [true, true, false, true] },
   { f: 'Scales output without new headcount', v: [true, false, true, false] },
-  { f: 'Priced on outcome, not hours or seats', v: [true, false, false, false] },
   { f: 'Free diagnostic before you commit', v: [true, false, false, false] },
 ]
 
 const SEGMENTS = [
-  { icon: Mic, title: 'Creators & public figures', line: 'Publish like a team of five without hiring one — and stay recognisably yourself doing it.', bg: CF.lavender },
-  { icon: ShoppingCart, title: 'Consumer & FMCG brands', line: 'The most content-hungry category in Africa, served at the speed culture actually moves.', bg: CF.cyan },
-  { icon: Building2, title: 'Growing companies', line: 'Marketing that runs itself while your team does the work only people can do.', bg: CF.mint },
-  { icon: Users2, title: 'Communities & fan bases', line: 'Always-on moderation, onboarding and campaigns — in your voice, around the clock.', bg: CF.lime },
+  { icon: Mic, title: 'Creators & public figures', line: 'Publish like a team of five without hiring one, and stay recognisably yourself.', bg: CF.lavender },
+  { icon: ShoppingCart, title: 'Consumer & FMCG brands', line: 'Fresh content for every product, season and market.', bg: CF.cyan },
+  { icon: Building2, title: 'Growing companies', line: 'Agents carry the repeat work while your team does the work only people can do.', bg: CF.mint },
+  { icon: Users2, title: 'Communities & fan bases', line: 'Moderation, onboarding and campaigns in your voice.', bg: CF.lime },
 ]
 
 // ── Hero ────────────────────────────────────────────────────────────────
@@ -147,10 +146,10 @@ function Hero({ onSales, onEarly }) {
           <nav style={{ fontSize: 12, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.6)', marginBottom: 18 }}>
             <Link href="/products" style={{ color: 'inherit', textDecoration: 'none' }}>Solutions</Link>
             <span style={{ margin: '0 8px', opacity: 0.5 }}>›</span>
-            <span style={{ color: '#fff' }}>AI Agent Studio</span>
+            <span style={{ color: '#fff' }}>AI Studio</span>
           </nav>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 20 }}>
-            <Eyebrow color={ACCENT}>AI Agent Studio</Eyebrow>
+            <Eyebrow color={ACCENT}>AI Studio</Eyebrow>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '5px 12px', borderRadius: 9999, border: `1.5px solid ${ACCENT}`, color: ACCENT, fontSize: 10.5, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
               <Zap size={12} /> Early access
             </span>
@@ -161,7 +160,7 @@ function Hero({ onSales, onEarly }) {
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
             style={{ fontSize: 'clamp(16px, 1.9vw, 20px)', lineHeight: 1.55, color: 'rgba(255,255,255,0.82)', maxWidth: 640, marginTop: 24 }}>
-            We don’t just make content. We build the <strong style={{ color: '#fff' }}>machine that grows the brand</strong> — AI agents and automation that create, distribute, convert, and measure, running while you sleep.
+            AI Studio builds the <strong style={{ color: '#fff' }}>agents and content pipelines</strong> that raise your output without raising your headcount. They create, publish and report inside the limits you approve.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3, ease: EASE }} style={{ display: 'flex', gap: 12, marginTop: 32, flexWrap: 'wrap' }}>
             <button onClick={onSales} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '15px 30px', borderRadius: 9999, background: ACCENT, color: CF.dark, border: `2px solid ${ACCENT}`, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13.5, fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Book your free diagnostic <ArrowRight size={16} /></button>
@@ -174,7 +173,7 @@ function Hero({ onSales, onEarly }) {
         <motion.div className="ai-hero-art" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
           style={{ display: 'flex', justifyContent: 'center', position: 'relative' }}>
           <span style={{ position: 'absolute', width: '78%', aspectRatio: '1', borderRadius: '50%', background: `radial-gradient(circle, ${ACCENT_B}55, transparent 70%)`, filter: 'blur(12px)' }} />
-          <SolutionFrenAnimated id="ai-agents" color={ACCENT} sub={ACCENT_B} label="AI Agent Studio" style={{ width: 'min(360px, 60vw)', aspectRatio: '1', position: 'relative' }} />
+          <SolutionFrenAnimated id="ai-agents" color={ACCENT} sub={ACCENT_B} label="AI Studio" style={{ width: 'min(360px, 60vw)', aspectRatio: '1', position: 'relative' }} />
         </motion.div>
       </div>
     </section>
@@ -207,10 +206,10 @@ export default function AiAgentStudio() {
           <Reveal>
             <div style={{ ...cardBase, background: CF.white, padding: 'clamp(24px, 3vw, 40px)', marginTop: 8 }}>
               <p style={{ fontSize: 'clamp(1.6rem, 3.4vw, 2.6rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.16, color: CF.dark }}>
-                <span style={{ fontStyle: 'italic', color: ACCENT_B }}>AI-native growth engine</span> for creators, brands, and consumer companies.
+                <span style={{ fontStyle: 'italic', color: ACCENT_B }}>AI-native machine</span> for creators, brands, and consumer companies.
               </p>
               <p style={{ fontSize: 'clamp(13px, 1.4vw, 15.5px)', fontWeight: 500, letterSpacing: '0.01em', color: CF.muted, marginTop: 16, maxWidth: 900, lineHeight: 1.6 }}>
-                Grow reach, content, and revenue without growing headcount. Content, Distribution, Acquisition and Intelligence by AI agents at a speed and cost legacy agencies can’t match.
+                Make more, publish more and answer faster with the team you already have.
               </p>
             </div>
           </Reveal>
@@ -234,8 +233,8 @@ export default function AiAgentStudio() {
         <section style={{ maxWidth: 1480, margin: '0 auto', padding: '64px 16px 0' }}>
           <Reveal><div style={{ maxWidth: 800, margin: '0 auto', textAlign: 'center', marginBottom: 40 }}>
             <Eyebrow color={CF.coral}>The tension</Eyebrow>
-            <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Growth shouldn’t depend on you doing everything.</h2>
-            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Most creators and brands hit the same three walls. Every one of them is a job an engine can do better than a person.</p>
+            <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Your output shouldn’t depend on you doing everything.</h2>
+            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Most creators and brands hit the same three walls. Agents can carry much of that work.</p>
           </div></Reveal>
           <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
             {TENSION.map((p, i) => {
@@ -251,15 +250,15 @@ export default function AiAgentStudio() {
               )
             })}
           </div>
-          <Reveal delay={0.2}><p style={{ textAlign: 'center', fontSize: 20, fontWeight: 600, color: CF.dark, marginTop: 40 }}>There’s a better way to grow. <span style={{ color: ACCENT_B }}>We built the machine.</span></p></Reveal>
+          <Reveal delay={0.2}><p style={{ textAlign: 'center', fontSize: 20, fontWeight: 600, color: CF.dark, marginTop: 40 }}>There’s a better way to work. <span style={{ color: ACCENT_B }}>We built the machine.</span></p></Reveal>
         </section>
 
         {/* The engine — four modules */}
         <section id="engine" style={{ maxWidth: 1480, margin: '0 auto', padding: '64px 16px 0', scrollMarginTop: 140 }}>
           <Reveal><div style={{ maxWidth: 760, marginBottom: 40 }}>
-            <Eyebrow color={CF.indigo}>The engine</Eyebrow>
+            <Eyebrow color={CF.indigo}>The machine</Eyebrow>
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>One machine. Four modules.</h2>
-            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>We don’t automate a broken process — we audit and cut the waste first, then this one system runs on what’s left. Sold as how much of it you switch on. Content in, customers out.</p>
+            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Start with the module that removes the most work, and switch on the others when you need them.</p>
           </div></Reveal>
           <div className="ai-modules" style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(2, 1fr)' }}>
             {MODULES.map((m, i) => {
@@ -319,7 +318,7 @@ export default function AiAgentStudio() {
           </Reveal>
           <Reveal delay={0.12}>
             <p style={{ textAlign: 'center', marginTop: 14, fontSize: 12, color: CF.muted, maxWidth: 720, marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.5 }}>
-              Compared by category rather than by brand — the Studio replaces a way of working, not one tool. Where an alternative genuinely matches, we mark it: this is a comparison, not a sales pitch.
+              Compared by category, on what each option typically offers. Individual providers differ. Where an alternative matches, we mark it.
             </p>
           </Reveal>
           <Reveal delay={0.15}><div style={{ textAlign: 'center', marginTop: 28 }}>
@@ -339,13 +338,13 @@ export default function AiAgentStudio() {
                   Culture in. <span style={{ fontStyle: 'italic', color: ACCENT }}>Distribution out.</span>
                 </h2>
                 <p style={{ fontSize: 16.5, color: 'rgba(255,255,255,0.82)', lineHeight: 1.6, maxWidth: 620, marginBottom: 20 }}>
-                  FMCG is the most content-hungry, always-on category in Africa — and a brand game to its core. That’s exactly where AI-native distribution is a 10× on cost and speed. Finally, always-on marketing that’s measurable, at a fraction of what legacy agencies charge.
+                  Consumer brands need fresh content for every product, season and market. AI Studio keeps that supply moving, on brand, in the languages your customers speak.
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 26 }}>
                   {[
-                    'Reach, brand lift, share of voice, and sell-through — measured, not guessed',
-                    'The creator warm-graph: distribution through culture, not just content',
-                    'Currency-native rails — settle in stablecoins across pan-African B2B',
+                    'Reach and engagement in one report, with sales data when you share it',
+                    'Creators from our network, when you want people as well as machines',
+                    'Stablecoin settlement across borders, if you want it',
                   ].map((b) => (
                     <div key={b} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
                       <span style={{ width: 20, height: 20, borderRadius: '50%', background: ACCENT, border: `2px solid ${ACCENT}`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2 }}><Check size={12} color={CF.dark} /></span>
@@ -353,7 +352,7 @@ export default function AiAgentStudio() {
                     </div>
                   ))}
                 </div>
-                <button onClick={openSales} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '14px 28px', borderRadius: 9999, background: ACCENT, color: CF.dark, border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>Grow your brand <ArrowRight size={15} /></button>
+                <button onClick={openSales} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '14px 28px', borderRadius: 9999, background: ACCENT, color: CF.dark, border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>Tell us what you&apos;re building <ArrowRight size={15} /></button>
               </div>
               <div className="ai-hero-art" style={{ display: 'flex', justifyContent: 'center', position: 'relative' }}>
                 <span style={{ position: 'absolute', width: '76%', aspectRatio: '1', borderRadius: '50%', background: `radial-gradient(circle, ${ACCENT}44, transparent 70%)`, filter: 'blur(14px)' }} />
@@ -368,7 +367,7 @@ export default function AiAgentStudio() {
           <Reveal><div style={{ maxWidth: 780, margin: '0 auto', textAlign: 'center', marginBottom: 40 }}>
             <Eyebrow color={CF.indigo}>The ladder</Eyebrow>
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>One system. Switch on as much as you need.</h2>
-            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Start free — a diagnostic that earns the Sprint, and a Sprint that earns the full engine. Pricing is a subscription base plus performance upside — never hourly, never pure project.</p>
+            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Start with a free diagnostic. Then choose a fixed-price Sprint or a monthly plan. We never charge by the hour.</p>
           </div></Reveal>
           <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', alignItems: 'stretch' }}>
             {TIERS.map((t, i) => {
@@ -379,7 +378,6 @@ export default function AiAgentStudio() {
                     backgroundImage: hero ? `radial-gradient(80% 60% at 85% 8%, ${ACCENT_B}44, transparent 60%)` : 'none' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
                       <Eyebrow color={hero ? ACCENT : 'rgba(8,21,60,0.55)'}>{t.kind}</Eyebrow>
-                      {hero && <span style={{ padding: '3px 10px', borderRadius: 9999, background: ACCENT, color: CF.dark, fontSize: 9.5, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>Most run this</span>}
                       {t.free && <span style={{ padding: '3px 10px', borderRadius: 9999, background: CF.mint, color: CF.dark, fontSize: 9.5, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>No cost</span>}
                     </div>
                     <h3 style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', fontWeight: 600, letterSpacing: '-0.02em', color: hero ? '#fff' : CF.dark, marginBottom: 10 }}>{t.name}</h3>
@@ -399,7 +397,7 @@ export default function AiAgentStudio() {
             })}
           </div>
           <Reveal delay={0.2}><div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 22, color: CF.muted, fontSize: 13.5 }}>
-            <Coins size={15} /> Stablecoin settlement available — the pan-African option.
+            <Coins size={15} /> Stablecoin settlement is available.
           </div></Reveal>
         </section>
 
@@ -408,7 +406,7 @@ export default function AiAgentStudio() {
           <Reveal><div style={{ maxWidth: 760, marginBottom: 40 }}>
             <Eyebrow color={CF.indigo}>How we work</Eyebrow>
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>We audit before we automate.</h2>
-            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Audit → Optimize → Automate. Cut the waste before you speed it up — the discipline that makes the engine pay.</p>
+            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Automating a bloated process makes the bloat run faster. So we cut the waste first.</p>
           </div></Reveal>
           <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
             {STEPS.map((s, i) => (
@@ -426,9 +424,9 @@ export default function AiAgentStudio() {
         {/* The moat */}
         <section style={{ maxWidth: 1480, margin: '0 auto', padding: '64px 16px 0' }}>
           <Reveal><div style={{ maxWidth: 780, margin: '0 auto', textAlign: 'center', marginBottom: 40 }}>
-            <Eyebrow color={CF.indigo}>Why it’s defensible</Eyebrow>
-            <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>A studio makes assets. We own the outcome.</h2>
-            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Content, any agency can promise. Four things make this engine hard to copy — and worth the premium.</p>
+            <Eyebrow color={CF.indigo}>Why AI Studio</Eyebrow>
+            <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Built around your brand.</h2>
+            <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Four things you get that a general AI tool does not give you.</p>
           </div></Reveal>
           <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
             {MOAT.map((m, i) => {
@@ -475,7 +473,7 @@ export default function AiAgentStudio() {
             <div style={{ ...cardBase, background: ACCENT, padding: 'clamp(32px, 5vw, 56px)', textAlign: 'center' }}>
               <Eyebrow color={CF.dark}>Building in the open</Eyebrow>
               <p style={{ fontSize: 'clamp(1.2rem, 2.6vw, 1.75rem)', fontWeight: 500, letterSpacing: '-0.01em', lineHeight: 1.3, color: CF.dark, marginTop: 14, maxWidth: 760, marginLeft: 'auto', marginRight: 'auto' }}>
-                Early access — the first cohort is onboarding now. When we have real numbers, we&apos;ll publish them. No invented ones.
+                Early access, open to first clients. When we have real numbers, we&apos;ll publish them. No invented ones.
               </p>
             </div>
           </Reveal>
@@ -518,14 +516,13 @@ export default function AiAgentStudio() {
               backgroundImage: `radial-gradient(ellipse at 80% 20%, ${ACCENT_B}55, transparent 60%), radial-gradient(ellipse at 20% 100%, ${ACCENT}30, transparent 60%)` }}>
               <Eyebrow color={ACCENT}>Ready when you are</Eyebrow>
               <h2 style={{ fontSize: 'clamp(2.25rem, 6vw, 5rem)', fontWeight: 500, lineHeight: 0.98, letterSpacing: '-0.03em', margin: '20px 0 28px', maxWidth: 1000 }}>
-                Build the machine that <span style={{ fontStyle: 'italic', color: ACCENT }}>grows it.</span>
+                Ready to raise your <span style={{ fontStyle: 'italic', color: ACCENT }}>output?</span>
               </h2>
               <p style={{ fontSize: 17, lineHeight: 1.6, color: 'rgba(255,255,255,0.82)', maxWidth: 680, marginBottom: 36 }}>
-                Start with a free diagnostic — a no-lose audit that leaves you with one high-leverage fix. From there, a two-week Sprint or the full engine. The form takes 60 seconds; if we’re not the right team, we’ll point you to who is.
+                Start with a free diagnostic. The form takes 60 seconds. If we’re not the right team, we’ll point you to who is.
               </p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <button onClick={openSales} style={{ padding: '16px 32px', borderRadius: 9999, background: ACCENT, border: 'none', color: CF.dark, fontFamily: 'inherit', fontSize: 14, fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 10 }}>Book your free diagnostic <ArrowRight size={16} /></button>
-                <a href="mailto:hello@chainfren.com" style={{ padding: '16px 32px', borderRadius: 9999, background: 'transparent', border: '2px solid #fff', color: '#fff', fontFamily: 'inherit', fontSize: 14, fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 10 }}>hello@chainfren.com</a>
               </div>
             </div>
           </Reveal>
@@ -534,7 +531,7 @@ export default function AiAgentStudio() {
         <SiteFooter />
       </main>
 
-      <SolutionLeadModal open={modal.open} variant={modal.variant} solution="ai-agents" solutionName="AI Agent Studio" accent={ACCENT} onClose={() => setModal((m) => ({ ...m, open: false }))} />
+      <SolutionLeadModal open={modal.open} variant={modal.variant} solution="ai-agents" solutionName="AI Studio" accent={ACCENT} onClose={() => setModal((m) => ({ ...m, open: false }))} />
     </div>
   )
 }

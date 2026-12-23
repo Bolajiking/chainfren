@@ -18,7 +18,7 @@ export const SITE = {
   url: 'https://www.chainfren.com',
   name: 'Chainfren',
   legalName: 'Chainfren',
-  email: 'hello@chainfren.com',
+  // No public email until the domain has a mailbox. Forms are the way in.
   locality: 'Lagos',
   country: 'NG',
   founded: '2025',
@@ -27,7 +27,7 @@ export const SITE = {
   // most likely to lift when asked "what is Chainfren?" — it leads with the
   // category, names the audience, and states the differentiator.
   description:
-    'Chainfren is a distribution-first company working to help Africans keep more control of the identity, relationships, participation, and value created around their attention. Its public work includes creators, brands, and audiences.',
+    'Chainfren builds ownership and distribution infrastructure for creators and brands. Its solutions help them grow their reach, own their audience, and earn directly, instead of renting all three from platforms. It is based in Lagos and works worldwide.',
   sameAs: [
     'https://x.com/chainfren',
     'https://www.linkedin.com/company/chainfren',
@@ -49,7 +49,6 @@ export const organizationSchema = {
   logo: { '@type': 'ImageObject', url: SITE.logo },
   image: SITE.logo,
   description: SITE.description,
-  email: SITE.email,
   foundingDate: SITE.founded,
   address: {
     '@type': 'PostalAddress',
@@ -74,7 +73,7 @@ export const organizationSchema = {
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'sales',
-    email: SITE.email,
+    url: `${SITE.url}/contact`,
     areaServed: ['NG', 'Africa', 'Worldwide'],
     availableLanguage: ['en'],
   },

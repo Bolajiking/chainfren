@@ -62,13 +62,12 @@ export default async function sitemap() {
     ...personaEntries,
     url('/about', { priority: 0.9, changeFrequency: 'monthly' }),
     ...thesisEntries,
-    url('/solutions', { priority: 0.8, changeFrequency: 'monthly' }),
     url('/creator-network', { priority: 0.8, changeFrequency: 'monthly' }),
     url('/creator-network/apply', { priority: 0.6, changeFrequency: 'monthly' }),
     url('/sabi', { priority: 0.7, changeFrequency: 'weekly' }),
     url('/blog', { priority: 0.8, changeFrequency: 'weekly' }),
     ...blogEntries,
     url('/contact', { priority: 0.7, changeFrequency: 'yearly' }),
-    url('/products/media-launchpad/demo', { priority: 0.6, changeFrequency: 'monthly' }),
+    url('/products/owned-channels/demo', { priority: 0.6, changeFrequency: 'monthly' }),
   ]
 }

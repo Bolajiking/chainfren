@@ -1,4 +1,4 @@
-// Shared data for the AI Agent Studio solution page. Plain module (no
+// Shared data for the AI Studio solution page. Plain module (no
 // 'use client') so the server component in page.jsx can read it for JSON-LD
 // while the client component renders it. Keeps schema and UI in lockstep.
 
@@ -9,31 +9,31 @@
 export const TIERS = [
   {
     name: 'The Diagnostic', kind: 'Free · start here', flagship: false, free: true,
-    line: 'A free audit of where your growth actually leaks — content, distribution, acquisition, and the busywork in between. You leave with one high-leverage fix, whether or not we work together.',
+    line: 'A free audit of where your time goes across content, publishing and follow-up. You leave with one fix, whether or not we work together.',
     points: [
-      'A live walkthrough of how the work really happens',
+      'A live walkthrough of how the work happens today',
       'The five-signal waste scan: tabs, copy-paste, waiting, rework, handoffs',
-      'One fix you can use immediately — no build required',
+      'One fix you can use straight away',
     ],
     cta: 'Book your free diagnostic', variant: 'sales',
   },
   {
-    name: 'The Sprint', kind: 'Land offer', flagship: false,
-    line: 'A fixed-price, two-week proof. We audit the workflow, prescribe what to fix — off-the-shelf where it exists, we don’t build what you can buy — and ship one working automation with a measurement snapshot.',
-    points: ['Audit → Optimize → Automate on your highest-leverage workflow', 'A prescription of the right tools — bought or built', 'One automation live + a measurement snapshot'],
+    name: 'The Sprint', kind: 'Fixed price · two weeks', flagship: false,
+    line: 'We take one workflow, cut the waste and ship one working automation. If a tool you can buy does the job, we recommend it.',
+    points: ['One workflow, chosen with you', 'A written list of the right tools', 'One automation live, with a before-and-after measurement'],
     cta: 'Start with a Sprint', variant: 'sales',
   },
   {
-    name: 'Engine', kind: 'Core · flagship', flagship: true,
-    line: 'The always-on machine — Content, Distribution, and Acquisition, operated with you, month over month.',
-    points: ['Modules 01–03, operated with you', 'Monthly subscription base plus performance upside', 'The flagship engine most brands run on'],
+    name: 'Studio Engine', kind: 'Monthly', flagship: true,
+    line: 'Content, distribution and automation, operated with you every month.',
+    points: ['Modules 01, 02 and 03', 'A monthly subscription, with a performance fee only where we agree one', 'Your approval on what ships'],
     cta: 'Tell us what you\'re building', variant: 'sales',
   },
   {
-    name: 'Growth Partner', kind: 'Premium · the build', flagship: false,
-    line: 'Everything in the Engine, plus the bespoke build — a brand-locked model that’s only yours, owned AI personas, and the first-party data and context layer that compounds. Context is the moat.',
-    points: ['All four modules + strategy', 'A brand-locked model + your owned context layer', 'Performance- or equity-linked partnership'],
-    cta: 'Become a partner', variant: 'sales',
+    name: 'Studio Partner', kind: 'Premium · the build', flagship: false,
+    line: 'Everything in the Studio Engine, plus a custom build. You get a brand-locked model, AI personas and a data layer that belong to you.',
+    points: ['All four modules, plus strategy', 'A custom model and data layer you keep', 'Terms can be linked to performance or equity'],
+    cta: 'Tell us what you\'re building', variant: 'sales',
   },
 ]
 

@@ -28,7 +28,7 @@ function Hero() {
           Built for <span style={{ fontStyle: 'italic', background: `linear-gradient(110deg, ${CF.dark} 40%, ${CF.accent} 60%, ${CF.dark} 80%)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>who you are.</span>
         </h1>
         <p style={{ fontSize: 19, color: CF.muted, lineHeight: 1.55, maxWidth: 680, marginTop: 22 }}>
-          Same products, packaged for your world — self-serve if you want the keys, done-with-you if you want the crew, and a creator network when you need the people. The whole Chainfren stack — Media Launchpad, Creator Growth OS, Community Engine, and AI Agent Studio. Pick your side.
+          Same products, packaged for your world — self-serve if you want the keys, done-with-you if you want the crew, and a creator network when you need the people. The whole Chainfren stack — Growth Engine, Owned Channels, Community, and AI Studio. Pick your side.
         </p>
       </div>
     </section>
@@ -116,7 +116,6 @@ function ClosingCTA() {
         </p>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <button onClick={openContact} style={{ padding: '16px 32px', borderRadius: 9999, background: CF.ctaGrad, border: '2px solid transparent', color: CF.primary, fontFamily: 'inherit', fontSize: 14, fontWeight: 450, letterSpacing: '0.06em', textTransform: 'uppercase', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 10 }}>Tell us what you’re building <Arrow /></button>
-          <a href="mailto:hello@chainfren.com" style={{ padding: '16px 32px', borderRadius: 9999, background: 'transparent', border: '2px solid #fff', color: '#fff', fontFamily: 'inherit', fontSize: 14, fontWeight: 450, letterSpacing: '0.06em', textTransform: 'uppercase', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 10 }}>hello@chainfren.com</a>
         </div>
       </div>
     </section>

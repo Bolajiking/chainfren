@@ -5,8 +5,8 @@ import {
 } from '../../content/chainfren-thesis/public-config.mjs'
 
 const PUBLIC_ABOUT_OFFERING_IDS = [
-  'media-launchpad',
   'creator-growth-os',
+  'media-launchpad',
   'community-engine',
   'ai-agent-studio',
   'creator-network',
@@ -27,9 +27,9 @@ const ABOUT_OFFERINGS = PUBLIC_ABOUT_OFFERING_IDS.map((id) => {
   }
 
   return {
-    name: id === 'media-launchpad' ? 'Media Launchpad (TiVi)' : record.label,
+    name: id === 'media-launchpad' ? 'Owned Channels (TiVi)' : record.label,
     line: id === 'sabi'
-      ? "Chainfren's home for broadcasts and publications on blockchains, AI, and the technologies unlocking the African economy."
+      ? "The home we are building for broadcasts and publications on blockchains, AI, and the technologies unlocking the African economy."
       : record.description,
     href: id === 'star-factor' ? 'https://starfactor.xyz' : record.href,
   }
@@ -37,17 +37,17 @@ const ABOUT_OFFERINGS = PUBLIC_ABOUT_OFFERING_IDS.map((id) => {
 
 export const ABOUT = {
   meta: {
-    title: 'About Chainfren: Ownership Infrastructure for the African Creator Economy',
-    description: 'Chainfren is a distribution-first company building products that help Africans own the value their attention generates on the internet.',
+    title: 'About Chainfren: Ownership and Distribution Infrastructure',
+    description: 'Chainfren builds ownership and distribution infrastructure for creators and brands. Read what we believe, what we build, and how to work with us.',
   },
   hero: {
     eyebrow: 'About Chainfren',
-    h1: ['African creators have already won the attention. The next fight is ', 'ownership', '.'],
-    sub: 'Chainfren is a distribution-first company built to enable Africans to own the full value their attention generates on the internet. We build for creators, brands, and their audiences.',
+    h1: ['Creators have already won the attention. The next fight is ', 'ownership', '.'],
+    sub: 'Chainfren is a distribution-first company. We build the infrastructure that helps creators, brands, and communities grow their reach and own their audience and revenue, instead of renting them from platforms.',
     meta: [
       ['Founded', '2025'],
       ['Based in', 'Lagos, Nigeria'],
-      ['Building for', 'Africa and worldwide'],
+      ['Building for', 'Creators and brands worldwide'],
     ],
   },
   argument: {
@@ -72,20 +72,20 @@ export const ABOUT = {
         n: '03',
         t: 'The unlock',
         lead: 'Open rails make another model possible.',
-        body: 'Open rails, enabled by blockchain technology where it is useful, can support direct payments, portable identity, and participation beyond one company. The work is to turn those capabilities into products people can use.',
+        body: 'Open rails, enabled by blockchain technology where it is useful, can support direct payments and participation beyond one company. The work is to turn those capabilities into products people can use.',
       },
       {
         n: '04',
         t: 'The thesis',
         lead: 'Africans should own the value their attention creates.',
-        body: 'Chainfren works where attention becomes a relationship and that relationship can produce durable value. We build so Africans can keep what they create and still have the freedom to leave.',
+        body: 'Chainfren works where attention becomes a relationship and that relationship can produce durable value. We start with Africa because we live the problem here, and we build for creators and brands everywhere.',
       },
     ],
   },
   build: {
     eyebrow: 'What we build',
-    title: 'Products for the part after attention.',
-    intro: 'We turn what we learn from culture and distribution into products people can use.',
+    title: 'Four solutions and the network behind them.',
+    intro: 'We help people earn attention, then keep the relationship it starts.',
     items: ABOUT_OFFERINGS,
   },
   join: {
@@ -100,7 +100,7 @@ export const ABOUT = {
       },
       {
         who: 'Brands',
-        line: 'Reach culture through products and distribution built for participation.',
+        line: 'Build culture people own. Go direct to the people who buy from you.',
         ...PUBLIC_CTAS.brands,
       },
       {

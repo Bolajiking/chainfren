@@ -128,7 +128,7 @@ const assertGroupedProductRenderer = (source) => {
   assert.doesNotMatch(source, /PUBLIC_PRODUCT_MATURITY\.map/)
   assert.doesNotMatch(source, /DistributionLoop|ValuePath/)
   assert.doesNotMatch(source, /Media Launchpad|flagship|live core|currently being built|not currently available/i)
-  assert.doesNotMatch(source, /TiVi|Star Factor|Sabi|Creator Network|Creator Growth OS|Community Engine|AI Agent Studio|Indy/i)
+  assert.doesNotMatch(source, /TiVi|Star Factor|Sabi|Creator Network|Creator Growth OS|Growth Engine|Owned Channels|Community Engine|AI Agent Studio|AI Studio|Indy/i)
 }
 
 const assertNoHardCodedMaturity = (source) => {
@@ -198,7 +198,7 @@ const assertPublicHorizon = (source) => {
   assert.doesNotMatch(source, /Indy\s*<MaturityBadge|Indy\s+Directional/i)
   assert.match(source, /participation[^.]*durable value[^.]*trading screen/i)
   assert.match(source, /Africans[^.]*distribute[^.]*own[^.]*earn/i)
-  assert.match(source, /open rails built by Africans for Africans/i)
+  assert.match(source, /rails built from Africa and open to anyone/i)
   assert.match(source, /<RoadmapHorizons\s*\/>/)
 }
 
@@ -311,14 +311,14 @@ test('the short read stands alone as the complete five-minute thesis', () => {
   assert.match(shortRead, /attract, build dependence, then extract/i)
   assert.match(shortRead, /open rails enabled by blockchain/i)
   assert.match(shortRead, /not a trading screen/i)
-  assertNames(shortRead, ['Africans', 'TiVi', 'Star Factor', 'Sabi', 'Creator Network', 'Creator Growth OS', 'Community Engine', 'AI Agent Studio', 'Indy'])
+  assertNames(shortRead, ['Africans', 'TiVi', 'Star Factor', 'Sabi', 'Creator Network', 'Growth Engine', 'Owned Channels', 'Community', 'AI Studio', 'Indy'])
 })
 
 test('the short read states public product roles and maturity accurately', () => {
-  assert.match(shortRead, /Live:[\s\S]{0,360}TiVi[\s\S]{0,360}Creator Growth OS[\s\S]{0,360}Creator Network/i)
+  assert.match(shortRead, /Live:[\s\S]{0,120}Creator Network[\s\S]{0,120}Early access:/i)
   assert.doesNotMatch(shortRead, /Media Launchpad|flagship|live core/i)
   assertStarFactorBuildingStatus(shortRead)
-  assert.match(shortRead, /Early access:[\s\S]{0,240}Community Engine[\s\S]{0,240}AI Agent Studio/i)
+  assert.match(shortRead, /Early access:[\s\S]{0,360}Growth Engine[\s\S]{0,360}Owned Channels[\s\S]{0,360}TiVi[\s\S]{0,360}Community[\s\S]{0,360}AI Studio/i)
   assert.match(shortRead, /Building:[\s\S]{0,240}Star Factor[\s\S]{0,240}Sabi/i)
   assert.match(shortRead, /Roadmap:[\s\S]{0,180}Indy[\s\S]{0,180}Directional/i)
   assertPublicCompanyScope(shortRead)
@@ -336,8 +336,8 @@ test('the product thesis renders the public product groups instead of one flat m
 
 test('the canonical product groups define the exact rendered product order', () => {
   assert.deepEqual(PUBLIC_PRODUCT_GROUPS.map(({ id, itemIds }) => ({ id, itemIds })), [
-    { id: 'live', itemIds: ['media-launchpad', 'creator-growth-os', 'creator-network'] },
-    { id: 'early-access', itemIds: ['community-engine', 'ai-agent-studio'] },
+    { id: 'live', itemIds: ['creator-network'] },
+    { id: 'early-access', itemIds: ['creator-growth-os', 'media-launchpad', 'community-engine', 'ai-agent-studio'] },
     { id: 'building', itemIds: ['star-factor', 'sabi'] },
     { id: 'roadmap', itemIds: ['indy'] },
   ])
@@ -348,11 +348,11 @@ test('the canonical product groups define the exact rendered product order', () 
     group.itemIds.map((itemId) => productLookup.get(itemId)?.label)
   ))
   assert.deepEqual(renderedLabels, [
-    'TiVi',
-    'Creator Growth OS',
     'Creator Network',
-    'Community Engine',
-    'AI Agent Studio',
+    'Growth Engine',
+    'Owned Channels',
+    'Community',
+    'AI Studio',
     'Star Factor',
     'Sabi',
     'Indy',
@@ -361,12 +361,12 @@ test('the canonical product groups define the exact rendered product order', () 
 
 test('the product thesis states each product role and maturity without overstating availability', () => {
   assert.deepEqual(proseBlocks(chapters.products).slice(0, 2), [
-    'We build for the part after attention. A creator, a brand, or a community needs a way to keep the relationship that brought people together. That can mean a clearer way to reach people, a useful place to gather, or a product that makes participation feel worth returning to.',
-    'Our products and solutions are the practical layer. They let us turn what we learn from culture and distribution into tools people can use.',
+    'We help people earn attention, then keep the relationship it starts. A creator, a brand, or a community needs a way to reach people and a way to stay close to them. That can mean a clearer way to reach people, a useful place to gather, or a product that makes participation feel worth returning to.',
+    'Our solutions are the practical layer. They let us turn what we learn from culture and distribution into tools people can use.',
   ])
-  assert.doesNotMatch(proseBlocks(chapters.products).join(' '), /TiVi|Star Factor|Sabi|Creator Network|Creator Growth OS|Community Engine|AI Agent Studio|Indy/i)
+  assert.doesNotMatch(proseBlocks(chapters.products).join(' '), /TiVi|Star Factor|Sabi|Creator Network|Creator Growth OS|Growth Engine|Owned Channels|Community Engine|AI Agent Studio|AI Studio|Indy/i)
   assert.doesNotMatch(chapters.products, /Media Launchpad|flagship|live core|currently being built|not currently available/i)
-  assert.doesNotMatch(chapters.products, /TiVi|Star Factor|Sabi|Creator Network|Creator Growth OS|Community Engine|AI Agent Studio|Indy/i)
+  assert.doesNotMatch(chapters.products, /TiVi|Star Factor|Sabi|Creator Network|Creator Growth OS|Growth Engine|Owned Channels|Community Engine|AI Agent Studio|AI Studio|Indy/i)
   assertNoHardCodedMaturity(chapters.products)
 })
 
@@ -376,7 +376,7 @@ test('the ownership test begins with African context and keeps control practical
 
 test('the public horizon separates present building, roadmap direction, and company ambition', () => {
   assertPublicHorizon(chapters.horizon)
-  assert.match(chapters.horizon, /open rails built by Africans for Africans/i)
+  assert.match(chapters.horizon, /rails built from Africa and open to anyone/i)
 })
 
 test('the closing chapter gives all participants one shared invitation', () => {
@@ -546,7 +546,7 @@ test('the horizon helper rejects missing ambitions and collapsed horizons', () =
     'distribute',
     'own',
     'earn',
-    'open rails built by Africans for Africans',
+    'rails built from Africa and open to anyone',
   ]
   for (const idea of requiredIdeas) {
     assert.throws(() => assertPublicHorizon(removeIdea(chapters.horizon, idea)), { name: 'AssertionError' })

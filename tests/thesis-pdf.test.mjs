@@ -120,7 +120,7 @@ test('owned readiness does not treat an HTTP-ready endpoint as owned without the
 })
 
 test('released checksums match the canonical source inputs and PDF artifact', () => {
-  const checksum = source('public/downloads/chainfren-thesis-2026.2.sha256')
+  const checksum = source('public/downloads/chainfren-thesis-2026.3.sha256')
   const sourceMatch = checksum.match(/^Source SHA-256:\s*([a-f0-9]{64})$/m)
   const pdfMatch = checksum.match(/^PDF SHA-256:\s*([a-f0-9]{64})$/m)
   assert.ok(sourceMatch, 'checksum includes a labeled source hash')
@@ -137,7 +137,7 @@ test('released checksums match the canonical source inputs and PDF artifact', ()
   assert.equal(hash.digest('hex'), sourceMatch[1])
   const generated = source('content/chainfren-thesis/generated-content-hash.mjs')
   assert.match(generated, new RegExp(`THESIS_CONTENT_HASH = ['\"]${sourceMatch[1]}['\"]`))
-  assert.equal(createHash('sha256').update(readFileSync(new URL('public/downloads/chainfren-thesis-2026.2.pdf', root))).digest('hex'), pdfMatch[1])
+  assert.equal(createHash('sha256').update(readFileSync(new URL('public/downloads/chainfren-thesis-2026.3.pdf', root))).digest('hex'), pdfMatch[1])
   assert.ok(statSync(new URL('public/downloads/chainfren-thesis-2026.1.pdf', root)).isFile())
   assert.ok(statSync(new URL('public/downloads/chainfren-thesis-2026.1.sha256', root)).isFile())
 })
@@ -152,7 +152,7 @@ test('site metadata uses the generated thesis content hash', () => {
   assert.match(print, /THESIS_CONTENT_VERSION/)
   assert.match(print, /THESIS_CONTENT_HASH/)
   assert.match(download, /THESIS_CONTENT_HASH/)
-  assert.match(config, /THESIS_CONTENT_VERSION = '2026\.2'/)
+  assert.match(config, /THESIS_CONTENT_VERSION = '2026\.3'/)
 })
 
 test('all current release surfaces derive their version from canonical config', () => {
@@ -166,7 +166,7 @@ test('all current release surfaces derive their version from canonical config', 
   ]) {
     const text = source(path)
     assert.match(text, /THESIS_CONTENT_VERSION/, `${path} imports or uses canonical version`)
-    assert.doesNotMatch(text, /['"`]2026\.2['"`]/, `${path} has no independent active-version literal`)
+    assert.doesNotMatch(text, /['"`]2026\.3['"`]/, `${path} has no independent active-version literal`)
   }
 })
 
@@ -208,7 +208,7 @@ test('the current PDF is exported as a tagged accessible document', () => {
   const generator = source('scripts/generate-thesis-pdf.mjs')
   assert.match(generator, /tagged:\s*true/)
 
-  const pdfPath = new URL('public/downloads/chainfren-thesis-2026.2.pdf', root)
+  const pdfPath = new URL('public/downloads/chainfren-thesis-2026.3.pdf', root)
   const info = spawnSync('pdfinfo', [pdfPath.pathname], { encoding: 'utf8' })
   assert.equal(info.status, 0, info.stderr || 'pdfinfo must inspect the current artifact')
   assert.match(info.stdout, /^Tagged:\s+yes$/m)

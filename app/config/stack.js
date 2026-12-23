@@ -4,7 +4,7 @@
 // Nav mega-menus, the mobile overlay, the footer, the homepage slider, and
 // the solution landing pages all read from this file. Adding a solution, a
 // vertical, or flipping a stage badge is a one-line edit here; every surface
-// updates. (Media Launchpad Buildout §5.2 — the living-nav pattern.)
+// updates. (Owned Channels Buildout §5.2 — the living-nav pattern.)
 // ─────────────────────────────────────────────────────────────────────────
 
 export const CF = {
@@ -42,13 +42,32 @@ export const STAGE = {
 // only the public `url` slugs moved under /products.
 export const PRODUCTS = [
   {
-    key: 'media-launchpad',
+    key: 'growth-engine',
     n: '01',
-    name: 'Media Launchpad',
+    name: 'Growth Engine',
+    nickname: null,
+    outcome: 'Go direct to your audience.',
+    emphasis: 'audience',
+    url: '/products/growth-engine',
+    accent: CF.periwinkle,
+    accentB: CF.cyan,
+    pose: 'stride',
+    stage: 'early-access',
+    stageDetail: 'Early access',
+    flagship: false,
+    audience: 'Creators · public figures · artists and labels · brands',
+    builtOn: { name: 'TiVi', line: 'Distribution, clipping, UGC, audience capture and direct sales.', href: '/products/growth-engine' },
+    hideBuiltOn: true,
+    primaryCta: 'sales',
+  },
+  {
+    key: 'media-launchpad',
+    n: '02',
+    name: 'Owned Channels',
     nickname: 'TiVi',
     outcome: 'Launch the media presence you own.',
     emphasis: 'own',
-    url: '/products/media-launchpad',
+    url: '/products/owned-channels',
     accent: CF.cyan,
     accentB: CF.periwinkle,
     pose: 'reach',
@@ -56,69 +75,52 @@ export const PRODUCTS = [
     stageDetail: 'Now in Early Access',
     flagship: true,
     audience: 'Creators · public figures · communities · institutions',
-    builtOn: { name: 'TiVi', line: 'Your Netflix. Your Twitch. Your YouTube — owned.', href: '/products/media-launchpad' },
+    builtOn: { name: 'TiVi', line: 'Your Netflix. Your Twitch. Your YouTube — owned.', href: '/products/owned-channels' },
     primaryCta: 'demo',
     children: [
-      { name: 'Sports & Leagues', slug: 'sports', url: '/products/media-launchpad/sports' },
-      { name: 'Churches & Ministries', slug: 'churches', url: '/products/media-launchpad/churches' },
-      { name: 'Events & Concerts', slug: 'events', url: '/products/media-launchpad/events' },
-      { name: 'Film & Cinema', slug: 'film', url: '/products/media-launchpad/film' },
-      { name: 'Music & Artists', slug: 'music', url: '/products/media-launchpad/music' },
-      { name: 'Content Creators', slug: 'creators', url: '/products/media-launchpad/creators' },
+      { name: 'Sports & Leagues', slug: 'sports', url: '/products/owned-channels/sports' },
+      { name: 'Churches & Ministries', slug: 'churches', url: '/products/owned-channels/churches' },
+      { name: 'Events & Concerts', slug: 'events', url: '/products/owned-channels/events' },
+      { name: 'Film & Cinema', slug: 'film', url: '/products/owned-channels/film' },
+      { name: 'Music & Artists', slug: 'music', url: '/products/owned-channels/music' },
+      { name: 'Content Creators', slug: 'creators', url: '/products/owned-channels/creators' },
     ],
-  },
-  {
-    key: 'creator-growth-os',
-    n: '02',
-    name: 'Creator Growth OS',
-    nickname: null,
-    outcome: 'Turn influence into a business you keep.',
-    emphasis: 'keep',
-    url: '/products/creator-growth-os',
-    accent: CF.periwinkle,
-    accentB: CF.cyan,
-    pose: 'stride',
-    stage: 'live-core',
-    stageDetail: 'Live',
-    flagship: false,
-    audience: 'Creators · public figures · creator-founders · creator-led brands',
-    primaryCta: 'sales',
   },
   {
     key: 'community-loyalty',
     n: '03',
-    name: 'Community Engine',
+    name: 'Community',
     nickname: null,
     outcome: 'Turn your audience into owners.',
     emphasis: 'owners',
-    url: '/products/community-engine',
+    url: '/products/community',
     accent: CF.mint,
     accentB: CF.lime,
     pose: 'squad',
     // Stage corrected 30 Jul 2026 (operator call). It carried "Live core / Live"
     // against no evidenced implementation and a frozen build — the framework's
-    // own repo review names "Community Engine operating actuals" as a standing
+    // own repo review names "Community operating actuals" as a standing
     // evidence gap. Early access is the honest label while the offer is a
     // pilot-first, done-with-you engagement.
     stage: 'early-access',
-    stageDetail: 'Early access — pilot cohort forming',
+    stageDetail: 'Early access, open to a first pilot',
     flagship: false,
     audience: 'Communities · institutions · fan bases · cultural & consumer brands',
     // Comeownity sub-brand retired (decision 13 Jul); the "Built on Comeownity"
     // band stays hidden — the page now answers "what does it run on?" with the
     // delivery menu (content.where) instead of a borrowed dependency.
-    builtOn: { name: 'Chainfren community infrastructure', line: 'Membership, loyalty, and fan economics — your owned community layer.', href: '/products/community-engine' },
+    builtOn: { name: 'Chainfren community infrastructure', line: 'Membership, loyalty, and fan economics — your owned community layer.', href: '/products/community' },
     hideBuiltOn: true,
     primaryCta: 'sales',
   },
   {
     key: 'ai-agents',
     n: '04',
-    name: 'AI Agent Studio',
+    name: 'AI Studio',
     nickname: null,
     outcome: 'Scale your presence, not your overhead.',
     emphasis: 'overhead',
-    url: '/products/ai-agent-studio',
+    url: '/products/ai-studio',
     accent: CF.lavender,
     accentB: CF.electric,
     pose: 'echo',
@@ -126,7 +128,7 @@ export const PRODUCTS = [
     stageDetail: 'Early access',
     flagship: false,
     audience: 'Creators · brands · communities scaling output without scaling headcount',
-    builtOn: { name: "Chainfren's proven agent work", line: 'The AI layer that powers every other product.', href: '/products/ai-agent-studio' },
+    builtOn: { name: "Chainfren's proven agent work", line: 'The AI layer that powers every other product.', href: '/products/ai-studio' },
     // The "Built on Chainfren infrastructure" band is self-referential for this
     // solution (it built on itself) — hidden on the page while builtOn data
     // stays intact for the hero's secondary-CTA logic.
@@ -139,7 +141,28 @@ export const PRODUCTS = [
 // through the Products rename with zero behavioural change.
 export const SOLUTIONS = PRODUCTS
 
-export const productByKey = (key) => PRODUCTS.find((p) => p.key === key)
+// The self-serve door of Owned Channels. It has its own page but is not a fifth
+// solution, so it stays out of PRODUCTS and every menu.
+export const TVIN_DOOR = {
+    key: 'creator-growth-os',
+    n: '02',
+    name: 'Owned Channels · self-serve',
+    nickname: null,
+    outcome: 'Turn influence into a business you keep.',
+    emphasis: 'keep',
+    url: '/products/growth-engine',
+    accent: CF.periwinkle,
+    accentB: CF.cyan,
+    pose: 'stride',
+    stage: 'live-core',
+    stageDetail: 'Early access',
+    flagship: false,
+    audience: 'Creators · public figures · creator-founders · creator-led brands',
+    builtOn: { name: 'TiVi', line: 'Your link-in-bio, but you actually own it. The self-serve door.', href: '/products/growth-engine' },
+    primaryCta: 'sales',
+  }
+
+export const productByKey = (key) => PRODUCTS.find((p) => p.key === key) || (key === TVIN_DOOR.key ? TVIN_DOOR : undefined)
 // Backwards-compatible name kept for the Product page components and friends.
 export const solutionByKey = productByKey
 
@@ -159,7 +182,7 @@ export const SOLUTION_PERSONAS = [
     tag: 'Solution',
     blurb: 'Own your audience, keep your money, and build the business the platforms wouldn’t let you build.',
     // Ordered by what a creator reaches for first.
-    productKeys: ['creator-growth-os', 'media-launchpad', 'ai-agents', 'community-loyalty'],
+    productKeys: ['growth-engine', 'media-launchpad', 'ai-agents', 'community-loyalty'],
   },
   {
     key: 'brands',
@@ -168,8 +191,8 @@ export const SOLUTION_PERSONAS = [
     frenVariant: 'brands',
     accent: CF.cyan,
     tag: 'Solution',
-    blurb: 'Build culture people own — community that compounds, AI that scales, media you control, and the creators who move it.',
-    productKeys: ['community-loyalty', 'ai-agents', 'media-launchpad'],
+    blurb: 'Build culture people own. Go direct to the people who buy from you.',
+    productKeys: ['growth-engine', 'ai-agents', 'media-launchpad', 'community-loyalty'],
   },
 ]
 
@@ -180,10 +203,18 @@ export const personaStack = (persona) =>
 
 // Featured cards per menu (Solutions Pages Spec §5.1).
 export const FEATURED = {
+  growthEngine: {
+    tag: 'Featured',
+    name: 'Growth Engine',
+    line: 'Distribute, amplify, and sell directly to your audience, starting on the platforms you use now.',
+    cta: 'Explore Growth Engine',
+    href: '/products/growth-engine',
+    img: '/3d.png',
+  },
   creatorNetwork: {
     tag: 'Featured',
     name: 'Creator Network',
-    line: "Africa's biggest creators, matched to the biggest brands in crypto. Curated, vetted, paid onchain.",
+    line: "Creators matched to brands that fit them, with deep roots in Africa and reach beyond it. Curated, vetted, paid onchain.",
     cta: 'Explore the network',
     href: '/creator-network',
     img: '/3d.png',
@@ -191,9 +222,9 @@ export const FEATURED = {
   // Star Factor's coming-soon notice — relocated from the old Products menu into
   // Solutions. Opens the shared NotifyModal (no dedicated page yet).
   starFactor: {
-    tag: 'Coming Soon',
+    tag: 'In development',
     name: 'Star Factor',
-    line: "Africa's first onchain reality entertainment platform. Be first to know when it drops.",
+    line: "A reality entertainment platform from Lagos, now in development.",
     cta: 'Get notified',
     action: 'notify',
     notifySource: 'nav-star-factor',
@@ -221,8 +252,6 @@ export const FOOTER_COLUMNS = [
     heading: 'Media',
     links: [
       ['Blog', '/blog'],
-      ['Videos', '/sabi#videos'],
-      ['Broadcast', '/sabi#broadcasts'],
       ['Sabi', '/sabi'],
     ],
   },

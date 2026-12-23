@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import SiteHeader, { DEFAULT_CTA } from '../../../components/SiteHeader'
 import { client } from '@/app/contentful/contentful'
+import { archiveLabel } from '@/lib/blog-archive.mjs'
 import ContentfulImage from '@/app/components/utils/ContentfulImage'
 import Richtext from '@/app/components/utils/Richtext'
 import ReadMoreSection from './ReadMoreSection'
@@ -52,6 +53,7 @@ const Page = async ({ params }) => {
   const words = countWords(content)
   const readMin = Math.max(1, Math.round(words / 220))
   const publishedAt = formatDate(blogPost.sys?.createdAt)
+  const archive = archiveLabel(blogPost.sys?.createdAt)
 
   // Article schema. `wordCount` and `timeRequired` are the fields that let an
   // engine judge depth before fetching; `isPartOf` and `publisher` bind the
@@ -104,6 +106,8 @@ const Page = async ({ params }) => {
           <span className="cf-article__chip">Sabi · The Playbook</span>
           <h1 className="cf-article__title">{title}</h1>
           <div className="cf-article__meta">
+            {archive && <span>{archive}</span>}
+            {archive && <span className="cf-article__dot" aria-hidden="true">·</span>}
             {publishedAt && <span>{publishedAt}</span>}
             {publishedAt && <span className="cf-article__dot" aria-hidden="true">·</span>}
             <span>{readMin} min read</span>

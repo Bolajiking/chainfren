@@ -19,7 +19,7 @@ const homeSchema = [
     '@type': 'WebPage',
     '@id': `${SITE.url}/#webpage`,
     url: SITE.url,
-    name: 'Chainfren — Ownership Infrastructure for the African Creator Economy',
+    name: 'Chainfren: Ownership and Distribution Infrastructure for Creators and Brands',
     description: SITE.description,
     isPartOf: { '@id': ID.website },
     about: { '@id': ID.org },
