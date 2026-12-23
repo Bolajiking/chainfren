@@ -82,7 +82,7 @@ export const PRODUCTS = [
     stageDetail: 'Powered by TVinBio — live',
     flagship: false,
     audience: 'Creators · public figures · creator-founders · creator-led brands',
-    builtOn: { name: 'TVinBio', line: 'Your link-in-bio, but you actually own it.', href: 'https://tvin.bio/', external: true, cta: 'Try TVinBio' },
+    builtOn: { name: 'TVinBio', line: 'Your link-in-bio, but you actually own it.', href: '/products/creator-growth-os' },
     primaryCta: 'sales',
   },
   {
