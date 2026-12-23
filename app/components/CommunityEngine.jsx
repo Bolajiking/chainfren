@@ -128,10 +128,10 @@ export default function CommunityEngine() {
   const openAccess = () => setModal({ open: true, variant: 'access' })
 
   return (
-    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif' }}>
+    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif' }}>
       <style dangerouslySetInnerHTML={{ __html: `
         .ce-card-hover { transition: transform 300ms cubic-bezier(0.22,1,0.36,1); }
-        .ce-card-hover:hover { transform: translateY(-4px); }
+        @media (hover: hover) and (pointer: fine) { .ce-card-hover:hover { transform: translateY(-4px); } }
         @media (max-width: 860px){ .ce-hero { grid-template-columns: 1fr !important; } .ce-hero-art { order: -1; } }
         @media (max-width: 760px){ .ce-faq { grid-template-columns: 1fr !important; } }
         @media (max-width: 560px){ .ce-stats { grid-template-columns: repeat(2, 1fr) !important; } .ce-stats > div:nth-child(3) { border-left: none !important; } }
@@ -177,7 +177,7 @@ export default function CommunityEngine() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>An audience with a group chat isn’t a community.</h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Followers watch. Members belong. Owners build. Most brands stop at the first one and wonder why nobody stays.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' }}>
             {TENSION.map((t, i) => {
               const Icon = t.icon
               return (
@@ -201,7 +201,7 @@ export default function CommunityEngine() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Everything you need to run an owned community.</h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>We design your pilot from these six parts, and scope the ones your community needs first.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
             {FEATURES.map((f, i) => {
               const Icon = f.icon
               return (
@@ -265,7 +265,7 @@ export default function CommunityEngine() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Designed, built, and handed <span style={{ fontStyle: 'italic', color: '#7FA83A' }}>over.</span></h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16, maxWidth: 700 }}>We build it and run it with you, then give you the keys. We plan for an agent to carry the routine work, such as moderation, onboarding and common questions. People keep the judgment calls.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))' }}>
             {STEPS.map((s, i) => (
               <Reveal key={s.n} delay={i * 0.06}>
                 <div className="ce-card-hover" style={{ ...cardBase, background: CF.white, padding: '26px 24px', height: '100%' }}>
@@ -285,7 +285,7 @@ export default function CommunityEngine() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Anyone with people worth keeping.</h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>The mechanics work the same way, crypto-native or not.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))' }}>
             {SEGMENTS.map((s, i) => {
               const Icon = s.icon
               return (

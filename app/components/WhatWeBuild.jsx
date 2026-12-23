@@ -320,7 +320,7 @@ export default function WhatWeBuild({ className = '', autoplay = true, autoplayM
       ref={cardRef}
       tabIndex={-1}
       className={'wwb-card relative w-full border-[2px] border-dark-blue rounded-[26px] px-6 py-6 md:px-7 md:py-7 xl:max-[1439px]:px-5 flex flex-col gap-4 text-dark-blue overflow-hidden md:h-[600px] ' + className}
-      style={{ background: current.bg }}
+      style={{ background: current.bg, touchAction: 'pan-y pinch-zoom' }}
       onMouseEnter={() => setPause(true)}
       onMouseLeave={() => setPause(false)}
       onTouchStart={onTouchStart}

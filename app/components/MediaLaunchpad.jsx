@@ -115,10 +115,10 @@ export default function MediaLaunchpad() {
   const openEarly = () => setModal({ open: true, variant: 'access' })
 
   return (
-    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif' }}>
+    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif' }}>
       <style dangerouslySetInnerHTML={{ __html: `
         .ml-card-hover { transition: transform 300ms cubic-bezier(0.22,1,0.36,1); }
-        .ml-card-hover:hover { transform: translateY(-4px); }
+        @media (hover: hover) and (pointer: fine) { .ml-card-hover:hover { transform: translateY(-4px); } }
         @media (max-width: 860px){ .ml-hero { grid-template-columns: 1fr !important; } .ml-hero-art { order: -1; } }
         @media (max-width: 760px){ .ml-faq { grid-template-columns: 1fr !important; } .ml-get { grid-template-columns: 1fr !important; } }
         @media (max-width: 560px){ .ml-stats { grid-template-columns: repeat(2, 1fr) !important; } .ml-stats > div:nth-child(3) { border-left: none !important; } }
@@ -164,7 +164,7 @@ export default function MediaLaunchpad() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Stop renting your audience from algorithms.</h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Creators and brands pour years into building audiences on platforms that don’t belong to them. One algorithm or policy change can cut them off.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' }}>
             {PROBLEMS.map((p, i) => (
               <Reveal key={p.label} delay={i * 0.08}>
                 <div className="ml-card-hover" style={{ ...cardBase, background: p.bg, padding: '30px 28px', height: '100%' }}>
@@ -185,7 +185,7 @@ export default function MediaLaunchpad() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Everything you need to own your channel.</h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Streaming, storefront, audience data, and direct payments in one place.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
             {FEATURES.map((f, i) => {
               const Icon = f.icon
               return (
@@ -248,7 +248,7 @@ export default function MediaLaunchpad() {
             <Eyebrow color={CF.muted}>Two ways to launch</Eyebrow>
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Launch it yourself, or launch it <span style={{ fontStyle: 'italic', color: ACCENT }}>with</span> us.</h2>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))' }}>
             <Reveal>
               <div style={{ ...cardBase, background: CF.white, padding: 'clamp(28px, 4vw, 40px)', height: '100%', display: 'flex', flexDirection: 'column' }}>
                 <Eyebrow color={CF.indigo}>Self-serve · TiVi</Eyebrow>
@@ -281,7 +281,7 @@ export default function MediaLaunchpad() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>One platform. Every vertical.</h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>From solo creators to sports leagues to megachurches, TiVi gives any organization a branded streaming channel without the enterprise price tag.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
             {VERTICALS.map((v, i) => {
               const Icon = v.icon
               return (
@@ -416,7 +416,7 @@ function InlineEarlyAccess() {
           <p style={{ fontSize: 13.5, color: CF.dim, marginBottom: 18 }}>Be among the first to launch your own channel.</p>
           <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <TrapField />
-            <input required type="email" placeholder="Email address" value={data.email} onChange={(e) => setData((d) => ({ ...d, email: e.target.value }))} style={inp} />
+            <input required type="email" autoComplete="email" placeholder="Email address" value={data.email} onChange={(e) => setData((d) => ({ ...d, email: e.target.value }))} style={inp} />
             <input placeholder="Channel / brand name" value={data.channel} onChange={(e) => setData((d) => ({ ...d, channel: e.target.value }))} style={inp} />
             <select value={data.vertical} onChange={(e) => setData((d) => ({ ...d, vertical: e.target.value }))} style={{ ...inp, appearance: 'none', cursor: 'pointer', color: data.vertical ? CF.dark : CF.dim }}>
               <option value="">Vertical (optional)</option>

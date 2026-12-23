@@ -6,6 +6,8 @@ module.exports = {
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './content/**/*.{md,mdx}',
   ],
+  // hover: styles apply only on devices that can hover, so they never stick after a tap.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors:{
@@ -17,8 +19,8 @@ module.exports = {
         'white':'#FFFFFF',
       },
       fontFamily:{
-        sans:['"Inter Display"', 'Inter', 'sans-serif'],
-        fontspring:['"Inter Display"', 'Inter', 'sans-serif'],
+        sans:['"Inter Display"', 'Inter', 'Inter Fallback', 'sans-serif'],
+        fontspring:['"Inter Display"', 'Inter', 'Inter Fallback', 'sans-serif'],
         serif:['var(--HKGrotesk)']
       },
       fontSize:{

@@ -187,10 +187,10 @@ export default function AiAgentStudio() {
   const openEarly = () => setModal({ open: true, variant: 'access' })
 
   return (
-    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif' }}>
+    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif' }}>
       <style dangerouslySetInnerHTML={{ __html: `
         .ai-card-hover { transition: transform 300ms cubic-bezier(0.22,1,0.36,1); }
-        .ai-card-hover:hover { transform: translateY(-4px); }
+        @media (hover: hover) and (pointer: fine) { .ai-card-hover:hover { transform: translateY(-4px); } }
         @media (max-width: 860px){ .ai-hero { grid-template-columns: 1fr !important; } .ai-hero-art { order: -1; } }
         @media (max-width: 760px){ .ai-faq { grid-template-columns: 1fr !important; } .ai-get { grid-template-columns: 1fr !important; } .ai-modules { grid-template-columns: 1fr !important; } }
         @media (max-width: 560px){ .ai-stats { grid-template-columns: repeat(2, 1fr) !important; } .ai-stats > div:nth-child(3){ border-left: none !important; } }
@@ -236,7 +236,7 @@ export default function AiAgentStudio() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Your output shouldn’t depend on you doing everything.</h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Most creators and brands hit the same three walls. Agents can carry much of that work.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' }}>
             {TENSION.map((p, i) => {
               const Icon = p.icon
               return (
@@ -370,7 +370,7 @@ export default function AiAgentStudio() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>One system. Switch on as much as you need.</h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Start with a free diagnostic. Then choose a fixed-price Sprint or a monthly plan. We never charge by the hour.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', alignItems: 'stretch' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', alignItems: 'stretch' }}>
             {TIERS.map((t, i) => {
               const hero = t.flagship
               return (
@@ -409,7 +409,7 @@ export default function AiAgentStudio() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>We audit before we automate.</h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Automating a bloated process makes the bloat run faster. So we cut the waste first.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))' }}>
             {STEPS.map((s, i) => (
               <Reveal key={s.n} delay={i * 0.06}>
                 <div className="ai-card-hover" style={{ ...cardBase, background: CF.white, padding: '26px 24px', height: '100%' }}>
@@ -429,7 +429,7 @@ export default function AiAgentStudio() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Built around your brand.</h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Four things you get that a general AI tool does not give you.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))' }}>
             {MOAT.map((m, i) => {
               const Icon = m.icon
               return (
@@ -452,7 +452,7 @@ export default function AiAgentStudio() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Built for anyone outnumbered by their own output.</h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>If the work is growing faster than the team, this is the gap it closes.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))' }}>
             {SEGMENTS.map((sg, i) => {
               const Icon = sg.icon
               return (

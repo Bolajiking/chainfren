@@ -105,7 +105,7 @@ export default function CreatorNetworkBrandModal({ open, onClose, accent = '#5AC
         padding: 'clamp(0px, 4vw, 56px) clamp(0px, 4vw, 32px)',
         overflowY: 'auto',
         animation: 'cnbm-fade-in 240ms cubic-bezier(0.22,1,0.36,1)',
-        fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif',
+        fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif',
       }}
     >
       <style jsx global>{`

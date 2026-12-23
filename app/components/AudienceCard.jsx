@@ -85,7 +85,7 @@ export default function AudienceCard() {
   return (
     <div
       className="border-[2px] border-dark-blue rounded-[26px] px-4 py-5 md:px-7 md:py-7 relative overflow-hidden h-[529px] flex flex-col"
-      style={{ backgroundColor: s.bg, color: s.fg, transition: reduce ? 'none' : `background-color 560ms ${EO}, color 560ms ${EO}`, fontFamily: 'inherit' }}
+      style={{ backgroundColor: s.bg, color: s.fg, transition: reduce ? 'none' : `background-color 560ms ${EO}, color 560ms ${EO}`, fontFamily: 'inherit', touchAction: 'pan-y pinch-zoom' }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -109,11 +109,15 @@ export default function AudienceCard() {
         </div>
       </div>
 
-      {/* Copy — headline (italic emphasis) → promise → offer line */}
-      <div className="relative z-10" style={{ marginTop: 14 }}>
-        <h2 style={{ fontSize: 26, lineHeight: 1.06, letterSpacing: '-0.028em', fontWeight: 500, margin: 0 }}>{s.headline}</h2>
-        <p style={{ fontSize: 14.5, lineHeight: 1.32, margin: '11px 0 0', opacity: 0.92, letterSpacing: '-0.006em' }}>{s.promise}</p>
-        <p style={{ fontSize: 12.5, lineHeight: 1.45, margin: '9px 0 0', opacity: 0.7 }}>{s.offer}</p>
+      {/* Copy: both sides share one grid cell, so the taller one sets the height and flipping moves nothing below. */}
+      <div className="relative z-10 grid" style={{ marginTop: 14 }}>
+        {SIDES.map((o, i) => (
+          <div key={o.key} aria-hidden={i !== side} style={{ gridArea: '1 / 1', visibility: i === side ? 'visible' : 'hidden' }}>
+            <h2 style={{ fontSize: 26, lineHeight: 1.06, letterSpacing: '-0.028em', fontWeight: 500, margin: 0 }}>{o.headline}</h2>
+            <p style={{ fontSize: 14.5, lineHeight: 1.32, margin: '11px 0 0', opacity: 0.92, letterSpacing: '-0.006em' }}>{o.promise}</p>
+            <p style={{ fontSize: 12.5, lineHeight: 1.45, margin: '9px 0 0', opacity: 0.7 }}>{o.offer}</p>
+          </div>
+        ))}
       </div>
 
       {/* Fren stage — remounts on flip to replay the arrival choreography */}

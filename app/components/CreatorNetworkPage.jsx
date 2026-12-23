@@ -137,8 +137,7 @@ function PillBtn({ children, dark, light, onClick, href, style = {} }) {
 
 /* ───────────────────────── Section 1 — Hero ───────────────────────── */
 
-function Hero({ onHire, heroRef, bucket, reducedMotion }) {
-  const isMobile = bucket === 'mobile'
+function Hero({ onHire, heroRef, reducedMotion }) {
   return (
     <section ref={heroRef} style={{ position: 'relative', background: CF.navy, overflow: 'hidden', padding: 'clamp(56px,8vw,96px) 24px clamp(72px,9vw,120px)' }}>
       <img
@@ -152,7 +151,7 @@ function Hero({ onHire, heroRef, bucket, reducedMotion }) {
           willChange: 'transform',
         }}
       />
-      <div style={{ maxWidth: 1220, margin: '0 auto', position: 'relative', zIndex: 2, display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.3fr 1fr', gap: 32, alignItems: 'center' }}>
+      <div className="cf-cn-hero-grid" style={{ maxWidth: 1220, margin: '0 auto', position: 'relative', zIndex: 2, display: 'grid', gap: 32, alignItems: 'center' }}>
         <div>
           <Reveal>
             <span style={{ display: 'inline-flex', alignItems: 'center', height: 30, padding: '0 16px', borderRadius: 9999, border: '1.5px solid rgba(255,255,255,0.35)', color: CF.white, fontSize: 11, fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase' }}>
@@ -176,8 +175,8 @@ function Hero({ onHire, heroRef, bucket, reducedMotion }) {
             </div>
           </Reveal>
         </div>
-        <Reveal delay={0.2} y={0} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 280 }}>
-          <Fren pose="handshake" colorA={CF.cyan} colorB={CF.mint} sw={20} size={isMobile ? 220 : 320} />
+        <Reveal delay={0.2} y={0} className="cf-cn-hero-fren" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 280 }}>
+          <Fren pose="handshake" colorA={CF.cyan} colorB={CF.mint} sw={20} size={320} />
         </Reveal>
       </div>
     </section>
@@ -651,8 +650,13 @@ export default function CreatorNetworkPage() {
   }, [hireOpen])
 
   return (
-    <div style={{ background: CF.white, fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif' }}>
+    <div style={{ background: CF.white, fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif' }}>
       <style jsx global>{`
+        .cf-cn-hero-grid { grid-template-columns: 1.3fr 1fr; }
+        @media (max-width: 700px) {
+          .cf-cn-hero-grid { grid-template-columns: minmax(0, 1fr); }
+          .cf-cn-hero-fren svg { width: 220px; height: 220px; }
+        }
         @keyframes cf-cn-drift { 0%,100% { transform: translate(0,0) rotate(-8deg); } 50% { transform: translate(-14px,14px) rotate(-4deg); } }
         @keyframes cf-cn-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         @media (prefers-reduced-motion: reduce) {

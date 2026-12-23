@@ -41,7 +41,7 @@ export default function AboutPage() {
   const [preH1, emH1, postH1] = ABOUT.hero.h1
 
   return (
-    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif' }}>
+    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif' }}>
       <style dangerouslySetInnerHTML={{ __html: `
         @keyframes ab-in { from { opacity: 0; transform: translate3d(0, 20px, 0); } to { opacity: 1; transform: none; } }
         .ab-enter { animation: ab-in 0.75s cubic-bezier(0.22,1,0.36,1) both; animation-delay: var(--d, 0s); }
@@ -136,7 +136,7 @@ export default function AboutPage() {
 
         <section data-about-section="build" id="what-we-build" className="ab-sec" style={{ maxWidth: 1480, margin: '0 auto', padding: '76px 16px 0', scrollMarginTop: 130 }}>
           <SectionHead eyebrow={ABOUT.build.eyebrow} title={ABOUT.build.title} intro={ABOUT.build.intro} />
-          <div className="ab-grid" style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))' }}>
+          <div className="ab-grid" style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))' }}>
             {ABOUT.build.items.map((it, i) => {
               const inner = (
                 <div className="ab-lift ab-card" style={{ ...cardBase, background: CF.white, padding: '26px 26px', height: '100%', display: 'flex', flexDirection: 'column' }}>
@@ -160,7 +160,7 @@ export default function AboutPage() {
 
         <section data-about-section="join" id="join" className="ab-sec" style={{ maxWidth: 1480, margin: '0 auto', padding: '76px 16px 0', scrollMarginTop: 130 }}>
           <SectionHead eyebrow={ABOUT.join.eyebrow} title={ABOUT.join.title} intro={ABOUT.join.intro} />
-          <div className="ab-grid" style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+          <div className="ab-grid" style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))' }}>
             {ABOUT.join.items.map((j, i) => (
               <Reveal key={j.who} delay={i * 0.05}>
                 <Link href={j.href} style={{ textDecoration: 'none', display: 'block', height: '100%' }}>

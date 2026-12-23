@@ -79,7 +79,7 @@ export default function NotifyModal({ open, onClose, source = 'unknown', accent 
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: 'clamp(16px, 4vw, 32px)',
         animation: 'cf-notify-fade 180ms linear',
-        fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif',
+        fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif',
       }}
     >
       {/* Same glass treatment + easing as the nav's mega-menu panel (.cf-panel):
@@ -131,6 +131,8 @@ export default function NotifyModal({ open, onClose, source = 'unknown', accent 
             <p style={{ fontSize: 14.5, color: 'rgba(8,21,60,0.65)', lineHeight: 1.5, marginBottom: 22 }}>{line}</p>
             <input
               type="email"
+              autoComplete="email"
+              enterKeyHint="send"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="your@email.com"

@@ -42,6 +42,37 @@
        url('/fonts/InterVariable-Italic.woff2') format('woff2');
 }
 
+/* Arial scaled to Inter Display's width, so text wraps the same way before and
+   after Inter arrives. Inter has an optical size axis: it is wider at reading
+   sizes than at headline sizes. Weights up to 450 are measured at 16-20px (body
+   text), heavier weights at 32px and up (headlines). */
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 100 350;
+  src: local('Arial');
+  size-adjust: 103.7%;
+  ascent-override: 93.4%;
+  descent-override: 23.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 351 450;
+  src: local('Arial');
+  size-adjust: 104.8%;
+  ascent-override: 92.5%;
+  descent-override: 23.0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 451 900;
+  src: local('Arial');
+  size-adjust: 99.4%;
+  ascent-override: 97.5%;
+  descent-override: 24.2%;
+  line-gap-override: 0%;
+}
 
 html, body {
     overflow-x: hidden;
@@ -55,6 +86,14 @@ button:focus, a:focus, [role="button"]:focus { outline: none; }
 button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
     outline: 2px solid #08153C;
     outline-offset: 2px;
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Taps respond at once, and a long press never selects a button's label. */
+a, button, [role="button"], label, summary { touch-action: manipulation; }
+button, [role="button"] { -webkit-user-select: none; user-select: none; }
+/* The browser's tap flash is off, so touch screens need their own press feedback. */
+@media (hover: none) {
+  :where(a, button, [role="button"], summary):active { opacity: 0.75; }
 }
 body {
     background-color: #FFFFFF;
@@ -368,7 +407,7 @@ body {
   gap: 6px;
   margin: 0 0 22px;
   color: #08153C;
-  font-family: var(--font-inter), 'Inter Display', 'Inter', system-ui, sans-serif;
+  font-family: var(--font-inter), 'Inter Display', 'Inter', Inter Fallback, system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1;
@@ -408,7 +447,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-family: var(--font-inter), 'Inter Display', 'Inter', system-ui, sans-serif;
+  font-family: var(--font-inter), 'Inter Display', 'Inter', Inter Fallback, system-ui, sans-serif;
   color: #3A4868;
   font-weight: 400;
   letter-spacing: 0;
@@ -422,7 +461,7 @@ body {
 
 /* ───────── Article reader ───────── */
 .cf-article-root {
-  font-family: var(--font-inter), 'Inter Display', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter), 'Inter Display', 'Inter', Inter Fallback, system-ui, -apple-system, sans-serif;
   color: #08153C;
   background: #FAFAF7;
 }
@@ -452,18 +491,22 @@ body {
   border-radius: 9999px;
   transition: border-color 200ms cubic-bezier(0.22,1,0.36,1), background 200ms;
 }
+@media (hover: hover) and (pointer: fine) {
 .cf-article__back-link:hover {
   border-color: #08153C;
   background: rgba(8, 21, 60, 0.04);
+}
 }
 .cf-article__back-link--solid {
   border-color: #08153C;
   background: transparent;
   font-weight: 600;
 }
+@media (hover: hover) and (pointer: fine) {
 .cf-article__back-link--solid:hover {
   background: #08153C;
   color: #FFFFFF;
+}
 }
 
 .cf-article__header {
@@ -558,7 +601,7 @@ body {
 .cf-article__body h2,
 .cf-article__body h3,
 .cf-article__body h4 {
-  font-family: var(--font-inter), 'Inter Display', 'Inter', system-ui, sans-serif;
+  font-family: var(--font-inter), 'Inter Display', 'Inter', Inter Fallback, system-ui, sans-serif;
   color: #08153C !important;
   letter-spacing: -0.02em;
   line-height: 1.18;
@@ -585,7 +628,7 @@ body {
   padding-bottom: 1px;
   transition: opacity 180ms;
 }
-.cf-article__body a:hover { opacity: 0.65; }
+@media (hover: hover) and (pointer: fine) { .cf-article__body a:hover { opacity: 0.65; } }
 .cf-article__body blockquote {
   margin: 2em 0;
   padding: 0;
@@ -662,7 +705,7 @@ body {
 
 /* ───────── Blog index ───────── */
 .cf-blog-root {
-  font-family: var(--font-inter), 'Inter Display', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter), 'Inter Display', 'Inter', Inter Fallback, system-ui, -apple-system, sans-serif;
   color: #08153C;
   background: #FAFAF7;
 }
@@ -777,7 +820,7 @@ body {
   max-width: 22ch;
   transition: color 220ms;
 }
-.cf-blog__featured:hover .cf-blog__featured-title { color: rgba(8, 21, 60, 0.72); }
+@media (hover: hover) and (pointer: fine) { .cf-blog__featured:hover .cf-blog__featured-title { color: rgba(8, 21, 60, 0.72); } }
 @media (min-width: 768px) {
   .cf-blog__featured-title { font-size: 48px; letter-spacing: -0.035em; }
 }
@@ -814,7 +857,7 @@ body {
   color: #08153C;
   transition: gap 240ms cubic-bezier(0.22,1,0.36,1);
 }
-.cf-blog__featured:hover .cf-blog__cta { gap: 12px; }
+@media (hover: hover) and (pointer: fine) { .cf-blog__featured:hover .cf-blog__cta { gap: 12px; } }
 
 .cf-blog__list { margin-top: 0; }
 .cf-blog__list-head {
@@ -865,7 +908,7 @@ body {
   transform-origin: top;
   transition: transform 320ms cubic-bezier(0.22,1,0.36,1);
 }
-.cf-blog__item:hover::before { transform: scaleY(1); }
+@media (hover: hover) and (pointer: fine) { .cf-blog__item:hover::before { transform: scaleY(1); } }
 .cf-blog__item-link {
   display: flex;
   align-items: flex-start;
@@ -875,7 +918,7 @@ body {
   color: inherit;
   transition: padding 240ms cubic-bezier(0.22,1,0.36,1);
 }
-.cf-blog__item-link:hover { padding-left: 28px; }
+@media (hover: hover) and (pointer: fine) { .cf-blog__item-link:hover { padding-left: 28px; } }
 .cf-blog__item-body { flex: 1; min-width: 0; }
 .cf-blog__item-title {
   font-size: 20px;
@@ -886,7 +929,7 @@ body {
   margin: 0 0 8px;
   transition: color 220ms;
 }
-.cf-blog__item-link:hover .cf-blog__item-title { color: rgba(8, 21, 60, 0.78); }
+@media (hover: hover) and (pointer: fine) { .cf-blog__item-link:hover .cf-blog__item-title { color: rgba(8, 21, 60, 0.78); } }
 @media (min-width: 768px) {
   .cf-blog__item-title { font-size: 24px; }
 }
@@ -909,9 +952,11 @@ body {
   transition: transform 240ms cubic-bezier(0.22,1,0.36,1), color 240ms;
   flex-shrink: 0;
 }
+@media (hover: hover) and (pointer: fine) {
 .cf-blog__item-link:hover .cf-blog__item-arrow {
   color: #08153C;
   transform: translateX(6px);
+}
 }
 
 /* ── Phone fixes ── */

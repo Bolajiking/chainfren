@@ -769,7 +769,7 @@ export default function SiteHeader({
           background: rgba(255,255,255,0.94);
           backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
           border: 1.5px solid ${DARK}; border-radius: 9999px;
-          font-family: var(--font-inter), 'Inter Display', 'Inter', sans-serif;
+          font-family: var(--font-inter), 'Inter Display', 'Inter', Inter Fallback, sans-serif;
         }
         .cf-triggers { display: flex; align-items: center; gap: 2px; }
         .cf-trig {
@@ -780,7 +780,7 @@ export default function SiteHeader({
           background: none; border: none; cursor: pointer; font-family: inherit;
           transition: background 120ms ${EQ};
         }
-        .cf-trig:hover { background: rgba(8,21,60,0.05); }
+        @media (hover: hover) and (pointer: fine) { .cf-trig:hover { background: rgba(8,21,60,0.05); } }
         .cf-cta {
           height: 40px; padding: 0 18px; border-radius: 9999px;
           border: 1.5px solid ${DARK}; background: ${DARK}; color: ${WHITE};
@@ -789,7 +789,7 @@ export default function SiteHeader({
           cursor: pointer; font-family: inherit;
           transition: opacity 200ms ${EO};
         }
-        .cf-cta:hover { opacity: 0.85; }
+        @media (hover: hover) and (pointer: fine) { .cf-cta:hover { opacity: 0.85; } }
         .cf-burger { display: none; }
 
         .cf-subnav {
@@ -799,7 +799,7 @@ export default function SiteHeader({
           backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
           border: 1px solid ${DARK}; border-radius: 9999px;
           box-shadow: 0 6px 20px rgba(8,21,60,0.06);
-          font-family: var(--font-inter), 'Inter Display', 'Inter', sans-serif;
+          font-family: var(--font-inter), 'Inter Display', 'Inter', Inter Fallback, sans-serif;
           scrollbar-width: none;
         }
         .cf-subnav::-webkit-scrollbar { display: none; }
@@ -813,11 +813,11 @@ export default function SiteHeader({
           color: rgba(8,21,60,0.7); text-decoration: none; white-space: nowrap;
           transition: background 120ms ${EQ}, color 120ms ${EQ};
         }
-        .cf-subnav-link:hover { background: rgba(8,21,60,0.06); color: ${DARK}; }
+        @media (hover: hover) and (pointer: fine) { .cf-subnav-link:hover { background: rgba(8,21,60,0.06); color: ${DARK}; } }
         .cf-subnav-link.is-current {
           background: rgba(8,21,60,0.08); color: ${DARK}; font-weight: 600;
         }
-        .cf-subnav-link.is-current:hover { background: rgba(8,21,60,0.1); }
+        @media (hover: hover) and (pointer: fine) { .cf-subnav-link.is-current:hover { background: rgba(8,21,60,0.1); } }
 
         .cf-nav-spacer { width: 100%; }
 
@@ -831,25 +831,25 @@ export default function SiteHeader({
           background: #fff; border: 2px solid ${DARK}; border-radius: 24px;
           box-shadow: 0 24px 64px rgba(8,21,60,0.22);
           overflow: hidden;
-          font-family: var(--font-inter), 'Inter Display', 'Inter', sans-serif;
+          font-family: var(--font-inter), 'Inter Display', 'Inter', Inter Fallback, sans-serif;
         }
         .cf-explore { transition: opacity 120ms ${EQ}; }
-        .cf-explore:hover { opacity: 0.65; }
+        @media (hover: hover) and (pointer: fine) { .cf-explore:hover { opacity: 0.65; } }
         .cf-offering { transition: background 140ms ${EQ}, transform 140ms ${EQ}; }
-        .cf-offering:hover { background: rgba(8,21,60,0.045); transform: translateY(-2px); }
+        @media (hover: hover) and (pointer: fine) { .cf-offering:hover { background: rgba(8,21,60,0.045); transform: translateY(-2px); } }
         /* Descriptions collapse to zero height, revealing on hover/focus — keeps the menu compact. */
         .cf-offering-desc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 200ms ${EO}; }
         .cf-offering:hover .cf-offering-desc, .cf-offering:focus-visible .cf-offering-desc { grid-template-rows: 1fr; }
         .cf-offering-desc > span { overflow: hidden; min-height: 0; padding-top: 2px; font-size: 11.5px; line-height: 1.4; color: rgba(8,21,60,0.65); }
         @media (prefers-reduced-motion: reduce) { .cf-offering-desc { transition: none; } }
         .cf-featured { transition: transform 140ms ${EQ}, box-shadow 140ms ${EQ}; }
-        .cf-featured:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(8,21,60,0.28); }
+        @media (hover: hover) and (pointer: fine) { .cf-featured:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(8,21,60,0.28); } }
         .cf-mini-notice { transition: transform 140ms ${EQ}, box-shadow 140ms ${EQ}; }
-        .cf-mini-notice:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(8,21,60,0.28); }
+        @media (hover: hover) and (pointer: fine) { .cf-mini-notice:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(8,21,60,0.28); } }
         .cf-sabi-player { transition: transform 140ms ${EQ}, box-shadow 140ms ${EQ}; }
-        .cf-sabi-player:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(8,21,60,0.32); }
+        @media (hover: hover) and (pointer: fine) { .cf-sabi-player:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(8,21,60,0.32); } }
         .cf-foryou-link { transition: opacity 120ms ${EQ}; }
-        .cf-foryou-link:hover { opacity: 0.6; }
+        @media (hover: hover) and (pointer: fine) { .cf-foryou-link:hover { opacity: 0.6; } }
 
         /* ── Sabi mini media-player: equalizer, play button, scrub line ── */
         .cf-eq { display: flex; align-items: flex-end; gap: 2.5px; height: 14px; }
@@ -866,7 +866,7 @@ export default function SiteHeader({
           display: inline-flex; align-items: center; justify-content: center; color: #fff;
           transition: background 160ms ${EQ}, transform 160ms ${EQ};
         }
-        .cf-sabi-player:hover .cf-play-btn { background: rgba(255,255,255,0.2); transform: scale(1.06); }
+        @media (hover: hover) and (pointer: fine) { .cf-sabi-player:hover .cf-play-btn { background: rgba(255,255,255,0.2); transform: scale(1.06); } }
 
         .cf-scrub { position: relative; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.14); overflow: hidden; }
         .cf-scrub span { position: absolute; inset: 0; width: 38%; border-radius: 2px; background: linear-gradient(90deg, #5ACDFF, #8DAAFF); animation: cfScrub 6s linear infinite; }
@@ -879,7 +879,7 @@ export default function SiteHeader({
         .cf-mbar {
           display: none;
           position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 70;
-          font-family: var(--font-inter), 'Inter Display', 'Inter', sans-serif;
+          font-family: var(--font-inter), 'Inter Display', 'Inter', Inter Fallback, sans-serif;
         }
         .cf-mbar-inner {
           flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -896,10 +896,8 @@ export default function SiteHeader({
           -webkit-tap-highlight-color: transparent;
           transition: background 180ms ${EO}, transform 180ms ${EO};
         }
-        .cf-mbar-toggle:hover { background: rgba(8,21,60,0.06); }
+        @media (hover: hover) and (pointer: fine) { .cf-mbar-toggle:hover { background: rgba(8,21,60,0.06); } }
         .cf-mbar-toggle:active { transform: scale(0.94); }
-        .cf-mbar-toggle:focus,
-        .cf-mbar-toggle:focus-visible { outline: none; }
 
         /* ── Mobile overlay ── */
         .cf-overlay {
@@ -910,7 +908,7 @@ export default function SiteHeader({
           color: ${DARK};
           display: flex; flex-direction: column;
           padding: 16px 20px calc(26px + env(safe-area-inset-bottom, 0px));
-          font-family: var(--font-inter), 'Inter Display', 'Inter', sans-serif;
+          font-family: var(--font-inter), 'Inter Display', 'Inter', Inter Fallback, sans-serif;
         }
         .cf-overlay-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex: 0 0 auto; }
         .cf-overlay-close {
@@ -919,11 +917,9 @@ export default function SiteHeader({
           -webkit-tap-highlight-color: transparent;
           transition: background 180ms ${EO}, transform 180ms ${EO};
         }
-        .cf-overlay-close:hover { background: rgba(8,21,60,0.06); }
+        @media (hover: hover) and (pointer: fine) { .cf-overlay-close:hover { background: rgba(8,21,60,0.06); } }
         .cf-overlay-close:active { transform: scale(0.94); }
-        .cf-overlay-close:focus,
-        .cf-overlay-close:focus-visible { outline: none; }
-        .cf-overlay-scroll { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .cf-overlay-scroll { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
         .cf-acc-head {
           display: flex; justify-content: space-between; align-items: center; width: 100%;
           min-height: 60px; padding: 14px 4px;
@@ -985,15 +981,16 @@ export default function SiteHeader({
           letter-spacing: -0.01em; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap;
         }
         .cf-utility-detail {
-          display: flex; align-items: center; gap: 6px; min-width: 0;
+          display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-width: 0;
           color: rgba(8,21,60,0.55); font-size: 11px; font-weight: 500;
-          line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+          line-height: 1.2;
         }
         .cf-utility-status {
           flex: none; color: rgba(8,21,60,0.7); font-size: 9.5px; font-weight: 700;
           letter-spacing: 0.09em; text-transform: uppercase;
         }
         .cf-utility-sep { flex: none; color: rgba(8,21,60,0.3); }
+        @media (max-width: 360px) { .cf-utility-sep { display: none; } }
         .cf-utility-arrow {
           display: inline-flex; align-items: center; justify-content: center;
           color: rgba(8,21,60,0.4);

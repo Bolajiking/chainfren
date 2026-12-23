@@ -117,10 +117,10 @@ export default function CreatorGrowthOS() {
   const openAccess = () => setModal({ open: true, variant: 'access' })
 
   return (
-    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif' }}>
+    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif' }}>
       <style dangerouslySetInnerHTML={{ __html: `
         .cg-card-hover { transition: transform 300ms cubic-bezier(0.22,1,0.36,1); }
-        .cg-card-hover:hover { transform: translateY(-4px); }
+        @media (hover: hover) and (pointer: fine) { .cg-card-hover:hover { transform: translateY(-4px); } }
         @media (max-width: 860px){ .cg-hero { grid-template-columns: 1fr !important; } .cg-hero-art { order: -1; } }
         @media (max-width: 760px){ .cg-faq { grid-template-columns: 1fr !important; } .cg-get { grid-template-columns: 1fr !important; } }
         @media (max-width: 560px){ .cg-stats { grid-template-columns: 1fr !important; } .cg-stats > div { border-left: none !important; } }
@@ -166,7 +166,7 @@ export default function CreatorGrowthOS() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Attention on rented land pays the landlord first.</h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>You did the hard part. But the platform holds the audience, sets the rates, and changes the rules without asking — and the money moves accordingly.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' }}>
             {PROBLEMS.map((p, i) => (
               <Reveal key={p.label} delay={i * 0.08}>
                 <div className="cg-card-hover" style={{ ...cardBase, background: p.bg, padding: '30px 28px', height: '100%' }}>
@@ -192,7 +192,7 @@ export default function CreatorGrowthOS() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Everything you need to own your audience.</h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>Capture, sales and payments in one place.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
             {FEATURES.map((f, i) => {
               const Icon = f.icon
               return (
@@ -254,7 +254,7 @@ export default function CreatorGrowthOS() {
             <Eyebrow color={CF.muted}>Two ways to run it</Eyebrow>
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Run it yourself — or run it <span style={{ fontStyle: 'italic', color: ACCENT }}>with</span> us.</h2>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))' }}>
             <Reveal>
               <div style={{ ...cardBase, background: CF.white, padding: 'clamp(28px, 4vw, 40px)', height: '100%', display: 'flex', flexDirection: 'column' }}>
                 <Eyebrow color={CF.indigo}>Self-serve · TiVi</Eyebrow>
@@ -286,7 +286,7 @@ export default function CreatorGrowthOS() {
             <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.05, color: CF.dark, marginTop: 12 }}>Built for people who already have an audience.</h2>
             <p style={{ fontSize: 16.5, color: CF.muted, lineHeight: 1.6, marginTop: 16 }}>If the attention exists and the business doesn’t, this is the gap it closes.</p>
           </div></Reveal>
-          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+          <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))' }}>
             {SEGMENTS.map((s, i) => {
               const Icon = s.icon
               return (

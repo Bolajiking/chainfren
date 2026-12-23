@@ -99,7 +99,7 @@
 .modemint { background: var(--thesis-mint); }
 .modelime { background: var(--thesis-lime); }
 
-.entrance:hover, .modeCard:hover { box-shadow: var(--thesis-shadow-lift); transform: translateY(-4px); }
+@media (hover: hover) and (pointer: fine) { .entrance:hover, .modeCard:hover { box-shadow: var(--thesis-shadow-lift); transform: translateY(-4px); } }
 .entrance:focus-visible, .modeCard:focus-visible, .nav a:focus-visible { outline: var(--thesis-border); outline-offset: 4px; }
 
 @media (min-width: 760px) {
@@ -163,7 +163,7 @@
 .productEntry:last-child { border-bottom: 1px solid rgba(8, 21, 60, .25); }
 .productEntryHeader { align-items: baseline; display: flex; flex-wrap: wrap; gap: 8px 14px; }
 .productName { color: var(--thesis-navy); font-size: clamp(18px, 1.6vw, 21px); font-weight: 600; line-height: 1.3; text-decoration: none; text-underline-offset: 4px; }
-.productName:hover { text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) { .productName:hover { text-decoration: underline; } }
 .productDescription { color: rgba(8, 21, 60, .78); font-size: 16px; line-height: 1.5; margin: 7px 0 0; }
 .chapterRail, .readerContext { display: none; }
 .desktopPager { border-top: var(--thesis-border); display: flex; gap: 16px; justify-content: space-between; margin: 64px auto 0; max-width: 720px; padding-top: 22px; }
@@ -209,6 +209,8 @@
 .mapIntro h1 em { font-family: var(--thesis-serif); font-weight: 400; }
 .mapIntro > p:last-child { font-size: clamp(18px, 2.2vw, 24px); line-height: 1.45; margin: 20px 0 0; }
 .ownershipMap { background: var(--thesis-white); border: var(--thesis-border); border-radius: var(--thesis-radius); box-shadow: var(--thesis-shadow); margin-top: 34px; overflow: hidden; }
+/* 103px toolbar + map + 209px details + borders, as rendered from 960px up. */
+.ownershipMapLoading { box-sizing: border-box; height: calc(max(430px, min(48vw, 540px)) + 316px); }
 .mapToolbar { align-items: center; border-bottom: var(--thesis-border); display: flex; gap: 20px; justify-content: space-between; padding: 20px 22px; }
 .mapToolbar h2 { font-size: 24px; font-weight: 500; letter-spacing: -.04em; margin: 0; }
 .mapToolbar p { font-size: 13px; margin: 5px 0 0; }
@@ -255,7 +257,7 @@
 .downloadPage > p { font-size: 18px; line-height: 1.55; margin: 16px 0 0; max-width: 46ch; }
 .downloadPage > .downloadEyebrow { font-size: 12px; font-weight: 500; letter-spacing: .06em; margin: 0; text-transform: uppercase; }
 .downloadAction { align-items: center; align-self: flex-start; background: var(--thesis-white); border: var(--thesis-border); border-radius: var(--thesis-radius-small); color: var(--thesis-navy); display: inline-flex; font-size: 15px; font-weight: 600; gap: 10px; margin-top: 30px; min-height: 44px; padding: 12px 26px; text-decoration: none; transition: box-shadow .35s var(--thesis-hover), transform .35s var(--thesis-hover); }
-.downloadAction:hover { box-shadow: var(--thesis-shadow-lift); transform: translateY(-4px); }
+@media (hover: hover) and (pointer: fine) { .downloadAction:hover { box-shadow: var(--thesis-shadow-lift); transform: translateY(-4px); } }
 .downloadAction:focus-visible { outline: var(--thesis-border); outline-offset: 4px; }
 .downloadHash { color: rgba(8, 21, 60, .68); font-size: 12px; letter-spacing: .01em; margin-top: 26px; overflow-wrap: anywhere; }
 

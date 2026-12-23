@@ -298,7 +298,7 @@ function ArgumentSection({ accent }) {
           Attention is not&nbsp;ownership.
         </h2>
         <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
           gap: 32, marginBottom: 48,
         }}>
           {lines.map((l) => (
@@ -387,7 +387,7 @@ function SolutionsSection({ accent }) {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
+      <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))' }}>
         {solutions.map((p) => (
           <article key={p.n} id={p.id}
             onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-6px)' }}
@@ -461,7 +461,7 @@ function Process() {
           letterSpacing: '-0.025em', lineHeight: 1.05, color: CF.dark, marginTop: 12,
         }}>From attention to ownership.</h2>
       </div>
-      <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+      <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))' }}>
         {steps.map(s => (
           <div key={s.n} style={{ ...CARD_BASE, background: CF.white, padding: '24px 24px 22px', minHeight: 200 }}>
             <div style={{
@@ -726,7 +726,7 @@ export default function AgencyPage() {
   return (
     <div className="cf-agency-root" style={{
       background: '#F5F4EE', color: CF.dark, minHeight: '100vh',
-      fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif',
+      fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif',
     }}>
       <style dangerouslySetInnerHTML={{ __html: `
 @keyframes cf-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.92)}}

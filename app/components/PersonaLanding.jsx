@@ -54,7 +54,7 @@ function Tension({ c }) {
       <div style={{ ...CARD_BASE, background: CF.white, padding: 'clamp(32px, 5vw, 64px) clamp(24px, 4vw, 56px)' }}>
         <Eyebrow color={CF.muted}>{c.tension.eyebrow}</Eyebrow>
         <h2 style={{ fontSize: 'clamp(1.9rem, 4vw, 3.25rem)', fontWeight: 450, letterSpacing: '-0.025em', lineHeight: 1.05, color: CF.dark, margin: '14px 0 40px', maxWidth: 900 }}>{emph(c.tension.title)}</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 32 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 32 }}>
           {c.tension.points.map((p) => (
             <div key={p.n}>
               <div style={{ fontFamily: SERIF, fontSize: 32, color: CF.accent, lineHeight: 1, marginBottom: 12 }}>{p.n}</div>
@@ -101,7 +101,7 @@ function Stack({ c }) {
         <h2 style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)', fontWeight: 450, letterSpacing: '-0.025em', lineHeight: 1.05, color: CF.dark, margin: '12px 0 10px' }}>{emph(c.stackIntro.title)}</h2>
         <p style={{ fontSize: 16, color: CF.muted, lineHeight: 1.6, maxWidth: 640 }}>{c.stackIntro.sub}</p>
       </div>
-      <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+      <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' }}>
         {c.stack.map((item) => <StackCard key={item.key} item={item} />)}
       </div>
     </section>
@@ -132,7 +132,7 @@ function HowItWorks({ accent }) {
       <div style={{ ...CARD_BASE, background: CF.white, padding: 'clamp(32px, 5vw, 56px)' }}>
         <Eyebrow color={CF.muted}>{HOW_WE_WORK.eyebrow}</Eyebrow>
         <h2 style={{ fontSize: 'clamp(1.8rem, 3.6vw, 2.75rem)', fontWeight: 450, letterSpacing: '-0.025em', lineHeight: 1.05, color: CF.dark, margin: '12px 0 40px', maxWidth: 720 }}>{HOW_WE_WORK.title}</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: 24 }}>
           {HOW_WE_WORK.steps.map((s) => (
             <div key={s.n}>
               <div style={{ width: 40, height: 40, borderRadius: 12, background: accent, border: `1.5px solid ${CF.dark}`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, fontSize: 17, color: CF.dark, marginBottom: 16 }}>{s.n}</div>
@@ -212,7 +212,7 @@ export default function PersonaLanding({ personaKey }) {
   const c = PERSONA_CONTENT[personaKey]
   const accent = CF[c.accentKey] || CF.accent
   return (
-    <div style={{ background: '#F5F4EE', fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif', color: CF.dark }}>
+    <div style={{ background: '#F5F4EE', fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif', color: CF.dark }}>
       <SiteHeader accent={accent} cta={c.hero.primaryCta} />
       <Hero c={c} accent={accent} />
       <Tension c={c} />
@@ -224,8 +224,8 @@ export default function PersonaLanding({ personaKey }) {
       <ClosingCTA c={c} accent={accent} />
       <SiteFooter maxWidth={1220} />
       <style dangerouslySetInnerHTML={{ __html: `
-        .pl-card:hover { transform: translateY(-4px); }
-        .pl-band:hover { transform: translateY(-3px); }
+        @media (hover: hover) and (pointer: fine) { .pl-card:hover { transform: translateY(-4px); } }
+        @media (hover: hover) and (pointer: fine) { .pl-band:hover { transform: translateY(-3px); } }
         @media (max-width: 760px) { .pl-faq { grid-template-columns: 1fr !important; } }
       ` }} />
     </div>

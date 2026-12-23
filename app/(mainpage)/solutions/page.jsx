@@ -73,7 +73,7 @@ function PersonaCard({ persona }) {
 function Personas() {
   return (
     <section style={{ maxWidth: 1480, margin: '0 auto', padding: '40px 16px 0' }}>
-      <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
+      <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))' }}>
         {SOLUTION_PERSONAS.map((p) => <PersonaCard key={p.key} persona={p} />)}
       </div>
     </section>
@@ -130,7 +130,7 @@ export default function SolutionsChooser() {
     return () => window.removeEventListener('cf:open-contact', h)
   }, [])
   return (
-    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif' }}>
+    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif' }}>
       <style dangerouslySetInnerHTML={{ __html: `
         .sv-card:hover { transform: translateY(-6px); }
         @media (max-width: 820px) { .sv-band { grid-template-columns: 1fr !important; } }

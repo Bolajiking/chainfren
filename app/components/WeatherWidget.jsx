@@ -21,8 +21,9 @@ const WeatherWidget = () => {
         if (!response.ok) throw new Error('Failed to fetch weather')
         const data = await response.json()
         if (data.error) throw new Error(data.error)
+        if (!Number.isFinite(data.temperature) || !data.condition || !data.location || !data.day) throw new Error('Incomplete weather data')
         setWeatherData({
-          temperature: data.temperature,
+          temperature: Math.round(data.temperature),
           condition: data.condition.toUpperCase(),
           location: data.location.toUpperCase(),
           time: data.time,
@@ -80,7 +81,7 @@ const WeatherWidget = () => {
     <div className="bg-[#8DAAFF] border-[2px] border-dark-blue rounded-[26px] p-6 md:p-8 h-auto md:h-[461px]">
       <div className="flex flex-col items-center gap-2 justify-center text-center">
         {loading ? (
-          <div className="mb-4">
+          <div className="mb-4 h-32 flex items-center">
             <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-dark-blue"></div>
           </div>
         ) : (
@@ -91,7 +92,7 @@ const WeatherWidget = () => {
         <p className="text-dark-blue font-semibold mb-2">
           {loading ? 'Loading...' : weatherData.condition}
         </p>
-        <p className="text-black font-bold text-2xl mb-2 font-serif">
+        <p className="text-black font-bold text-2xl mb-2 font-serif tabular-nums">
           {weatherData.temperature}°C <span className="font-serif relative">|</span> {weatherData.time}
         </p>
         <p className="text-black text-xs">

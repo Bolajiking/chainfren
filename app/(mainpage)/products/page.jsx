@@ -146,7 +146,7 @@ function ProductsGrid() {
           Same products, packaged for your world — self-serve if you want the keys, done-with-you if you want the crew, and a creator network when you need the people.
         </p>
       </div>
-      <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+      <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
         {PRODUCTS.map((p) => (
           <Link key={p.key} href={p.url} style={{ textDecoration: 'none' }}>
             <article className="pv-card" style={{ ...CARD_BASE, background: p.accent, padding: 0, display: 'flex', flexDirection: 'column', minHeight: 480 }}>
@@ -186,7 +186,7 @@ function Argument() {
       <div style={{ ...CARD_BASE, background: CF.white, padding: 'clamp(40px, 6vw, 80px) clamp(28px, 5vw, 72px)' }}>
         <Eyebrow color={CF.muted}>The argument</Eyebrow>
         <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 4rem)', fontWeight: 450, lineHeight: 1.05, letterSpacing: '-0.025em', color: CF.dark, margin: '20px 0 36px', maxWidth: 980 }}>Attention is not&nbsp;ownership.</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 32, marginBottom: 48 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 32, marginBottom: 48 }}>
           {lines.map((l) => (
             <div key={l.n}>
               <div style={{ fontFamily: SERIF, fontSize: 32, color: CF.accent, lineHeight: 1, marginBottom: 12 }}>{l.n}</div>
@@ -216,7 +216,7 @@ function ForWhom() {
           Not sure which solution you need? Start with who you are.
         </h2>
       </div>
-      <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+      <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
         {rows.map((r) => (
           <Link key={r.tag} href={r.href} style={{ textDecoration: 'none' }}>
             <div className="pv-card" style={{ ...CARD_BASE, background: r.bg, padding: 'clamp(28px, 4vw, 40px)', minHeight: 200, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
@@ -317,10 +317,10 @@ export default function ProductsOverview() {
     return () => window.removeEventListener('cf:open-contact', h)
   }, [])
   return (
-    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif' }}>
+    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif' }}>
       <SchemaScript schema={schema} />
       <style dangerouslySetInnerHTML={{ __html: `
-        .pv-card:hover { transform: translateY(-6px); }
+        @media (hover: hover) and (pointer: fine) { .pv-card:hover { transform: translateY(-6px); } }
         @media (max-width: 900px) {
           .pv-hero { grid-template-columns: 1fr !important; }
           .pv-hero-main, .pv-hero-side { grid-column: 1 / -1 !important; }

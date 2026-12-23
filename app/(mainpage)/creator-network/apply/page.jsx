@@ -11,7 +11,7 @@ const CF = { dark: '#08153C', muted: '#4A5568', cyan: '#5ACDFF' }
 
 export default function CreatorNetworkApplyPage() {
   return (
-    <div style={{ background: '#FFFFFF', minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif' }}>
+    <div style={{ background: '#FFFFFF', minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif' }}>
       <SiteHeader badgeLabel="Solutions" accent={CF.cyan} cta={{ label: 'Join Chainfren', href: '/contact' }} />
 
       <nav aria-label="Breadcrumb" style={{ maxWidth: 640, margin: '8px auto 0', padding: '0 20px' }}>

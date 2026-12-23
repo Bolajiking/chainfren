@@ -151,7 +151,7 @@ export default function SolutionLeadModal({ open, variant = 'sales', solution = 
         display: 'flex', alignItems: 'flex-start', justifyContent: 'center',
         padding: 'clamp(0px, 4vw, 56px) clamp(0px, 4vw, 32px)', overflowY: 'auto',
         animation: 'cf-lead-fade 240ms cubic-bezier(0.22,1,0.36,1)',
-        fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif',
+        fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif',
       }}
     >
       <style jsx global>{`

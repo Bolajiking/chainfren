@@ -151,10 +151,10 @@ export default function GrowthEngine() {
   const openAccess = () => setModal({ open: true, variant: 'access' })
 
   return (
-    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif' }}>
+    <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif' }}>
       <style dangerouslySetInnerHTML={{ __html: `
         .cg-card-hover { transition: transform 300ms cubic-bezier(0.22,1,0.36,1); }
-        .cg-card-hover:hover { transform: translateY(-4px); }
+        @media (hover: hover) and (pointer: fine) { .cg-card-hover:hover { transform: translateY(-4px); } }
         @media (max-width: 860px){ .cg-hero { grid-template-columns: 1fr !important; } .cg-hero-art { order: -1; } }
         @media (max-width: 760px){ .cg-faq { grid-template-columns: 1fr !important; } }
         .cg-compare-scroll::-webkit-scrollbar { height: 6px; }

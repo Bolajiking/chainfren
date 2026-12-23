@@ -7,7 +7,7 @@ import { CF, FOOTER_COLUMNS } from '../config/stack'
 // the three engines retire from the homepage into footer-level storytelling).
 export default function SiteFooter({ maxWidth = 1480 }) {
   return (
-    <footer style={{ maxWidth, margin: '64px auto 0', padding: '0 24px 28px', fontFamily: 'var(--font-inter), "Inter Display", "Inter", sans-serif' }}>
+    <footer style={{ maxWidth, margin: '64px auto 0', padding: '0 24px 28px', fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 40, paddingBottom: 36, borderBottom: '1px solid rgba(8,21,60,0.12)' }}>
         {FOOTER_COLUMNS.map((col) => (
           <div key={col.heading}>

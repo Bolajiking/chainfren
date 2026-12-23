@@ -16,6 +16,7 @@ export const metadata = {
   },
   description: DESC,
   applicationName: 'Chainfren',
+  themeColor: '#FFFFFF',
   // Canonical fallback. Every route that can be reached by more than one URL
   // overrides this with its own; without a default, a stray query string or a
   // duplicate path splits ranking signal across two addresses.
@@ -85,7 +86,7 @@ export default function RootLayout({ children }) {
             redeclaring the company. */}
         <SchemaScript schema={siteGraph} />
       </head>
-      <body className="antialiased" style={{ fontFamily: '"Inter Display", "Inter", sans-serif' }}>
+      <body className="antialiased" style={{ fontFamily: '"Inter Display", "Inter", Inter Fallback, sans-serif' }}>
         <StyledJsxRegistry>
           <ContextProvider>
             {children}

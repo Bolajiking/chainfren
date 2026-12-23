@@ -5,7 +5,7 @@ import ChainfrenWordmark from './ChainfrenWordmark'
 
 const NAVY = '#08153C'
 const MUTED = '#3A4868'
-const FONT = "var(--font-inter), 'Inter Display', 'Inter', system-ui, -apple-system, sans-serif"
+const FONT = "var(--font-inter), 'Inter Display', 'Inter', Inter Fallback, system-ui, -apple-system, sans-serif"
 
 function XIcon({ size = 16, color = NAVY }) {
   return (

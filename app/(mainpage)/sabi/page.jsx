@@ -551,7 +551,7 @@ async function ReadSection() {
       {articles.length > 0 ? (
         <div
           className="cf-articles-grid"
-          style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}
+          style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' }}
         >
           {articles.map((a, i) => (
             <ArticleCard key={a.slug || i} article={a} idx={i} />
@@ -630,7 +630,7 @@ export default function Media() {
             }
             .cf-watch-hero, .cf-watch-side { display: flex; }
             .cf-watch-hero > *, .cf-watch-side > * { width: 100%; }
-            .cf-article-card:hover { transform: translateY(-4px); }
+            @media (hover: hover) and (pointer: fine) { .cf-article-card:hover { transform: translateY(-4px); } }
             @media (max-width: 800px) {
               .cf-watch-grid { grid-template-columns: 1fr; }
               .cf-schedule-row {

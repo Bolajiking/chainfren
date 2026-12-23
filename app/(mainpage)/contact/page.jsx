@@ -507,6 +507,7 @@ function FormField({ label, id, type = 'text', required, value, onChange, placeh
         type={type}
         id={id}
         name={id}
+        autoComplete={{ email: 'email', firstName: 'given-name', lastName: 'family-name', company: 'organization' }[id]}
         value={value}
         onChange={onChange}
         required={required}
