@@ -1,5 +1,9 @@
 'use client'
 import React, { useState, useEffect } from 'react';
+import { Moon } from 'lucide-react';
+
+// The visitor's own weekday, so it always agrees with the clock beside it.
+const localDay = (date) => date.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase();
 
 const WeatherWidget = () => {
   const [weatherData, setWeatherData] = useState({
@@ -21,13 +25,14 @@ const WeatherWidget = () => {
         if (!response.ok) throw new Error('Failed to fetch weather')
         const data = await response.json()
         if (data.error) throw new Error(data.error)
-        if (!Number.isFinite(data.temperature) || !data.condition || !data.location || !data.day) throw new Error('Incomplete weather data')
+        if (!Number.isFinite(data.temperature) || !data.condition || !data.location) throw new Error('Incomplete weather data')
         setWeatherData({
           temperature: Math.round(data.temperature),
           condition: data.condition.toUpperCase(),
           location: data.location.toUpperCase(),
           time: data.time,
-          day: data.day.toUpperCase(),
+          day: localDay(new Date()),
+          isNight: Boolean(data.isNight),
         })
         setError(null)
       } catch (err) {
@@ -47,7 +52,7 @@ const WeatherWidget = () => {
         minute: '2-digit', 
         second: '2-digit' 
       });
-      setWeatherData(prev => ({ ...prev, time: timeString }));
+      setWeatherData(prev => ({ ...prev, time: timeString, day: localDay(now) }));
     }, 1000);
 
     return () => clearInterval(timeInterval);
@@ -57,11 +62,15 @@ const WeatherWidget = () => {
   const getWeatherIcon = () => {
     const condition = weatherData.condition.toLowerCase();
     
-    if (condition.includes('sunny') || condition.includes('clear')) {
+    if (weatherData.isNight && condition === 'clear') {
+      return (
+        <Moon aria-hidden="true" className="w-32 h-32 p-4 text-dark-blue" fill="#F5F4EE" strokeWidth={1} />
+      );
+    } else if (condition.includes('sunny') || condition.includes('clear')) {
       return (
         <img src="/sunPro.png" alt="sun" className="w-32 h-32" />
       );
-    } else if (condition.includes('cloudy') || condition.includes('partly')) {
+    } else if (condition.includes('cloudy') || condition.includes('partly') || (weatherData.isNight && !condition.includes('rain'))) {
       return (
        <img src="/Cloud.png" alt="cloudy" className="w-32 h-32" />
       );

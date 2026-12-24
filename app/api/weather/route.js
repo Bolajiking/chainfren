@@ -104,7 +104,10 @@ export async function GET(request) {
       'Fog': 'Foggy'
     };
 
-    const condition = conditionMap[weatherData.weather[0].main] || weatherData.weather[0].main;
+    // OpenWeather icon codes end in "n" after sunset at that location.
+    const isNight = /n$/.test(weatherData.weather[0].icon || '');
+    const main = weatherData.weather[0].main;
+    const condition = isNight && main === 'Clear' ? 'Clear' : conditionMap[main] || main;
 
     return NextResponse.json({
       temperature: Math.round(weatherData.main.temp),
@@ -112,7 +115,8 @@ export async function GET(request) {
       location: locationName,
       time: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
       day: new Date().toLocaleDateString('en-US', { weekday: 'long' }),
-      icon: weatherData.weather[0].main.toLowerCase()
+      icon: main.toLowerCase(),
+      isNight
     });
   } catch (error) {
     console.error('Error fetching weather:', error);
