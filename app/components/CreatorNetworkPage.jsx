@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { motion, MotionConfig, useInView, useReducedMotion } from 'framer-motion'
 import SiteHeader from './SiteHeader'
 import CreatorNetworkBrandModal from './CreatorNetworkBrandModal'
 import { Fren } from './Frens'
@@ -85,8 +85,8 @@ function bandOpacity(p, i, n) {
 function Reveal({ children, delay = 0, y = 32, style = {} }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
-  const reduced = useReducedMotion()
-  if (reduced) return <div ref={ref} style={style}>{children}</div>
+  // Reduced motion is handled by MotionConfig at the page root. A separate branch here
+  // would keep the server's opacity: 0 and leave the content hidden.
   return (
     <motion.div
       ref={ref}
@@ -306,8 +306,6 @@ function Fork({ onHire, bucket }) {
     )
   }
 
-  const brandsFlex = hover === 'brands' ? 1.3 : hover === 'creators' ? 0.75 : 1
-  const creatorsFlex = hover === 'creators' ? 1.3 : hover === 'brands' ? 0.75 : 1
   const brandsOpacity = hover === 'creators' ? 0.82 : 1
   const creatorsOpacity = hover === 'brands' ? 0.82 : 1
 
@@ -324,7 +322,7 @@ function Fork({ onHire, bucket }) {
         <div
           onMouseEnter={() => setHover('creators')}
           onMouseLeave={() => setHover(null)}
-          style={{ flex: creatorsFlex, background: CF.mint, padding: 'clamp(40px,5vw,72px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', transition: 'flex 500ms cubic-bezier(0.22,1,0.36,1), opacity 400ms', opacity: creatorsOpacity, position: 'relative', overflow: 'hidden' }}
+          style={{ flex: 1, background: CF.mint, padding: 'clamp(40px,5vw,72px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', transition: 'opacity 200ms cubic-bezier(0.22,1,0.36,1)', opacity: creatorsOpacity, position: 'relative', overflow: 'hidden' }}
         >
           <Eyebrow color="rgba(8,21,60,0.6)">For Creators</Eyebrow>
           <h3 style={{ fontSize: 'clamp(1.7rem,2.6vw,2.5rem)', fontWeight: 500, color: CF.navy, lineHeight: 1.1, letterSpacing: '-0.015em', margin: '16px 0 16px', maxWidth: 420 }}>Get paid to work with brands that fit you.</h3>
@@ -335,7 +333,7 @@ function Fork({ onHire, bucket }) {
         <div
           onMouseEnter={() => setHover('brands')}
           onMouseLeave={() => setHover(null)}
-          style={{ flex: brandsFlex, background: CF.cyan, padding: 'clamp(40px,5vw,72px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', transition: 'flex 500ms cubic-bezier(0.22,1,0.36,1), opacity 400ms', opacity: brandsOpacity, position: 'relative', overflow: 'hidden' }}
+          style={{ flex: 1, background: CF.cyan, padding: 'clamp(40px,5vw,72px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', transition: 'opacity 200ms cubic-bezier(0.22,1,0.36,1)', opacity: brandsOpacity, position: 'relative', overflow: 'hidden' }}
         >
           <Eyebrow color="rgba(8,21,60,0.6)">For Brands</Eyebrow>
           <h3 style={{ fontSize: 'clamp(1.7rem,2.6vw,2.5rem)', fontWeight: 500, color: CF.navy, lineHeight: 1.1, letterSpacing: '-0.015em', margin: '16px 0 16px', maxWidth: 420 }}>Need creators for one campaign?</h3>
@@ -650,6 +648,7 @@ export default function CreatorNetworkPage() {
   }, [hireOpen])
 
   return (
+    <MotionConfig reducedMotion="user">
     <div style={{ background: CF.white, fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif' }}>
       <style jsx global>{`
         .cf-cn-hero-grid { grid-template-columns: 1.3fr 1fr; }
@@ -694,5 +693,6 @@ export default function CreatorNetworkPage() {
       <StickyBar visible={stickyVisible} onHire={onHire} />
       <CreatorNetworkBrandModal open={hireOpen} onClose={() => setHireOpen(false)} accent={CF.cyan} />
     </div>
+    </MotionConfig>
   )
 }

@@ -3,7 +3,7 @@
 import { sendForm, TrapField } from '../../components/formGuard'
 import React, { useState, useRef } from 'react'
 import Link from 'next/link'
-import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { motion, MotionConfig, useInView, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Check, Mail, Send, Calendar, Briefcase, Box, Radio, Users, ArrowUpRight } from 'lucide-react'
 import CalendlyWidget from '@/app/components/CalendlyWidget'
 import SiteHeader, { DEFAULT_LINKS, DEFAULT_CTA } from '@/app/components/SiteHeader'
@@ -132,6 +132,7 @@ export default function Contact() {
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="bg-white min-h-screen">
       <SiteHeader links={DEFAULT_LINKS} cta={DEFAULT_CTA} />
 
@@ -199,12 +200,12 @@ export default function Contact() {
                   <Link
                     key={s.href}
                     href={s.href}
-                    className="group inline-flex items-center gap-2 text-[11px] font-bold tracking-wider uppercase px-5 py-2.5 rounded-full border transition-all duration-300 hover:scale-105"
+                    className="group inline-flex items-center gap-2 text-[11px] font-bold tracking-wider uppercase px-5 py-2.5 rounded-full border transition-transform duration-200 hover:scale-105"
                     style={{ borderColor: s.color + '50', color: s.color }}
                   >
                     <Icon className="w-3.5 h-3.5" />
                     {s.label}
-                    <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-0.5 translate-x-0.5 transition-all group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0" />
+                    <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-0.5 translate-x-0.5 transition-[opacity,transform] duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0" />
                   </Link>
                 )
               })}
@@ -263,32 +264,32 @@ export default function Contact() {
             </FadeUp>
             <FadeUp delay={0.18}>
               <Link href="/creator-network/apply" className="group block">
-                <div className="p-5 rounded-2xl border-2 transition-all duration-300 group-hover:shadow-lg" style={{ borderColor: C.lime + '40', background: C.lime + '10' }}>
+                <div className="p-5 rounded-2xl border-2 transition-[border-color,box-shadow] duration-200 group-hover:shadow-lg" style={{ borderColor: C.lime + '40', background: C.lime + '10' }}>
                   <p className="text-xs font-bold tracking-wider uppercase mb-1" style={{ color: C.dark }}>
                     Are you a creator?
                   </p>
                   <p className="text-sm" style={{ color: C.muted }}>
                     Apply to the Creator Network and get matched to paid brand campaigns
                   </p>
-                  <span className="inline-flex items-center gap-1.5 mt-3 text-[11px] font-bold uppercase tracking-wider transition-all group-hover:gap-2.5" style={{ color: C.dark }}>
+                  <span className="inline-flex items-center gap-1.5 mt-3 text-[11px] font-bold uppercase tracking-wider" style={{ color: C.dark }}>
                     Apply to the network
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </span>
                 </div>
               </Link>
             </FadeUp>
             <FadeUp delay={0.22}>
               <Link href="/products/owned-channels/demo" className="group block mt-4">
-                <div className="p-5 rounded-2xl border-2 transition-all duration-300 group-hover:shadow-lg" style={{ borderColor: C.periwinkle + '30', background: C.periwinkle + '08' }}>
+                <div className="p-5 rounded-2xl border-2 transition-[border-color,box-shadow] duration-200 group-hover:shadow-lg" style={{ borderColor: C.periwinkle + '30', background: C.periwinkle + '08' }}>
                   <p className="text-xs font-bold tracking-wider uppercase mb-1" style={{ color: C.periwinkle }}>
                     Want a live product demo?
                   </p>
                   <p className="text-sm" style={{ color: C.muted }}>
                     See how a TiVi channel works.
                   </p>
-                  <span className="inline-flex items-center gap-1.5 mt-3 text-[11px] font-bold uppercase tracking-wider transition-all group-hover:gap-2.5" style={{ color: C.periwinkle }}>
+                  <span className="inline-flex items-center gap-1.5 mt-3 text-[11px] font-bold uppercase tracking-wider" style={{ color: C.periwinkle }}>
                     Request a demo
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </span>
                 </div>
               </Link>
@@ -494,6 +495,7 @@ export default function Contact() {
         </div>
       </section>
     </div>
+    </MotionConfig>
   )
 }
 
@@ -523,7 +525,7 @@ function ContactCard({ item }) {
   const Icon = item.icon
   return (
     <div
-      className="flex items-center gap-4 p-5 rounded-2xl border-2 transition-all duration-300 group-hover:border-opacity-100 group-hover:shadow-lg"
+      className="flex items-center gap-4 p-5 rounded-2xl border-2 transition-[border-color,box-shadow] duration-200 group-hover:border-opacity-100 group-hover:shadow-lg"
       style={{ borderColor: '#08153C12' }}
     >
       <div
@@ -540,7 +542,7 @@ function ContactCard({ item }) {
           {item.detail}
         </p>
       </div>
-      <ArrowRight className="w-4 h-4 ml-auto flex-shrink-0 opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-60 group-hover:translate-x-0" style={{ color: '#08153C' }} />
+      <ArrowRight className="w-4 h-4 ml-auto flex-shrink-0 opacity-0 -translate-x-2 transition-[opacity,transform] duration-200 group-hover:opacity-60 group-hover:translate-x-0" style={{ color: '#08153C' }} />
     </div>
   )
 }

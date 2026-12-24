@@ -1,7 +1,7 @@
 'use client'
 import React, { useRef, useState } from 'react'
 import Link from 'next/link'
-import { motion, useInView } from 'framer-motion'
+import { motion, MotionConfig, useInView } from 'framer-motion'
 import {
   Sparkles, Megaphone, Workflow, LineChart, Check, ArrowRight, Zap,
   Fingerprint, Bot, Network, Repeat, Users, Radio, Target, Coins, Gauge,
@@ -187,6 +187,7 @@ export default function AiAgentStudio() {
   const openEarly = () => setModal({ open: true, variant: 'access' })
 
   return (
+    <MotionConfig reducedMotion="user">
     <div style={{ background: '#F5F4EE', color: CF.dark, minHeight: '100vh', fontFamily: 'var(--font-inter), "Inter Display", "Inter", Inter Fallback, sans-serif' }}>
       <style dangerouslySetInnerHTML={{ __html: `
         .ai-card-hover { transition: transform 300ms cubic-bezier(0.22,1,0.36,1); }
@@ -534,5 +535,6 @@ export default function AiAgentStudio() {
 
       <SolutionLeadModal open={modal.open} variant={modal.variant} solution="ai-agents" solutionName="AI Studio" accent={ACCENT} onClose={() => setModal((m) => ({ ...m, open: false }))} />
     </div>
+    </MotionConfig>
   )
 }

@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useRef } from 'react'
-import { motion, useInView, useScroll, useTransform } from 'framer-motion'
+import { motion, MotionConfig, useInView, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import {
   Check, ArrowRight, ChevronDown, Zap, ArrowUpRight, X
 } from 'lucide-react'
@@ -101,6 +101,7 @@ function HeroSection({ data }) {
   })
   const heroImageY = useTransform(scrollYProgress, [0, 1], [0, 80])
   const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
+  const reducedMotion = useReducedMotion()
 
   const Icon = data.icon
 
@@ -168,7 +169,7 @@ function HeroSection({ data }) {
           {/* Right image */}
           <motion.div
             className="flex-1 w-full max-w-xl lg:max-w-none"
-            style={{ y: heroImageY, opacity: heroOpacity }}
+            style={{ y: reducedMotion ? 0 : heroImageY, opacity: heroOpacity }}
           >
             <div
               className="cf-enter relative" style={{ '--d': '120ms' }}
@@ -590,6 +591,7 @@ function BackLink({ title }) {
 export default function VerticalLandingTemplate({ data }) {
   const vTitle = (data.badge || '').replace(/^TiVi for\s*/i, '') || data.verticalName
   return (
+    <MotionConfig reducedMotion="user">
     <div className="bg-white min-h-screen">
       <SiteHeader badgeLabel="Products" accent={data.accentColor} cta={{ label: 'Tell us what you\'re building', href: '/products/owned-channels/demo' }} />
       <BackLink title={vTitle} />
@@ -603,6 +605,7 @@ export default function VerticalLandingTemplate({ data }) {
       <CandorSection data={data} />
       <LeadForm data={data} />
     </div>
+    </MotionConfig>
   )
 }
 
